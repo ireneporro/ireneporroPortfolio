@@ -1,0 +1,14 @@
+/* Kairo: deep teal interaction colour with an amber accent (portfolio variant of the real palette). */
+body.kairo { --brand:#0B5E73; --accent:#2BB0C9; --soft:#EBF5F7; }
+.kairo .kairo-brand b { width:40px; height:40px; border-radius:11px; background:linear-gradient(145deg,#0B5E73,#0A1923); position:relative; }
+.kairo .kairo-brand b::before { content:"K"; color:#fff; font-size:22px; font-weight:800; }
+.kairo .kairo-brand b::after { content:""; position:absolute; right:-3px; top:-3px; width:12px; height:12px; border-radius:50%; background:#E2B33C; box-shadow:0 0 0 3px #fff; }
+.kairo h1 em { background:linear-gradient(90deg,#0B5E73,#2BB0C9 70%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.kairo .primary-link { background:#0B5E73; }
+.kairo .screen-stage { background:#eef3f4; }
+.kairo .intro-bottom a:not(.primary-link), .kairo .chapter-copy a, .kairo .disclosure a { color:#0B5E73; text-decoration:underline; text-underline-offset:3px; }
+.kairo .status-pill { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:99px; background:#FDF8EA; color:#8C6810; font-size:11px; font-weight:650; letter-spacing:.02em; }
+.kairo .status-pill::before { content:""; width:7px; height:7px; border-radius:50%; background:#E2B33C; box-shadow:0 0 0 3px rgba(226,179,60,.25); }
+.kairo-budget { display:grid; grid-template-columns:70fr 20fr 10fr; height:46px; margin-top:22px; border-radius:12px; overflow:hidden; font-size:11.5px; font-weight:650; }
+.kairo-budget span { display:flex; align-items:center; padding:0 14px; }
+.kairo-budget span:nth-child(1) { background:#E2E8EA; color:#354A55; } .kairo-budget span:nth-child(2) { background:#0B5E73; color:#fff; } .kairo-budget span:nth-child(3) { background:#E2B33C; color:#3d2d06; justify-content:center; padding:0; }

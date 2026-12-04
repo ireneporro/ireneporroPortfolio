@@ -162,7 +162,7 @@
 .u-grid { order: 1; display: grid; align-content: end; justify-content: start; height: 128px; }
 .u-grid i { display: block; background: #c8c1b4; transition: background .3s ease; }
 .u-token { grid-template-columns: repeat(20, 8px); gap: 3px; } .u-token i { width: 8px; height: 8px; border-radius: 2px; }
-.u-component { grid-template-columns: repeat(7, 22px); gap: 5px; } .u-component i { width: 22px; height: 16px; border-radius: 4px; }
+.u-component { grid-template-columns: repeat(9, 19px); gap: 5px; } .u-component i { width: 19px; height: 14px; border-radius: 4px; }
 .u-student { grid-template-columns: repeat(25, 7px); gap: 3px; } .u-student i { width: 7px; height: 7px; border-radius: 50%; }
 .u-company { grid-template-columns: repeat(5, 34px); gap: 8px; } .u-company i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #ece8df; color: #8f8a80; }
 .u-company svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

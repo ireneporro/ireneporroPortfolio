@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Foundry v2 boards</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  /* Boards for the Foundry case (v2: one system, four products). Render with ?s=themes4 | contract | evolution.
+     Theme values are the real roles from the central system; Kairo's palette is the portfolio variant. */
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 1440px; font-family: Inter, sans-serif; color: #141821; background: #f4f5f7; }
+  .board { display: none; padding: 56px 64px 60px; }
+  .board.on { display: block; }
+  .kicker { margin: 0 0 8px; color: #6b7280; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -.035em; }
+  .lead { margin: 8px 0 0; max-width: 760px; color: #4b5563; font-size: 15px; line-height: 1.55; }
+  code, .mono { font-family: "JetBrains Mono", monospace; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 30px; }
+  .badge { padding: 7px 12px; border-radius: 99px; background: #fff; box-shadow: inset 0 0 0 1px #e5e7eb; font-size: 12px; font-weight: 600; color: #374151; white-space: nowrap; }
+
+  /* ---------- themes4 ---------- */
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .prod { --brand: #000; --cta: #000; --cta-hover: #000; --tint: #eee; --nav: #111; --nav-sel: #000; --hi: var(--brand);
+    border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(17,24,39,.05), 0 0 0 1px #e8eaee; overflow: hidden; }
+  .prod.relay { --brand: #03A9FC; --cta: #0277B6; --cta-hover: #01659E; --tint: #E3F5FE; --nav: #0B2A3F; --nav-sel: #03A9FC; }
+  .prod.meralis { --brand: #B27CF5; --cta: #8549D8; --cta-hover: #6F37C2; --tint: #F3EAFE; --nav: #2A1745; --nav-sel: #B27CF5; }
+  .prod.kairo { --brand: #2BB0C9; --cta: #0B5E73; --cta-hover: #084A5B; --tint: #E3F5F8; --nav: #0A1E26; --nav-sel: #E2B33C; --hi: #E2B33C; }
+  .prod.board-jobs { --brand: #2D6A4F; --cta: #2D6A4F; --cta-hover: #22523D; --tint: #E7F2EC; --nav: #14251D; --nav-sel: #5FB98E; --hi: #D25003; }
+  .p-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid #eef0f3; }
+  .p-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--brand); color: #fff; font-weight: 800; font-size: 14px; }
+  .p-head b { font-size: 15px; letter-spacing: -.02em; } .p-head small { display: block; color: #6b7280; font-size: 11.5px; margin-top: 1px; }
+  .p-state { margin-left: auto; padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+  .p-state.live { background: #e7f6ec; color: #1f7a3f; } .p-state.design { background: #f1ecff; color: #5b3fc4; }
+  .p-body { display: grid; grid-template-columns: 54px 1fr; }
+  .p-nav { background: var(--nav); padding: 14px 0; display: grid; justify-items: center; align-content: start; gap: 10px; }
+  .p-nav i { width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.08); }
+  .p-nav i.sel { background: var(--nav-sel); box-shadow: 0 0 0 3px rgba(255,255,255,.08); }
+  .p-main { padding: 16px; display: grid; gap: 12px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn { padding: 9px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; }
+  .btn.pri { background: var(--cta); color: #fff; } .btn.sec { background: #fff; color: var(--cta); box-shadow: inset 0 0 0 1px #d1d5db; }
+  .btn.hov { background: var(--cta-hover); color: #fff; }
+  .field { display: grid; gap: 5px; } .field label { font-size: 11.5px; font-weight: 600; color: #374151; }
+  .field span { padding: 9px 11px; border-radius: 9px; font-size: 13px; color: #111827; box-shadow: inset 0 0 0 1.5px var(--cta), 0 0 0 3px color-mix(in srgb, var(--brand) 22%, transparent); }
+  .pill { padding: 4px 9px; border-radius: 99px; font-size: 11.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .pill.ok { background: #e7f6ec; color: #1f7a3f; } .pill.pend { background: #f1ecff; color: #5b3fc4; } .pill.err { background: #fdecec; color: #b42318; }
+  .stat { padding: 12px; border-radius: 12px; background: var(--tint); }
+  .stat small { font-size: 11px; color: #4b5563; font-weight: 600; } .stat b { display: block; margin-top: 4px; font-size: 22px; letter-spacing: -.03em; }
+  .stat em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--cta); }
+  .switch { width: 34px; height: 20px; border-radius: 99px; background: var(--cta); position: relative; } .switch::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .hi-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--hi); }
+  .p-foot { padding: 12px 16px; border-top: 1px solid #eef0f3; display: grid; gap: 4px; font-size: 11.5px; color: #4b5563; }
+  .p-foot code { color: #111827; font-size: 11px; } .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+  .shared { margin-top: 16px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+  .note { padding: 16px 18px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px #e8eaee; font-size: 13.5px; line-height: 1.5; color: #374151; }
+  .note b { color: #111827; } .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .chips span { padding: 5px 9px; border-radius: 99px; background: #f3f4f6; font-size: 11.5px; font-weight: 600; color: #374151; }
+
+  /* ---------- contract ---------- */
+  .contract { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; }
+  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grp { padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e8eaee; }
+  .grp-h { display: flex; justify-content: space-between; align-items: baseline; } .grp-h b { font-size: 14px; } .grp-h span { font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+  .grp ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; } .grp li { font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #4b5563; }
+  .grp .bar { height: 4px; margin-top: 10px; border-radius: 4px; background: #eef0f3; } .grp .bar i { display: block; height: 100%; border-radius: 4px; background: #111827; }
+  .total { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-radius: 14px; background: #111827; color: #fff; }
+  .total b { font-size: 30px; letter-spacing: -.04em; } .total span { color: rgba(255,255,255,.7); font-size: 13px; }
+  .flow { display: grid; gap: 12px; align-content: start; }
+  .file { padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e8eaee; }
+  .file code { font-size: 12.5px; font-weight: 600; } .file p { margin: 6px 0 0; font-size: 12.5px; color: #4b5563; line-height: 1.45; }
+  .file.core { background: #111827; color: #fff; } .file.core p { color: rgba(255,255,255,.7); }
+  .tfiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tfile { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #e8eaee; font-size: 12px; font-weight: 600; }
+  .tfile i { width: 14px; height: 14px; border-radius: 4px; }
+  .arrow { text-align: center; color: #9ca3af; font-size: 18px; line-height: 1; }
+  .rulebox { padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px #111827; font-size: 12.5px; line-height: 1.5; }
+  .rulebox b { display: block; margin-bottom: 4px; font-size: 13px; }
+
+  /* ---------- evolution ---------- */
+  .evo { display: grid; grid-template-columns: .8fr 1fr 1.35fr; gap: 16px; align-items: stretch; }
+  .stage { position: relative; padding: 20px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px #e8eaee; display: grid; align-content: start; gap: 12px; }
+  .stage .v { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600; color: #6b7280; }
+  .stage h3 { margin: 0; font-size: 21px; letter-spacing: -.03em; } .stage p { margin: 0; font-size: 13px; line-height: 1.5; color: #4b5563; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .nums div { padding: 10px 12px; border-radius: 12px; background: #f4f5f7; } .nums b { display: block; font-size: 22px; letter-spacing: -.03em; } .nums span { font-size: 11.5px; color: #4b5563; }
+  .stage.now { background: #111827; color: #fff; box-shadow: none; } .stage.now p, .stage.now .v { color: rgba(255,255,255,.65); } .stage.now .nums div { background: rgba(255,255,255,.08); } .stage.now .nums span { color: rgba(255,255,255,.65); }
+  .stage::after { content: "→"; position: absolute; right: -15px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 1px #e8eaee; color: #6b7280; font-size: 14px; z-index: 2; }
+  .stage.now::after { display: none; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 18px; height: 18px; border-radius: 6px; }
+  .brought { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr) 1.1fr; gap: 12px; }
+  .bring { padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e8eaee; }
+  .bring .tag { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; } .bring .tag i { width: 12px; height: 12px; border-radius: 4px; }
+  .bring p { margin: 8px 0 0; font-size: 13px; color: #374151; line-height: 1.45; } .bring small { color: #6b7280; }
+  .rule0 { padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px #111827; }
+  .rule0 b { display: block; font-size: 13px; } .rule0 p { margin: 6px 0 0; font-size: 13px; color: #374151; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<!-- ===================== themes4 ===================== -->
+<section class="board" id="themes4">
+  <div class="head">
+    <div><p class="kicker">Foundry · one system, four products</p><h1>Same components. Four brands on top.</h1><p class="lead">Every product renders the same 45 components on the same role names. Only colour and shadow tint change per theme; pending is violet everywhere so it never reads as a brand colour.</p></div>
+    <span class="badge">WCAG 2.2 AA checked per theme</span>
+  </div>
+  <div class="themes">
+    <div class="prod relay">
+      <div class="p-head"><span class="p-mark">R</span><div><b>Relay</b><small>Staffing marketplace</small></div><span class="p-state live">In production</span></div>
+      <div class="p-body"><div class="p-nav"><i></i><i class="sel"></i><i></i><i></i></div>
+        <div class="p-main">
+          <div class="row"><span class="btn pri">Fill positions</span><span class="btn sec">Assign</span></div>
+          <div class="field"><label>Search order</label><span>JO-183</span></div>
+          <div class="row"><span class="pill ok">Filled</span><span class="pill pend">Pending</span><span class="pill err">Unfilled</span></div>
+          <div class="stat"><small>Fill rate</small><b>83%</b><em>+6 this week</em></div>
+          <div class="row"><span class="switch"></span><span style="font-size:12px;color:#374151">Notify branches</span></div>
+        </div></div>
+      <div class="p-foot"><span><i class="sw" style="background:#03A9FC"></i><code>--brand: #03A9FC</code></span><span><i class="sw" style="background:#0277B6"></i><code>--brand-cta: #0277B6</code></span></div>
+    </div>
+    <div class="prod meralis">
+      <div class="p-head"><span class="p-mark">M</span><div><b>Meralis</b><small>HR &amp; payroll</small></div><span class="p-state live">In production</span></div>
+      <div class="p-body"><div class="p-nav"><i class="sel"></i><i></i><i></i><i></i></div>
+        <div class="p-main">
+          <div class="row"><span class="btn pri">Approve batch</span><span class="btn sec">Request info</span></div>
+          <div class="field"><label>Search people</label><span>Alex Mor</span></div>
+          <div class="row"><span class="pill ok">Approved</span><span class="pill pend">In review</span><span class="pill err">Missing</span></div>
+          <div class="stat"><small>Requests</small><b>14</b><em>3 over 48h</em></div>
+          <div class="row"><span class="switch"></span><span style="font-size:12px;color:#374151">Email reviewers</span></div>
+        </div></div>
+      <div class="p-foot"><span><i class="sw" style="background:#B27CF5"></i><code>--brand: #B27CF5</code></span><span><i class="sw" style="background:#8549D8"></i><code>--brand-cta: #8549D8</code></span></div>
+    </div>
+    <div class="prod kairo">
+      <div class="p-head"><span class="p-mark">K</span><div><b>Kairo</b><small>Time &amp; attendance</small></div><span class="p-state design">In design</span></div>
+      <div class="p-body"><div class="p-nav"><i></i><i></i><i class="sel"></i><i></i></div>
+        <div class="p-main">
+          <div class="row"><span class="btn pri">Approve week</span><span class="btn sec">Fix punch</span></div>
+          <div class="field"><label>Employee</label><span>Rosa Lindqvist</span></div>
+          <div class="row"><span class="pill ok">Approved</span><span class="pill pend">Needs review</span><span class="pill err">Missed meal</span></div>
+          <div class="stat"><small>Hours to approve</small><b>1,284</b><em>12 exceptions</em></div>
+          <div class="row"><span class="hi-dot"></span><span style="font-size:12px;color:#374151">Amber marks the selected context</span></div>
+        </div></div>
+      <div class="p-foot"><span><i class="sw" style="background:#2BB0C9"></i><code>--brand: #2BB0C9</code></span><span><i class="sw" style="background:#0B5E73"></i><code>--brand-cta: #0B5E73</code></span></div>
+    </div>
+    <div class="prod board-jobs">
+      <div class="p-head"><span class="p-mark">J</span><div><b>Job board</b><small>Candidates &amp; listings</small></div><span class="p-state design">In design</span></div>
+      <div class="p-body"><div class="p-nav"><i></i><i></i><i></i><i class="sel"></i></div>
+        <div class="p-main">
+          <div class="row"><span class="btn pri">Apply now</span><span class="btn sec">Save job</span></div>
+          <div class="field"><label>Search roles</label><span>Line cook</span></div>
+          <div class="row"><span class="pill ok">Hired</span><span class="pill pend">Interview</span><span class="pill err">Closed</span></div>
+          <div class="stat"><small>New matches</small><b>27</b><em>5 near you</em></div>
+          <div class="row"><span class="hi-dot"></span><span style="font-size:12px;color:#374151">One clementine highlight per screen</span></div>
+        </div></div>
+      <div class="p-foot"><span><i class="sw" style="background:#2D6A4F"></i><code>--brand: #2D6A4F</code></span><span><i class="sw" style="background:#D25003"></i><code>--highlight: #D25003</code></span></div>
+    </div>
+  </div>
+  <div class="shared">
+    <div class="note"><b>Shared outright:</b> spacing, radius, type, density, motion, focus and borders. Components only read roles like <code>--brand-cta</code>, never a scale step or a hex value.<div class="chips"><span>45 components</span><span>172 core tokens</span><span>54 colour roles</span><span>3 density modes</span></div></div>
+    <div class="note"><b>Themed per product:</b> brand and its interaction shade, navigation surfaces, a highlight accent and shadow tint. No product ships dark mode, so the system doesn't pretend to.</div>
+  </div>
+</section>
+
+<!-- ===================== contract ===================== -->
+<section class="board" id="contract">
+  <div class="head">
+    <div><p class="kicker">Foundry · the theme contract</p><h1>54 colour roles every theme must fill.</h1><p class="lead">A theme is valid only if it defines every role. A checker script fails the build when a role is missing or a text pair drops below WCAG 2.2 AA, so a broken theme never ships.</p></div>
+    <span class="badge">core.css + one theme file per product</span>
+  </div>
+  <div class="contract">
+    <div class="groups">
+      <div class="grp"><div class="grp-h"><b>Surfaces</b><span>11</span></div><ul><li>--bg-page</li><li>--bg-card</li><li>--bg-elevated</li><li>--bg-selected</li></ul><div class="bar"><i style="width:73%"></i></div></div>
+      <div class="grp"><div class="grp-h"><b>Status</b><span>15</span></div><ul><li>--success-100 / 500 / 800</li><li>--warning-100 / 500 / 800</li><li>--pending-*</li><li>--error-*</li></ul><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="grp"><div class="grp-h"><b>Text</b><span>8</span></div><ul><li>--text-primary</li><li>--text-secondary</li><li>--text-placeholder</li><li>--text-on-brand</li></ul><div class="bar"><i style="width:53%"></i></div></div>
+      <div class="grp"><div class="grp-h"><b>Brand</b><span>8</span></div><ul><li>--brand</li><li>--brand-hover / active</li><li>--brand-cta</li><li>--brand-cta-hover / active</li></ul><div class="bar"><i style="width:53%"></i></div></div>
+      <div class="grp"><div class="grp-h"><b>Navigation</b><span>4</span></div><ul><li>--bg-nav</li><li>--text-on-nav</li><li>--bg-nav-selected</li><li>--text-on-nav-selected</li></ul><div class="bar"><i style="width:27%"></i></div></div>
+      <div class="grp"><div class="grp-h"><b>Borders</b><span>3</span></div><ul><li>--border-subtle</li><li>--border-default</li><li>--border-strong</li></ul><div class="bar"><i style="width:20%"></i></div></div>
+      <div class="grp"><div class="grp-h"><b>On inverse</b><span>3</span></div><ul><li>--border-on-inverse</li><li>--bg-hover-on-inverse</li><li>--focus-ring-inverse</li></ul><div class="bar"><i style="width:20%"></i></div></div>
+      <div class="grp"><div class="grp-h"><b>Controls</b><span>1</span></div><ul><li>--control-off</li></ul><div class="bar"><i style="width:7%"></i></div></div>
+      <div class="grp"><div class="grp-h"><b>Focus</b><span>1</span></div><ul><li>--focus-border</li></ul><div class="bar"><i style="width:7%"></i></div></div>
+      <div class="total"><span>Roles in the contract</span><b>54</b><span>9 groups · checked per theme</span></div>
+    </div>
+    <div class="flow">
+      <div class="file core"><code>tokens/core.css</code><p>172 core tokens: spacing, radius, type, density, motion and the primitive colour scales.</p></div>
+      <div class="arrow">+</div>
+      <div class="tfiles">
+        <div class="tfile"><i style="background:#03A9FC"></i>themes/relay.css</div>
+        <div class="tfile"><i style="background:#B27CF5"></i>themes/meralis.css</div>
+        <div class="tfile"><i style="background:#2BB0C9"></i>themes/kairo.css</div>
+        <div class="tfile"><i style="background:#2D6A4F"></i>themes/job-board.css</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="file"><code>components/*.css</code><p>45 components, BEM with one prefix, reading roles only. Swapping a product's theme file re-brands every screen without renaming anything.</p></div>
+      <div class="rulebox"><b>Decided once, for every product</b>Pending is always violet. Red is for status, never for a button. Colour is never the only signal: every status also has a label or a shape.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== evolution ===================== -->
+<section class="board" id="evolution">
+  <div class="head">
+    <div><p class="kicker">Foundry · how it grew</p><h1>From one product's specs to one system for four.</h1><p class="lead">Each version kept what worked and fixed what didn't: raw colours became semantic tokens, contrast moved into the values, and the base stopped belonging to any single product.</p></div>
+    <span class="badge">Coded by me · integrated by engineering</span>
+  </div>
+  <div class="evo">
+    <div class="stage"><span class="v">v0 · Design System 1.0</span><h3>One product, static specs</h3><p>Foundations, components and states documented for a single product, grown out of an e-commerce template.</p><div class="dots"><i style="background:#6b7280"></i></div></div>
+    <div class="stage"><span class="v">v1 · Foundry</span><h3>Two products in production</h3><p>Semantic tokens and a thin brand adapter so the HR product and the staffing marketplace share one base.</p>
+      <div class="nums"><div><b>~38</b><span>core components</span></div><div><b>177</b><span>shared tokens</span></div><div><b>500+</b><span>files adopting them</span></div><div><b>~8</b><span>developers using it</span></div></div>
+      <div class="dots"><i style="background:#03A9FC"></i><i style="background:#B27CF5"></i></div></div>
+    <div class="stage now"><span class="v">today · central system</span><h3>One source of truth for four products</h3><p>Extracted from all four products into one repo. Each product keeps its own copy on the same base and syncs by version instead of forking.</p>
+      <div class="nums"><div><b>45</b><span>shared components</span></div><div><b>54</b><span>colour roles per theme</span></div><div><b>172</b><span>core tokens</span></div><div><b>4</b><span>themes · 2 live, 2 in design</span></div></div>
+      <div class="dots"><i style="background:#03A9FC"></i><i style="background:#B27CF5"></i><i style="background:#2BB0C9"></i><i style="background:#2D6A4F"></i></div></div>
+  </div>
+  <div class="brought">
+    <div class="bring"><span class="tag"><i style="background:#03A9FC"></i>Relay</span><p>The token structure <small>· layers from primitive to role</small></p></div>
+    <div class="bring"><span class="tag"><i style="background:#B27CF5"></i>Meralis</span><p>The component APIs <small>· variants, sizes, states</small></p></div>
+    <div class="bring"><span class="tag"><i style="background:#2BB0C9"></i>Kairo</span><p>Density modes <small>· compact, default, touch</small></p></div>
+    <div class="bring"><span class="tag"><i style="background:#2D6A4F"></i>Job board</span><p>The toast and the QA tools <small>· screen checks per size</small></p></div>
+    <div class="rule0"><b>Rule 0</b><p>No product is the main one. The best version of each piece wins, wherever it came from.</p></div>
+  </div>
+</section>
+
+<script>
+  const id = new URLSearchParams(location.search).get("s") || "themes4";
+  document.getElementById(id)?.classList.add("on");
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 .section-work .section-heading { margin-bottom: clamp(32px, 4vw, 48px); }
 .work-gallery { --strip: clamp(58px, 6.6vw, 92px); --gap: 10px; --wg-h: clamp(460px, 44vw, 590px); }
 .wg-track { container-type: inline-size; display: flex; gap: var(--gap); height: var(--wg-h); }
-.wg-panel { --accent: var(--violet); --open-w: calc(100cqw - 3 * var(--strip) - 3 * var(--gap)); position: relative; flex: 0 0 var(--strip); min-width: 0; overflow: hidden; border-radius: 18px; background: var(--accent); transition: flex-grow .9s var(--ease-out, ease); }
+.wg-panel { --accent: var(--violet); --open-w: calc(100cqw - 4 * var(--strip) - 4 * var(--gap)); position: relative; flex: 0 0 var(--strip); min-width: 0; overflow: hidden; border-radius: 18px; background: var(--accent); transition: flex-grow .9s var(--ease-out, ease); }
 .wg-panel.is-open { flex-grow: 1; }
 .wg-panel::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.08), transparent 30%, rgba(0,0,0,.18)), var(--accent); opacity: 1; pointer-events: none; transition: opacity .7s var(--ease-out, ease); }
 .wg-panel.is-open::after { opacity: 0; }

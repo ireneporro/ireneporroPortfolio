@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Kairo — screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* Kairo — fictional time & attendance product. Palette: Tide (interaction), Lagoon (identity), Amber (accent / selected), Night (nav). */
+:root {
+  --tide-50:#EBF5F7; --tide-100:#D3EAEF; --tide-200:#A8D4DF; --tide-600:#127E98; --tide-700:#0B5E73; --tide-800:#084B5C; --tide-900:#063846;
+  --lagoon:#2BB0C9; --lagoon-50:#E4F6FA; --lagoon-100:#C6ECF4;
+  --amber-50:#FDF8EA; --amber-100:#FAEDC6; --amber-200:#F4DC94; --amber-400:#E2B33C; --amber-600:#B98A17; --amber-700:#8C6810;
+  --night:#0A1923; --night-2:#102534; --night-3:#173244; --night-text:#9DB0BB; --night-line:rgba(255,255,255,.07);
+  --ink:#0E222D; --text-2:#354A55; --muted:#677B85; --faint:#94A4AC;
+  --line:#E2E8EA; --line-2:#EDF1F2; --control:#C9D5D9; --bg:#F3F6F6; --subtle:#F7F9F9;
+  --pos:#2D6A1F; --pos-bg:#E8F3E0; --pos-dot:#4B9A2A;
+  --pend:#A3530A; --pend-bg:#FCEDDC; --pend-dot:#E07A12;
+  --crit:#A02B27; --crit-bg:#FBE9E8; --crit-dot:#D2423B;
+  --info:#1C5B98; --info-bg:#E6EFF9; --info-dot:#3A7AD4;
+  --neu:#56676F; --neu-bg:#ECF0F1; --neu-dot:#93A3AB;
+  --shadow:0 1px 2px rgba(14,34,45,.04), 0 6px 18px -10px rgba(14,34,45,.14);
+  --shadow-lg:0 24px 60px -20px rgba(10,25,35,.38), 0 2px 6px rgba(10,25,35,.08);
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; }
+body { width:1440px; height:900px; overflow:hidden; background:var(--bg); color:var(--ink); font:13.5px/1.45 Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased; font-feature-settings:"cv11","ss01"; }
+body.kiosk-body { width:1180px; height:820px; }
+.screen { display:none; width:1440px; height:900px; }
+.screen.on { display:flex; }
+.mono { font-family:var(--mono); font-feature-settings:normal; letter-spacing:-.01em; }
+.num { font-variant-numeric:tabular-nums; }
+svg.i { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+/* ---------- Shell: night sidebar with labels ---------- */
+.side { width:232px; flex:none; display:flex; flex-direction:column; background:var(--night); color:var(--night-text); padding:0 12px 14px; position:relative; }
+.side::after { content:""; position:absolute; inset:0 0 auto auto; width:1px; height:100%; background:var(--night-line); }
+.brand { display:flex; align-items:center; gap:10px; height:64px; padding:0 8px; }
+.brand b { color:#fff; font-size:19px; font-weight:650; letter-spacing:-.035em; }
+.brand small { margin-left:auto; padding:2px 6px; border:1px solid rgba(255,255,255,.12); border-radius:5px; font-size:10px; font-weight:600; color:var(--night-text); letter-spacing:.04em; }
+.tenant-sw { display:flex; align-items:center; gap:10px; margin:2px 0 14px; padding:9px 10px; border-radius:10px; background:var(--night-2); border:1px solid var(--night-line); }
+.tenant-sw i { display:grid; place-items:center; width:28px; height:28px; border-radius:7px; background:linear-gradient(135deg,#1A4B5E,#0F3242); color:#CFE9F0; font-style:normal; font-size:11px; font-weight:700; }
+.tenant-sw b { display:block; color:#E8F0F3; font-size:12.5px; font-weight:600; line-height:1.25; }
+.tenant-sw small { font-size:11px; color:var(--night-text); }
+.tenant-sw svg { margin-left:auto; color:#6F8794; }
+.nav-g { margin:10px 8px 6px; font-size:10.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#5F7683; }
+.nav a { display:flex; align-items:center; gap:11px; height:36px; padding:0 10px; border-radius:8px; color:#B4C4CC; font-size:13px; font-weight:500; text-decoration:none; position:relative; }
+.nav a svg { width:17px; height:17px; color:#7E95A1; }
+.nav a.on { background:rgba(226,179,60,.11); color:var(--amber-400); font-weight:600; }
+.nav a.on svg { color:var(--amber-400); }
+.nav a.on::before { content:""; position:absolute; left:-12px; top:8px; bottom:8px; width:3px; border-radius:0 3px 3px 0; background:var(--amber-400); }
+.nav a em { margin-left:auto; min-width:20px; height:19px; padding:0 6px; border-radius:99px; background:rgba(210,66,59,.18); color:#F3A49E; font-size:10.5px; font-weight:650; font-style:normal; display:grid; place-items:center; }
+.nav a em.q { background:rgba(255,255,255,.07); color:#9DB0BB; }
+.side .grow { flex:1; }
+.me { display:flex; align-items:center; gap:10px; padding:10px; border-radius:10px; border:1px solid var(--night-line); background:var(--night-2); }
+.me b { display:block; color:#E8F0F3; font-size:12.5px; font-weight:600; }
+.me small { font-size:11px; }
+.me svg { margin-left:auto; color:#6F8794; }
+
+.main { flex:1; display:flex; flex-direction:column; min-width:0; }
+.top { display:flex; align-items:center; gap:12px; height:60px; flex:none; padding:0 24px; background:#fff; border-bottom:1px solid var(--line); }
+.crumbs { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:12.5px; font-weight:500; }
+.crumbs b { color:var(--ink); font-weight:600; }
+.crumbs svg { width:13px; height:13px; color:var(--faint); }
+.scope { display:flex; align-items:center; margin-left:18px; border:1px solid var(--line); border-radius:10px; background:var(--subtle); height:38px; }
+.scope > span { display:flex; align-items:center; gap:8px; height:100%; padding:0 12px; font-size:12.5px; font-weight:600; color:var(--ink); }
+.scope > span + span { border-left:1px solid var(--line); }
+.scope .cl i { display:grid; place-items:center; width:22px; height:22px; border-radius:6px; font-style:normal; font-size:9.5px; font-weight:700; color:#fff; background:var(--tide-700); }
+.scope svg { color:var(--muted); width:15px; height:15px; }
+.scope small { color:var(--muted); font-weight:500; font-size:11.5px; }
+.top .sp { flex:1; }
+.search { display:flex; align-items:center; gap:9px; width:280px; height:36px; padding:0 8px 0 11px; border:1px solid var(--line); border-radius:9px; color:var(--faint); font-size:12.5px; background:#fff; }
+.search kbd { margin-left:auto; padding:1px 6px; border:1px solid var(--line); border-radius:5px; font:500 10.5px Inter; color:var(--muted); background:var(--subtle); }
+.ib { position:relative; display:grid; place-items:center; width:36px; height:36px; border-radius:9px; color:var(--text-2); border:1px solid transparent; }
+.ib.b { border-color:var(--line); background:#fff; }
+.ib .dot { position:absolute; top:8px; right:9px; width:7px; height:7px; border-radius:50%; background:var(--amber-400); box-shadow:0 0 0 2px #fff; }
+
+.page { flex:1; padding:22px 24px 24px; overflow:hidden; display:flex; flex-direction:column; gap:16px; min-height:0; }
+
+/* ---------- Primitives ---------- */
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
+.card-h { display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line-2); }
+.card-h h3 { margin:0; font-size:14px; font-weight:650; letter-spacing:-.01em; }
+.card-h .sub { color:var(--muted); font-size:12px; font-weight:500; }
+.card-h .r { margin-left:auto; display:flex; gap:8px; align-items:center; }
+h1 { margin:0; font-size:24px; line-height:1.2; font-weight:700; letter-spacing:-.025em; }
+.eyebrow { margin:0 0 5px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.lead { margin:5px 0 0; color:var(--muted); font-size:13px; }
+.btn { display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 14px; border:1px solid #D8E2E5; border-radius:8px; background:#fff; color:var(--tide-700); font:600 12.5px Inter; white-space:nowrap; }
+.btn.p { background:var(--tide-700); border-color:var(--tide-700); color:#fff; box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 4px 10px -4px rgba(11,94,115,.5); }
+.btn.sm { height:30px; padding:0 11px; font-size:12px; border-radius:7px; }
+.btn.ghost { border-color:transparent; background:transparent; }
+.btn.dis { background:#E7EDEF; border-color:#E7EDEF; color:#8DA0A8; box-shadow:none; }
+.btn svg { width:15px; height:15px; }
+.pill { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px; border-radius:99px; background:var(--tide-50); color:var(--tide-700); font-size:12px; font-weight:600; white-space:nowrap; }
+.pill svg { width:14px; height:14px; }
+.pill.out { background:#fff; border:1px solid #D8E2E5; }
+.st { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; white-space:nowrap; }
+.st::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex:none; }
+.st.pos { color:var(--pos); } .st.pos::before { background:var(--pos-dot); }
+.st.pend { color:var(--pend); } .st.pend::before { background:var(--pend-dot); }
+.st.crit { color:var(--crit); } .st.crit::before { background:var(--crit-dot); }
+.st.info { color:var(--info); } .st.info::before { background:var(--info-dot); }
+.st.neu { color:var(--neu); } .st.neu::before { background:var(--neu-dot); }
+.st.tide { color:var(--tide-700); } .st.tide::before { background:var(--lagoon); }
+.st.lock::before { display:none; }
+.tag { display:inline-flex; align-items:center; gap:5px; height:20px; padding:0 7px; border-radius:5px; font-size:10.5px; font-weight:650; letter-spacing:.02em; white-space:nowrap; }
+.tag.amber { background:var(--amber-100); color:var(--amber-700); }
+.tag.tide { background:var(--tide-50); color:var(--tide-700); }
+.tag.neu { background:var(--neu-bg); color:var(--neu); }
+.tag.crit { background:var(--crit-bg); color:var(--crit); }
+.tag.pend { background:var(--pend-bg); color:var(--pend); }
+.tag.pos { background:var(--pos-bg); color:var(--pos); }
+.av { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%; font-size:10.5px; font-weight:700; letter-spacing:.01em; background:var(--tide-100); color:var(--tide-800); }
+.av.a { background:var(--amber-100); color:var(--amber-700); }
+.av.l { background:var(--lagoon-50); color:#0D6F86; }
+.av.g { background:var(--neu-bg); color:var(--neu); }
+.av.r { background:#F8E5E2; color:#984036; }
+.av.s { background:#E5F0E1; color:#3B6A2D; }
+.av.n { background:var(--night-3); color:#DCE8EE; }
+.chip { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:8px; background:var(--tide-50); color:var(--tide-700); }
+.chip svg { width:16px; height:16px; }
+.chip.amber { background:var(--amber-50); color:var(--amber-700); box-shadow:inset 0 0 0 1px var(--amber-100); }
+.chip.crit { background:var(--crit-bg); color:var(--crit); }
+.chip.pos { background:var(--pos-bg); color:var(--pos); }
+.chip.pend { background:var(--pend-bg); color:var(--pend); }
+.chip.neu { background:var(--neu-bg); color:var(--neu); }
+.chip.lagoon { background:var(--lagoon-50); color:#0D6F86; }
+.bar { height:6px; border-radius:99px; background:var(--line-2); overflow:hidden; }
+.bar > i { display:block; height:100%; border-radius:99px; background:var(--lagoon); }
+.bar > i.pos { background:var(--pos-dot); }
+.bar > i.amber { background:var(--amber-400); }
+.seg { display:inline-flex; padding:3px; border-radius:9px; background:var(--line-2); }
+.seg span { white-space:nowrap; display:flex; align-items:center; gap:6px; height:28px; padding:0 12px; border-radius:7px; font-size:12px; font-weight:600; color:var(--muted); }
+.seg span.on { background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(14,34,45,.1); }
+.seg span em { font-style:normal; font-size:11px; font-weight:600; color:var(--faint); }
+.seg span.on em { color:var(--tide-700); }
+.field { display:flex; align-items:center; gap:8px; height:36px; padding:0 11px; border:1px solid var(--control); border-radius:8px; background:#fff; font-size:12.5px; color:var(--ink); }
+.field.ph { color:var(--faint); }
+.field svg { color:var(--muted); width:15px; height:15px; }
+.field .cv { margin-left:auto; }
+table { width:100%; border-collapse:collapse; }
+th { height:36px; padding:0 12px; text-align:left; font-size:10.5px; font-weight:650; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); background:var(--subtle); border-bottom:1px solid var(--line); white-space:nowrap; }
+td { padding:0 12px; border-bottom:1px solid var(--line-2); vertical-align:middle; }
+th.r, td.r { text-align:right; }
+.cb { width:16px; height:16px; border-radius:4px; border:1.5px solid var(--control); background:#fff; display:grid; place-items:center; }
+.cb.on { background:var(--tide-700); border-color:var(--tide-700); color:#fff; }
+.cb.on svg { width:11px; height:11px; stroke-width:3; }
+.cb.mixed { background:var(--tide-700); border-color:var(--tide-700); }
+.cb.mixed::after { content:""; width:8px; height:2px; border-radius:2px; background:#fff; }
+
+/* ---------- Dashboard ---------- */
+.hero { position:relative; overflow:hidden; display:flex; align-items:center; gap:28px; padding:20px 28px; border-radius:16px; color:#fff; flex:none;
+  background:radial-gradient(120% 140% at 88% -10%, rgba(43,176,201,.32), rgba(43,176,201,0) 52%), linear-gradient(160deg,#0E2735 0%, #0A1923 62%); box-shadow:0 18px 40px -22px rgba(10,25,35,.6); }
+.hero .sun { position:absolute; right:290px; top:-160px; width:300px; height:300px; pointer-events:none; }
+.hpanel { display:flex; align-items:center; gap:20px; padding:13px 20px; border-radius:14px; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09); backdrop-filter:blur(8px); }
+.hpanel > svg { width:96px; height:96px; flex:none; }
+.hkv { display:flex; flex-direction:column; gap:5px; min-width:230px; }
+.hkv div { display:flex; align-items:baseline; gap:10px; font-size:12px; color:#9CB6C0; }
+.hkv div + div { padding-top:5px; border-top:1px solid rgba(255,255,255,.07); }
+.hkv span { display:flex; align-items:center; gap:7px; }
+.hkv span svg { width:14px; height:14px; color:#6F95A3; align-self:center; }
+.hkv b { margin-left:auto; font-size:16px; font-weight:650; color:#fff; letter-spacing:-.02em; }
+.hkv b small { font-size:11.5px; font-weight:500; color:#8BA8B3; margin-left:2px; letter-spacing:0; }
+.hkv b.amb { color:var(--amber-400); }
+.hero-l { flex:1; position:relative; z-index:1; }
+.hero .ey { display:flex; align-items:center; gap:10px; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:#8FB2BF; }
+.hero .ey .tag { letter-spacing:.04em; }
+.hero h1 { margin-top:8px; font-size:28px; color:#fff; letter-spacing:-.03em; }
+.hero .lead { color:#A9C1CA; }
+.flow { display:flex; align-items:center; gap:0; margin-top:20px; }
+.flow .s { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:600; color:#7F9AA6; white-space:nowrap; }
+.flow .s i { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; border:1.5px solid #3A5664; font-style:normal; font-size:10px; }
+.flow .s.done { color:#CFE0E6; } .flow .s.done i { background:var(--lagoon); border-color:var(--lagoon); color:#06303C; }
+.flow .s.done i svg { width:11px; height:11px; stroke-width:3; }
+.flow .s.now { color:var(--amber-400); } .flow .s.now i { border-color:var(--amber-400); background:rgba(226,179,60,.16); box-shadow:0 0 0 4px rgba(226,179,60,.12); }
+.flow .s.now i::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--amber-400); }
+.flow .s small { font-size:11px; font-weight:500; color:#C9A955; margin-left:2px; }
+.flow .ln { width:20px; height:1.5px; margin:0 7px; background:#2E4A58; }
+.flow .ln.done { background:linear-gradient(90deg,var(--lagoon),#3A7F92); }
+.hero-r { position:relative; z-index:1; display:flex; gap:12px; align-items:stretch; }
+.hstat { width:168px; padding:14px 16px; border-radius:12px; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(6px); display:flex; flex-direction:column; }
+.hstat small { display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:500; color:#9CB6C0; }
+.hstat small svg { width:14px; height:14px; }
+.hstat b { display:block; margin-top:auto; font-size:26px; font-weight:650; letter-spacing:-.03em; line-height:1.1; }
+.hstat b span { font-size:14px; font-weight:500; color:#8BA8B3; letter-spacing:0; }
+.hstat p { margin:3px 0 0; font-size:11.5px; color:#8BA8B3; }
+.hstat.ring { width:auto; flex-direction:row; align-items:center; gap:14px; padding-right:20px; }
+.hstat.ring > svg { width:78px; height:78px; flex:none; }
+.hstat.ring b { margin-top:0; }
+.hstat .amb { color:var(--amber-400); }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; flex:none; }
+.metric { padding:16px 18px 15px; display:flex; flex-direction:column; gap:2px; position:relative; }
+.metric header { display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:600; color:var(--text-2); }
+.metric .v { margin-top:8px; display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
+.metric .v b { font-size:26px; font-weight:650; letter-spacing:-.03em; line-height:1; }
+.metric .v b span { font-size:14px; color:var(--muted); font-weight:500; letter-spacing:0; margin-left:2px; }
+.metric p { margin:8px 0 0; font-size:12px; color:var(--muted); display:flex; gap:6px; align-items:center; }
+.delta { display:inline-flex; align-items:center; gap:3px; font-weight:650; font-size:11.5px; }
+.delta.up { color:var(--pos); } .delta.dn { color:var(--pos); } .delta.bad { color:var(--crit); }
+.delta svg { width:12px; height:12px; stroke-width:2.5; }
+.dash-row { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:16px; }
+.dash-col { display:flex; flex-direction:column; gap:16px; min-height:0; }
+.cl-name { display:flex; align-items:center; gap:10px; }
+.cl-name i { flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:8px; font-style:normal; font-size:10.5px; font-weight:700; }
+.cl-name b { display:block; font-size:13px; font-weight:600; white-space:nowrap; }
+.cl-name small { white-space:nowrap; }
+.cl-name small { font-size:11.5px; color:var(--muted); }
+.prog { display:flex; align-items:center; gap:9px; }
+.prog .bar { width:86px; flex:none; }
+.prog span { font-size:12px; color:var(--text-2); }
+.tbl-dash { table-layout:fixed; }
+.tbl-dash td { height:63px; white-space:nowrap; }
+.tbl-dash tr:last-child td { border-bottom:0; }
+.legend { display:flex; gap:14px; font-size:11.5px; color:var(--muted); font-weight:500; }
+.legend span { display:flex; align-items:center; gap:6px; }
+.legend span::before { content:""; width:9px; height:9px; border-radius:3px; background:var(--c); }
+.ex-list { padding:14px 18px 14px; }
+.stack { display:flex; gap:3px; height:10px; }
+.stack i { border-radius:3px; }
+.ex-leg { display:grid; grid-template-columns:1fr 1fr; gap:5px 22px; margin-top:11px; }
+.ex-leg span { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-2); white-space:nowrap; }
+.ex-leg span i { width:8px; height:8px; border-radius:2px; }
+.ex-leg b { margin-left:auto; font-weight:650; color:var(--ink); }
+.ex { display:flex; align-items:center; gap:10px; height:34px; font-size:12.5px; }
+.ex .lbl { width:148px; color:var(--text-2); font-weight:500; }
+.ex .bar { flex:1; height:8px; }
+.ex b { width:24px; text-align:right; font-size:12.5px; }
+
+/* ---------- Page header (quiet, light) ---------- */
+.phd { display:flex; align-items:flex-end; gap:20px; flex:none; }
+.phd .r { margin-left:auto; display:flex; gap:10px; align-items:center; }
+.track { display:flex; align-items:center; gap:4px; padding:5px; border-radius:11px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); }
+.track span { display:flex; align-items:center; gap:6px; height:28px; padding:0 10px; border-radius:7px; font-size:11.5px; font-weight:600; color:var(--faint); }
+.track span svg { width:12px; height:12px; stroke-width:3; }
+.track span.done { color:var(--tide-700); }
+.track span.now { background:var(--amber-50); color:var(--amber-700); box-shadow:inset 0 0 0 1px var(--amber-200); }
+.track span.now::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--amber-400); }
+.track i { width:10px; height:1px; background:var(--line); }
+
+/* ---------- Week grid ---------- */
+.wk { flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
+.wk-tools { display:flex; align-items:center; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line-2); }
+.wk-tools .r { margin-left:auto; display:flex; gap:8px; align-items:center; }
+.bulk { display:flex; align-items:center; gap:12px; height:42px; padding:0 14px; background:linear-gradient(90deg,var(--tide-50),#F4FAFB); border-bottom:1px solid var(--tide-100); font-size:12.5px; color:var(--tide-800); font-weight:500; }
+.bulk b { font-weight:650; }
+.bulk .r { margin-left:auto; display:flex; gap:8px; align-items:center; }
+.grid th.dcol { text-align:left; padding:0 7px; }
+.grid th.dcol b { color:var(--ink); font-size:11px; letter-spacing:.05em; }
+.grid th.hol { background:var(--amber-50); color:var(--amber-700); }
+.grid { table-layout:fixed; }
+.grid td { height:49px; padding:0 7px; }
+.grid td.hol { background:#FFFCF3; }
+.grid td.emp { padding-left:4px; }
+.emp-c { display:flex; align-items:center; gap:10px; }
+.emp-c b { display:block; font-size:12.5px; font-weight:600; line-height:1.25; white-space:nowrap; }
+.emp-c small { display:block; font-size:11px; color:var(--muted); white-space:nowrap; }
+.emp-c small .mono { font-size:10.5px; color:var(--faint); }
+.pc { font-family:var(--mono); font-size:11px; color:var(--ink); line-height:1.3; white-space:nowrap; letter-spacing:-.02em; }
+.pc .q { color:var(--crit); }
+.ph2 { font-size:11px; color:var(--muted); line-height:1.3; white-space:nowrap; display:flex; align-items:center; gap:5px; }
+.ph2 .st { font-size:10.5px; gap:4px; }
+.ph2 .st::before { width:5px; height:5px; }
+.off { font-size:11px; color:var(--faint); }
+.grid tr.sel td { background:#F6FBFC; }
+.grid tr.sel td.hol { background:#FBF9EE; }
+.grid tr.fix td:first-child { box-shadow:inset 3px 0 0 var(--crit-dot); }
+.tot b { font-size:12.5px; font-weight:650; }
+.wk-foot { display:flex; align-items:center; gap:14px; height:42px; padding:0 14px; margin-top:auto; border-top:1px solid var(--line-2); font-size:11.5px; color:var(--muted); background:var(--subtle); border-radius:0 0 12px 12px; }
+.wk-foot .r { margin-left:auto; display:flex; gap:6px; align-items:center; }
+
+/* ---------- Timecard drawer ---------- */
+.scrim { position:absolute; inset:0; background:rgba(8,22,31,.42); z-index:5; }
+.drawer { position:absolute; top:0; right:0; bottom:0; width:612px; z-index:6; background:#fff; box-shadow:-30px 0 60px -20px rgba(8,22,31,.4); display:flex; flex-direction:column; }
+.dr-h { padding:14px 22px 12px; border-bottom:1px solid var(--line-2); }
+.dr-nav { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; font-weight:500; }
+.dr-nav .r { margin-left:auto; display:flex; gap:4px; align-items:center; }
+.dr-id { display:flex; align-items:center; gap:13px; margin-top:12px; }
+.dr-id .av { width:44px; height:44px; font-size:14px; }
+.dr-id h2 { margin:0; font-size:19px; font-weight:700; letter-spacing:-.02em; }
+.dr-id p { margin:2px 0 0; font-size:12px; color:var(--muted); }
+.dr-id .r { margin-left:auto; text-align:right; }
+.asg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px; }
+.asg > div { display:flex; align-items:center; gap:9px; padding:8px 10px; border:1px solid var(--line); border-radius:9px; background:var(--subtle); }
+.asg > div.p { background:#fff; border-color:var(--tide-200); box-shadow:inset 3px 0 0 var(--tide-700); }
+.asg b { display:block; font-size:12px; font-weight:600; }
+.asg small { display:block; font-size:11px; color:var(--muted); }
+.asg .h { margin-left:auto; font-size:12.5px; font-weight:650; }
+.hrs { display:grid; grid-template-columns:repeat(5,1fr); border-bottom:1px solid var(--line-2); }
+.hrs div { padding:8px 0 8px 22px; border-right:1px solid var(--line-2); }
+.hrs div:last-child { border-right:0; }
+.hrs small { display:block; font-size:11px; color:var(--muted); font-weight:500; }
+.hrs b { font-size:17px; font-weight:650; letter-spacing:-.02em; }
+.hrs b span { font-size:11.5px; color:var(--muted); font-weight:500; margin-left:1px; }
+.dr-body { flex:1; min-height:0; overflow:hidden; padding:4px 22px 0; }
+.axis { display:grid; grid-template-columns:76px 1fr 54px; align-items:end; height:20px; font-size:10px; color:var(--faint); font-weight:500; }
+.axis .t { position:relative; height:14px; }
+.axis .t span { position:absolute; transform:translateX(-50%); }
+.day { display:grid; grid-template-columns:76px 1fr 54px; align-items:center; height:36px; border-top:1px solid var(--line-2); }
+.day .d { white-space:nowrap; }
+.day .d b { font-size:12.5px; font-weight:600; margin-right:4px; }
+.day .d small { font-size:11px; color:var(--muted); }
+.day .h { text-align:right; font-size:12.5px; font-weight:650; }
+.tl { position:relative; height:36px; }
+.tl .rail { position:absolute; left:0; right:0; top:21px; height:2px; background:repeating-linear-gradient(90deg,var(--line) 0 2px, transparent 2px 6px); }
+.tl .w { position:absolute; top:15px; height:14px; border-radius:4px; background:linear-gradient(180deg,#1A86A2,var(--tide-700)); }
+.tl .m { position:absolute; top:15px; height:14px; background:repeating-linear-gradient(135deg,#F1D78A 0 3px,#FBEDC5 3px 6px); border-radius:2px; }
+.tl .gap { position:absolute; top:15px; height:14px; border:1.5px dashed var(--crit-dot); border-left:0; border-radius:0 4px 4px 0; background:rgba(210,66,59,.06); }
+.tl .w.ot { background:linear-gradient(90deg,var(--tide-700) 0, var(--tide-700) var(--s), #C98A0E var(--s)); }
+.tl .lb { position:absolute; top:0; font-size:10px; font-family:var(--mono); color:var(--muted); transform:translateX(-50%); white-space:nowrap; }
+.tl .flag { position:absolute; top:29px; font-size:10px; font-weight:600; white-space:nowrap; }
+.day .tags { display:flex; gap:5px; margin-top:2px; }
+.day.edit { height:auto; border:1px solid var(--tide-200); border-radius:12px; margin:6px -12px; padding:0 12px; background:#fff; box-shadow:0 16px 36px -18px rgba(11,94,115,.35); }
+.day.edit + .day { border-top:0; }
+.fix { grid-column:1 / -1; padding:0 0 12px; }
+.fix-h { display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--crit); margin-bottom:8px; }
+.fix-h .tag { margin-left:auto; }
+.fgrid { display:grid; grid-template-columns:150px 1fr; gap:10px; }
+.fl label { display:block; margin-bottom:5px; font-size:11.5px; font-weight:600; color:var(--text-2); }
+.fl label i { color:var(--crit); font-style:normal; }
+.inp { display:flex; align-items:center; gap:8px; height:38px; padding:0 11px; border:1px solid var(--control); border-radius:8px; font-size:13px; background:#fff; }
+.inp.focus { border-color:var(--tide-700); box-shadow:0 0 0 3px var(--tide-100); }
+.inp .caret { width:1.5px; height:16px; background:var(--tide-700); margin-left:-6px; }
+.inp svg { color:var(--muted); width:15px; height:15px; }
+.inp .cv { margin-left:auto; }
+.hint { margin-top:5px; font-size:11px; color:var(--muted); display:flex; align-items:center; gap:5px; }
+.hint svg { width:12px; height:12px; color:var(--lagoon); }
+.ta { height:40px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:9px 11px; border:1px solid var(--control); border-radius:8px; font-size:12.5px; color:var(--ink); line-height:1.45; }
+.fix-f { display:flex; align-items:center; gap:8px; margin-top:10px; }
+.fix-f .note { font-size:11px; color:var(--muted); display:flex; align-items:center; gap:6px; flex:1; }
+.fix-f .note svg { width:13px; height:13px; }
+.dr-f { display:flex; align-items:center; gap:10px; padding:12px 22px; border-top:1px solid var(--line); background:var(--subtle); }
+.dr-f .r { margin-left:auto; display:flex; gap:8px; align-items:center; }
+.audit { display:flex; flex-direction:column; gap:0; padding:8px 0 0; }
+.audit h4 { margin:0 0 6px; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:650; display:flex; align-items:center; gap:6px; }
+.au { display:flex; gap:10px; font-size:11.5px; color:var(--text-2); padding:4px 0; position:relative; }
+.au::before { content:""; width:7px; height:7px; border-radius:50%; margin-top:5px; background:var(--control); flex:none; }
+.au.a::before { background:var(--amber-400); }
+.au time { margin-left:auto; color:var(--faint); font-size:11px; white-space:nowrap; padding-left:10px; }
+
+/* ---------- Export ---------- */
+.steps { display:flex; align-items:center; gap:10px; }
+.steps .s { display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--muted); }
+.steps .s i { display:grid; place-items:center; width:24px; height:24px; border-radius:50%; font-style:normal; font-size:11.5px; font-weight:650; border:1.5px solid var(--control); color:var(--muted); background:#fff; }
+.steps .s.done { color:var(--tide-700); } .steps .s.done i { background:var(--tide-700); border-color:var(--tide-700); color:#fff; }
+.steps .s.done i svg { width:12px; height:12px; stroke-width:3; }
+.steps .s.now { color:var(--ink); } .steps .s.now i { border-color:var(--amber-400); background:var(--amber-50); color:var(--amber-700); box-shadow:0 0 0 4px rgba(226,179,60,.16); }
+.steps .ln { width:34px; height:1.5px; background:var(--tide-200); }
+.steps .ln.todo { background:var(--line); }
+.ex-row { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 372px; gap:16px; }
+.checks { display:grid; grid-template-columns:1fr 1fr; gap:0 26px; padding:6px 18px 10px; }
+.ck { display:flex; align-items:flex-start; gap:11px; padding:11px 0; border-bottom:1px solid var(--line-2); }
+.ck:nth-last-child(-n+2) { border-bottom:0; }
+.ck .ic { display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--pos-bg); color:var(--pos); flex:none; margin-top:1px; }
+.ck .ic svg { width:12px; height:12px; stroke-width:3; }
+.ck .ic.w { background:var(--info-bg); color:var(--info); }
+.ck b { display:block; font-size:12.5px; font-weight:600; }
+.ck small { display:block; font-size:11.5px; color:var(--muted); line-height:1.4; margin-top:1px; }
+.ck .v { margin-left:auto; font-size:12px; font-weight:600; color:var(--text-2); white-space:nowrap; padding-left:8px; }
+.tbl-ex { table-layout:fixed; }
+.tbl-ex th, .tbl-ex td { padding:0 9px; }
+.tbl-ex td { height:54px; font-size:12.5px; white-space:nowrap; }
+.tbl-ex tr.total td { background:var(--subtle); font-weight:650; border-bottom:0; height:44px; }
+.tbl-ex tr.done td { color:var(--muted); }
+.confirm { display:flex; flex-direction:column; overflow:hidden; }
+.cf-top { padding:20px 20px 16px; background:linear-gradient(180deg,var(--amber-50),#fff); border-bottom:1px solid var(--line-2); }
+.cf-top .eyebrow { color:var(--amber-700); display:flex; align-items:center; gap:6px; }
+.cf-top h3 { margin:0; font-size:17px; font-weight:700; letter-spacing:-.02em; }
+.cf-top p { margin:5px 0 0; font-size:12.5px; color:var(--text-2); }
+.cf-big { display:flex; gap:0; margin-top:14px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.cf-big div { flex:1; padding:10px 12px; border-right:1px solid var(--line-2); }
+.cf-big div:last-child { border-right:0; }
+.cf-big small { display:block; font-size:11px; color:var(--muted); }
+.cf-big b { font-size:17px; font-weight:650; letter-spacing:-.02em; }
+.cf-body { padding:14px 20px; display:flex; flex-direction:column; gap:11px; flex:1; }
+.kv { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; }
+.kv span { color:var(--muted); }
+.kv b { font-weight:600; }
+.opt { display:flex; gap:10px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; }
+.opt.on { border-color:var(--tide-200); background:var(--tide-50); }
+.opt .cb { margin-top:1px; flex:none; }
+.opt b { display:block; font-size:12.5px; font-weight:600; }
+.opt small { display:block; font-size:11.5px; color:var(--muted); line-height:1.4; margin-top:1px; }
+.prev { display:flex; gap:10px; padding:10px 12px; border-radius:10px; background:var(--subtle); border:1px dashed var(--line); }
+.prev svg { color:var(--muted); margin-top:2px; }
+.prev b { display:block; font-size:12px; font-weight:600; }
+.prev small { display:block; font-size:11px; color:var(--muted); margin-top:1px; }
+.codes { display:flex; flex-wrap:wrap; gap:6px; }
+.code { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 8px; border-radius:6px; background:var(--subtle); border:1px solid var(--line); font-size:11px; color:var(--text-2); }
+.code b { font-family:var(--mono); font-size:10.5px; color:var(--tide-700); font-weight:600; }
+.cf-f { padding:14px 20px 18px; border-top:1px solid var(--line-2); display:flex; flex-direction:column; gap:8px; }
+.cf-f .btn { justify-content:center; height:42px; font-size:13px; }
+.cf-f small { text-align:center; font-size:11px; color:var(--muted); display:flex; justify-content:center; align-items:center; gap:5px; }
+
+/* ---------- Scheduler ---------- */
+.sch-row { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px; }
+.sch { display:flex; flex-direction:column; overflow:hidden; }
+.sg { display:grid; grid-template-columns:176px repeat(7,minmax(0,1fr)); }
+.sg > div { border-right:1px solid var(--line-2); border-bottom:1px solid var(--line-2); }
+.sg > div:nth-child(8n) { border-right:0; }
+.sg .hd { height:52px; padding:8px 10px; background:var(--subtle); }
+.sg .hd b { display:block; font-size:12.5px; font-weight:650; }
+.sg .hd b span { color:var(--muted); font-weight:500; margin-right:3px; }
+.sg .hd small { white-space:nowrap; display:flex; align-items:center; gap:4px; font-size:10.5px; color:var(--muted); margin-top:1px; }
+.sg .hd small svg { width:11px; height:11px; }
+.sg .hd.today { background:var(--amber-50); }
+.sg .hd .cov { font-weight:600; }
+.sg .hd .cov.short { color:var(--pend); }
+.sg .who { display:flex; align-items:center; gap:9px; padding:6px 10px; height:55px; }
+.sg .who b { display:block; font-size:12px; font-weight:600; line-height:1.2; white-space:nowrap; }
+.sg .who small { display:flex; align-items:center; gap:6px; font-size:10.5px; color:var(--muted); margin-top:3px; }
+.sg .who .bar { width:54px; height:4px; }
+.sg .who .ot { color:var(--pend); font-weight:650; }
+.sg .cell { padding:4px; height:55px; }
+.sg .cell.hol { background:#FFFCF3; }
+.sg .grp { grid-column:1 / -1; display:flex; align-items:center; gap:8px; height:28px; padding:0 10px; background:var(--subtle); font-size:10.5px; font-weight:650; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); border-right:0 !important; }
+.sg .grp i { width:8px; height:8px; border-radius:2px; background:var(--c); }
+.sg .grp span { font-weight:500; letter-spacing:0; text-transform:none; }
+.sh { height:100%; border-radius:7px; padding:5px 7px; background:var(--bgc); box-shadow:inset 3px 0 0 var(--c); position:relative; overflow:hidden; }
+.sh b { display:block; font-size:10.5px; font-weight:650; color:var(--c2); white-space:nowrap; line-height:1.25; overflow:hidden; text-overflow:ellipsis; }
+.sh span { display:block; font-family:var(--mono); font-size:10px; color:var(--text-2); white-space:nowrap; letter-spacing:-.02em; margin-top:2px; }
+.sh.bq { --c:var(--tide-700); --c2:var(--tide-800); --bgc:var(--tide-50); }
+.sh.fd { --c:var(--amber-400); --c2:var(--amber-700); --bgc:var(--amber-50); }
+.sh.hk { --c:var(--lagoon); --c2:#0C6A80; --bgc:var(--lagoon-50); }
+.sh.stw { --c:#7C8F98; --c2:#44565F; --bgc:#EEF2F3; }
+.sh.draft { background:#fff; box-shadow:none; border:1.5px dashed var(--c); }
+.sh.open { --c:var(--amber-600); --c2:var(--amber-700); --bgc:var(--amber-50); background:var(--amber-50); box-shadow:none; border:1.5px dashed var(--amber-400); }
+.sh.warn { box-shadow:inset 3px 0 0 var(--pend-dot), 0 0 0 1.5px var(--pend-dot); }
+.sh.swap { box-shadow:inset 3px 0 0 var(--c), 0 0 0 1.5px var(--tide-600); }
+.sh .badge { position:absolute; bottom:5px; right:5px; display:grid; place-items:center; width:16px; height:16px; border-radius:4px; background:#fff; color:var(--pend); }
+.sh .badge svg { width:11px; height:11px; stroke-width:2.4; }
+.sh .badge.sw { color:var(--tide-700); }
+.sh.pto { --c:#B4C1C7; background:repeating-linear-gradient(135deg,#F2F5F6 0 5px,#E9EEF0 5px 10px); box-shadow:none; }
+.sh.pto b { color:var(--neu); }
+.sh-legend { display:flex; gap:16px; align-items:center; padding:10px 14px; border-top:1px solid var(--line-2); margin-top:auto; font-size:11.5px; color:var(--muted); background:var(--subtle); }
+.sh-legend span { display:flex; align-items:center; gap:6px; }
+.sw-i { width:16px; height:12px; border-radius:3px; }
+.rail { display:flex; flex-direction:column; gap:16px; min-height:0; }
+.swap-card .who2 { display:grid; grid-template-columns:1fr 26px 1fr; align-items:stretch; gap:6px; padding:14px 16px 4px; }
+.swap-card .p2 { padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--subtle); }
+.swap-card .p2 .av { width:26px; height:26px; font-size:9.5px; }
+.swap-card .p2 b { display:block; font-size:12px; font-weight:600; margin-top:7px; }
+.swap-card .p2 small { display:block; font-size:10.5px; color:var(--muted); }
+.swap-card .p2 .mono { font-size:10.5px; color:var(--ink); margin-top:4px; display:block; }
+.swap-card .arrow { align-self:center; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--tide-50); color:var(--tide-700); }
+.swap-card .arrow svg { width:14px; height:14px; }
+.imp { padding:6px 16px 4px; }
+.imp div { display:flex; align-items:center; gap:8px; padding:6px 0; font-size:12px; color:var(--text-2); }
+.imp div svg { width:14px; height:14px; color:var(--pos-dot); stroke-width:2.6; }
+.imp div.w svg { color:var(--pend-dot); }
+.card-f { display:flex; gap:8px; padding:12px 16px 14px; }
+.card-f .btn { flex:1; justify-content:center; }
+.otw { padding:12px 16px 14px; display:flex; flex-direction:column; gap:9px; flex:1; }
+.otw > div:last-child { margin-top:auto; }
+.otw .row { display:flex; align-items:center; gap:10px; }
+.otw .row b { display:block; font-size:12.5px; font-weight:600; }
+.otw .row small { display:block; font-size:11px; color:var(--muted); }
+.meter { position:relative; height:8px; border-radius:99px; background:var(--line-2); }
+.meter i { position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:var(--lagoon); }
+.meter u { position:absolute; top:0; bottom:0; border-radius:0 99px 99px 0; background:var(--pend-dot); }
+.meter s { position:absolute; top:-4px; bottom:-4px; width:1.5px; background:var(--ink); opacity:.5; }
+.meter-l { display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); margin-top:4px; }
+.dbars { position:relative; display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end; height:54px; padding:0 0 0 26px; }
+.dbars > div { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%; }
+.dbars .b { position:relative; width:100%; max-width:22px; border-radius:4px; background:var(--lagoon-100); overflow:hidden; }
+.dbars .b i { position:absolute; left:0; right:0; top:0; background:var(--pend-dot); }
+.dbars small { font-size:10px; color:var(--muted); font-weight:600; }
+.dbars .l8 { position:absolute; left:26px; right:0; bottom:calc(18px + 24px); border-top:1px dashed var(--faint); }
+.dbars .l8 span { position:absolute; left:-26px; top:-7px; font-size:9.5px; color:var(--muted); font-style:normal; }
+.sugg { display:flex; gap:9px; padding:10px 11px; border-radius:9px; background:var(--tide-50); font-size:11.5px; color:var(--tide-800); line-height:1.45; }
+.sugg svg { width:15px; height:15px; margin-top:1px; color:var(--tide-700); }
+
+/* ---------- Kiosk ---------- */
+#kiosk { width:1180px; height:820px; align-items:center; justify-content:center; background:radial-gradient(90% 90% at 50% 0%, #E7EEF0, #CBD6DA); }
+.tab { width:1124px; height:772px; padding:16px; border-radius:46px; background:linear-gradient(145deg,#2A3439,#141B1F); box-shadow:0 40px 80px -30px rgba(10,25,35,.55), inset 0 0 0 1.5px #3B474D; position:relative; }
+.tab::before { content:""; position:absolute; top:50%; left:7px; width:4px; height:4px; margin-top:-2px; border-radius:50%; background:#3B4950; }
+.scr { width:100%; height:100%; border-radius:32px; overflow:hidden; display:flex; background:#fff; position:relative; }
+.k-l { width:430px; flex:none; padding:30px 34px; color:#fff; display:flex; flex-direction:column; position:relative; overflow:hidden;
+  background:radial-gradient(110% 80% at 100% 0%, rgba(43,176,201,.35), rgba(43,176,201,0) 55%), linear-gradient(170deg,#0F2B39,#0A1923 70%); }
+.k-l .sun { position:absolute; left:200px; top:60px; width:420px; height:420px; opacity:.95; }
+.k-sb { display:flex; align-items:center; justify-content:space-between; font-size:12px; color:#9FBAC4; font-weight:500; }
+.k-sb span { display:flex; gap:6px; align-items:center; }
+.k-sb svg { width:14px; height:14px; }
+.k-brand { display:flex; align-items:center; gap:10px; margin-top:26px; }
+.k-brand b { font-size:20px; font-weight:650; letter-spacing:-.035em; }
+.k-site { margin-top:auto; position:relative; z-index:1; }
+.k-site small { font-size:12px; color:#8FB2BF; font-weight:500; letter-spacing:.06em; text-transform:uppercase; }
+.k-site h2 { margin:6px 0 0; font-size:30px; line-height:1.15; font-weight:650; letter-spacing:-.03em; }
+.k-site p { margin:8px 0 0; display:flex; align-items:center; gap:7px; font-size:13.5px; color:#B3C9D1; }
+.k-site p svg { width:15px; height:15px; }
+.k-time { margin-top:34px; position:relative; z-index:1; }
+.k-time b { font-size:96px; font-weight:600; letter-spacing:-.05em; line-height:.9; font-variant-numeric:tabular-nums; }
+.k-time b span { font-size:26px; font-weight:500; letter-spacing:0; margin-left:6px; color:#B3C9D1; }
+.k-time p { margin:12px 0 0; font-size:15px; color:#C7D8DE; }
+.k-meta { display:flex; gap:8px; margin-top:22px; position:relative; z-index:1; }
+.k-meta span { display:flex; align-items:center; gap:6px; height:28px; padding:0 11px; border-radius:99px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.09); font-size:11.5px; color:#C7D8DE; font-weight:500; }
+.k-meta span svg { width:13px; height:13px; }
+.k-meta .on::before { content:""; width:6px; height:6px; border-radius:50%; background:#7FD06A; }
+.k-r { flex:1; padding:30px 40px 30px; display:flex; flex-direction:column; background:linear-gradient(180deg,#FBFCFC,#F3F6F6); }
+.k-steps { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--muted); }
+.k-steps span { display:flex; align-items:center; gap:7px; }
+.k-steps span i { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--tide-700); color:#fff; }
+.k-steps span i svg { width:11px; height:11px; stroke-width:3; }
+.k-steps span.now i { background:var(--amber-50); border:1.5px solid var(--amber-400); }
+.k-steps span.now i::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--amber-400); }
+.k-steps span.done { color:var(--tide-700); }
+.k-steps span.now { color:var(--ink); }
+.k-steps em { width:28px; height:1.5px; background:var(--tide-200); }
+.k-steps .later { margin-left:auto; color:var(--muted); font-weight:500; display:flex; gap:6px; align-items:center; }
+.k-steps .later svg { width:14px; height:14px; }
+.k-who { display:flex; gap:22px; align-items:center; margin-top:28px; }
+.cam { position:relative; width:150px; height:150px; flex:none; border-radius:22px; overflow:hidden; background:radial-gradient(80% 80% at 50% 30%, #3D5A66, #1B2F39); }
+.cam .face { position:absolute; left:50%; top:14px; width:118px; transform:translateX(-50%); }
+.cam .scanl { position:absolute; left:14px; right:14px; top:58px; height:2px; background:linear-gradient(90deg,transparent,var(--amber-400),transparent); opacity:.7; }
+.cam .cr { position:absolute; width:22px; height:22px; border-color:var(--amber-400); border-style:solid; border-width:0; }
+.cam .cr.a { top:10px; left:10px; border-top-width:3px; border-left-width:3px; border-top-left-radius:8px; }
+.cam .cr.b { top:10px; right:10px; border-top-width:3px; border-right-width:3px; border-top-right-radius:8px; }
+.cam .cr.c { bottom:10px; left:10px; border-bottom-width:3px; border-left-width:3px; border-bottom-left-radius:8px; }
+.cam .cr.d { bottom:10px; right:10px; border-bottom-width:3px; border-right-width:3px; border-bottom-right-radius:8px; }
+.cam .ok { position:absolute; left:10px; right:10px; bottom:10px; display:flex; align-items:center; justify-content:center; gap:5px; height:24px; border-radius:7px; background:rgba(10,25,35,.72); color:#fff; font-size:10.5px; font-weight:600; }
+.cam .ok svg { width:12px; height:12px; color:#7FD06A; stroke-width:3; }
+.k-who small { font-size:12.5px; color:var(--muted); font-weight:500; }
+.k-who h3 { margin:2px 0 0; font-size:30px; font-weight:700; letter-spacing:-.03em; line-height:1.15; }
+.k-who .mono { font-size:12px; color:var(--muted); }
+.k-shift { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+.k-act { display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:14px; margin-top:28px; }
+.ka { display:flex; flex-direction:column; justify-content:space-between; height:174px; padding:18px; border-radius:18px; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); color:var(--ink); }
+.ka .k-ic { display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:var(--tide-50); color:var(--tide-700); }
+.ka .k-ic svg { width:22px; height:22px; }
+.ka b { display:block; font-size:19px; font-weight:650; letter-spacing:-.02em; }
+.ka small { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+.ka.main { background:linear-gradient(160deg,#127A93,var(--tide-700) 55%, var(--tide-800)); border-color:var(--tide-800); color:#fff; box-shadow:0 18px 30px -16px rgba(11,94,115,.7), inset 0 1px 0 rgba(255,255,255,.15); position:relative; overflow:hidden; }
+.ka.main .k-ic { background:rgba(255,255,255,.14); color:#fff; }
+.ka.main small { color:#C6E3EA; }
+.ka.main .go { position:absolute; right:18px; top:18px; display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--amber-400); color:var(--night); }
+.ka.main .go svg { width:20px; height:20px; stroke-width:2.4; }
+.ka.dis { background:#F5F7F8; box-shadow:none; color:#9AAAB2; }
+.ka.dis .k-ic { background:#EAEFF1; color:#A4B3BA; }
+.ka.dis small { color:#A4B3BA; }
+.k-note { display:flex; gap:12px; align-items:center; margin-top:18px; padding:13px 16px; border-radius:14px; background:var(--amber-50); border:1px solid var(--amber-100); font-size:13px; color:#6E5512; }
+.k-note svg { width:18px; height:18px; color:var(--amber-600); }
+.k-note b { font-weight:650; color:#5A440B; }
+.k-info { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+.k-info > div { padding:13px 15px; border-radius:14px; background:#fff; border:1px solid var(--line); }
+.k-info small { display:block; font-size:11.5px; color:var(--muted); font-weight:500; }
+.k-info b { display:block; margin-top:3px; font-size:14px; font-weight:650; letter-spacing:-.01em; }
+.k-info b em { font-style:normal; font-size:12px; color:var(--muted); font-weight:500; }
+.k-info span { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
+.k-foot { display:flex; align-items:center; gap:10px; margin-top:auto; font-size:12.5px; color:var(--muted); }
+.k-foot .btn { height:44px; padding:0 18px; font-size:13.5px; border-radius:11px; }
+.k-foot .r { margin-left:auto; display:flex; align-items:center; gap:8px; }
+.cd { display:flex; align-items:center; gap:8px; }
+.cd svg { width:22px; height:22px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Lucide icons (ISC), inlined -->
+    <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-calclock" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4M8 2v4M3 10h5"/><circle cx="16" cy="16" r="6"/><path d="M16 14v2.2l1.6 1"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-alertc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5 8.5 10.5 2 17M16 7h6v6"/></symbol>
+    <symbol id="i-trenddn" viewBox="0 0 24 24"><path d="M22 17 13.5 8.5 8.5 13.5 2 7M16 17h6v-6"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h2M14 13h2M8 17h2M14 17h2"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2"/></symbol>
+    <symbol id="i-cloudoff" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 0 1 2.5 8.25"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.94 14.06 4 12l5.94-2.06L12 4l2.06 5.94L20 12l-5.94 2.06L12 20z"/></symbol>
+
+    <!-- Kairo mark: a K whose upper arm reaches a small amber sun with a clock hand -->
+    <symbol id="kmark" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="9" fill="url(#kg)"/>
+      <path d="M10.5 8.5v15" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M10.8 17.2 18.2 10.4M14.2 15.2l7.3 8.3" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <circle cx="22.6" cy="8.6" r="3.6" fill="#E2B33C"/>
+      <path d="M22.6 6.9v1.8l1.2.7" stroke="#0A1923" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1690AC"/><stop offset="1" stop-color="#0B5E73"/></linearGradient>
+  </defs>
+</svg>
+
+<!-- Screens are filled by the script below -->
+<section class="screen" id="dashboard"></section>
+<section class="screen" id="week"></section>
+<section class="screen" id="timecard"></section>
+<section class="screen" id="export"></section>
+<section class="screen" id="scheduler"></section>
+<section class="screen" id="kiosk"></section>
+
+<script>
+const I = (n, cls = '') => `<svg class="i ${cls}"><use href="#i-${n}"/></svg>`;
+const MARK = (s = 30) => `<svg width="${s}" height="${s}" style="flex:none"><use href="#kmark"/></svg>`;
+const fmt = n => n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fmt0 = n => Math.round(n).toLocaleString('en-US');
+
+/* ---------- Fictional data ---------- */
+const CLIENTS = [
+  { id:'HH', name:'Harborline Hospitality', city:'Seaport, CA', people:64, appr:49, ex:6, stage:['crit','Fixing exceptions'], next:'Fix 6', col:['#D3EAEF','#084B5C'] },
+  { id:'NC', name:'Northwind Catering', city:'Oakland, CA', people:41, appr:41, ex:0, stage:['tide','Ready to export'], next:'Export', col:['#FAEDC6','#8C6810'] },
+  { id:'PL', name:'Pinecrest Logistics', city:'Stockton, CA', people:58, appr:44, ex:5, stage:['pend','Approving'], next:'Approve 9', col:['#E5F0E1','#3B6A2D'] },
+  { id:'SR', name:'Silverleaf Resort & Spa', city:'Napa, CA', people:33, appr:33, ex:0, stage:['neu lock','Exported · locked'], next:null, col:['#ECF0F1','#56676F'] },
+  { id:'CR', name:'Cedar Row Events', city:'Sacramento, CA', people:16, appr:1, ex:3, stage:['info','Reviewing flags'], next:'Review 3', col:['#F8E5E2','#984036'] },
+];
+
+function shell(active, crumbs, scopeHtml, body) {
+  const nav = (k, ic, label, extra = '') => `<a class="${k === active ? 'on' : ''}">${I(ic)}${label}${extra}</a>`;
+  return `
+  <aside class="side">
+    <div class="brand">${MARK(30)}<b>kairo</b><small>OPS</small></div>
+    <div class="tenant-sw"><i>TS</i><div><b>Tidewater Staffing</b><small>5 clients · 212 people</small></div>${I('updown')}</div>
+    <div class="nav-g">Operate</div>
+    <nav class="nav">
+      ${nav('dash','dash','Dashboard')}
+      ${nav('week','clip','Work week','<em>14</em>')}
+      ${nav('sched','calclock','Scheduler','<em class="q">3</em>')}
+      ${nav('export','bank','Payroll export')}
+    </nav>
+    <div class="nav-g" style="margin-top:18px">Workforce</div>
+    <nav class="nav">
+      ${nav('people','users','People')}
+      ${nav('clocks','tablet','Clocks','<em>2</em>')}
+      ${nav('clients','building','Clients')}
+    </nav>
+    <div class="nav-g" style="margin-top:18px">Insight</div>
+    <nav class="nav">
+      ${nav('reports','chart','Reports')}
+      ${nav('audit','history','Audit log')}
+    </nav>
+    <div class="grow"></div>
+    <div class="me"><span class="av n">MO</span><div><b>Maya Okafor</b><small>Payroll admin</small></div>${I('sliders')}</div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <div class="crumbs">${crumbs}</div>
+      ${scopeHtml}
+      <div class="sp"></div>
+      <div class="search">${I('search')}Search people, IDs, clocks<kbd>⌘K</kbd></div>
+      <span class="ib">${I('help')}</span>
+      <span class="ib">${I('bell')}<span class="dot"></span></span>
+    </header>
+    <div class="page">${body}</div>
+  </div>`;
+}
+const scope = (client, week, badge = 'HH') => `<div class="scope">
+  <span class="cl">${client ? `<i>${badge}</i>${client}` : `${I('building')}All clients`}${I('down')}</span>
+  <span>${I('left')}<span>${week}</span>${I('right')}</span></div>`;
+
+/* ---------- Sun motif (hero + kiosk) ---------- */
+function sunSvg(size = 300, cx = 150, cy = 150) {
+  let ticks = '';
+  for (let k = 0; k < 60; k++) {
+    const a = k * 6 * Math.PI / 180, long = k % 5 === 0;
+    const r1 = long ? 112 : 116, r2 = 122;
+    ticks += `<line x1="${cx + r1 * Math.sin(a)}" y1="${cy - r1 * Math.cos(a)}" x2="${cx + r2 * Math.sin(a)}" y2="${cy - r2 * Math.cos(a)}" stroke="rgba(226,179,60,${long ? .55 : .22})" stroke-width="${long ? 2 : 1.2}" stroke-linecap="round"/>`;
+  }
+  return `<svg viewBox="0 0 ${size} ${size}" class="sun" aria-hidden="true">
+    <defs><radialGradient id="sg${size}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F3CD63"/><stop offset=".6" stop-color="#E2B33C"/><stop offset="1" stop-color="#C9921C"/></radialGradient>
+    <radialGradient id="sglow${size}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(226,179,60,.35)"/><stop offset="1" stop-color="rgba(226,179,60,0)"/></radialGradient></defs>
+    <circle cx="${cx}" cy="${cy}" r="150" fill="url(#sglow${size})"/>
+    <circle cx="${cx}" cy="${cy}" r="96" fill="none" stroke="rgba(255,255,255,.06)"/>
+    <circle cx="${cx}" cy="${cy}" r="140" fill="none" stroke="rgba(255,255,255,.05)"/>
+    ${ticks}
+    <circle cx="${cx}" cy="${cy}" r="58" fill="url(#sg${size})"/>
+    <path d="M${cx} ${cy - 34}V${cy}l22 13" stroke="#0A1923" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/>
+  </svg>`;
+}
+
+function ring(v, total, size = 78, stroke = 7, col = 'var(--amber-400)', track = 'rgba(255,255,255,.1)') {
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, d = c * v / total;
+  return `<svg viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${track}" stroke-width="${stroke}"/>
+  <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${d} ${c}" transform="rotate(-90 ${size/2} ${size/2})"/>
+  <text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="${size > 90 ? 19 : 15}" font-weight="650" font-family="Inter">${Math.round(v/total*100)}%</text></svg>`;
+}
+function spark(data, w = 96, h = 34, col = 'var(--lagoon)', fill = 'rgba(43,176,201,.12)') {
+  const mn = Math.min(...data), mx = Math.max(...data), pad = 3;
+  const pts = data.map((v, k) => [k * (w - 2*pad) / (data.length - 1) + pad, h - pad - (v - mn) / (mx - mn || 1) * (h - 2*pad)]);
+  const line = pts.map((p, k) => (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${line} L${last[0]} ${h} L${pts[0][0]} ${h}Z" fill="${fill}"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="#fff" stroke="${col}" stroke-width="2"/></svg>`;
+}
+
+/* ===================== 1. Dashboard ===================== */
+const EXC = [['Missing punch',6,'crit-dot'],['Short or missed meal',4,'pend-dot'],['Late or left early',2,'amber-400'],['Unregistered clock',1,'info-dot'],['Open punch request',1,'lagoon']];
+function dashboard() {
+  const days = [['Mon',1268,62],['Tue',1301,71],['Wed',1322,88],['Thu',1410,142,1],['Fri',1236,96],['Sat',1005,58],['Sun',642,24]];
+  const W = 420, H = 168, bw = 30, gap = (W - 40 - days.length * bw) / (days.length - 1), mx = 1600;
+  let bars = '', grid = '';
+  [0, 400, 800, 1200, 1600].forEach(v => { const y = H - 20 - v / mx * (H - 30); grid += `<line x1="40" x2="${W}" y1="${y}" y2="${y}" stroke="#EDF1F2"/><text x="32" y="${y + 3.5}" text-anchor="end" font-size="10" fill="#94A4AC" font-family="Inter">${v ? (v/1000).toFixed(1).replace('.0','') + 'k' : '0'}</text>`; });
+  days.forEach((d, k) => {
+    const x = 40 + k * (bw + gap), hr = d[1] / mx * (H - 30), ho = d[2] / mx * (H - 30), y0 = H - 20;
+    bars += `<rect x="${x}" y="${y0 - hr}" width="${bw}" height="${hr}" rx="3" fill="${d[3] ? '#0B5E73' : '#2BB0C9'}"/>`;
+    bars += `<rect x="${x}" y="${y0 - hr - ho - 2}" width="${bw}" height="${ho}" rx="3" fill="#E2B33C"/>`;
+    bars += `<text x="${x + bw/2}" y="${H - 4}" text-anchor="middle" font-size="10.5" fill="${d[3] ? '#8C6810' : '#677B85'}" font-weight="${d[3] ? 650 : 500}" font-family="Inter">${d[0]}</text>`;
+    if (d[3]) bars += `<text x="${x + bw/2}" y="${y0 - hr - ho - 8}" text-anchor="middle" font-size="9.5" fill="#8C6810" font-weight="650" font-family="Inter">HOL</text>`;
+  });
+  const rows = CLIENTS.map(c => `<tr>
+    <td><div class="cl-name"><i style="background:${c.col[0]};color:${c.col[1]}">${c.id}</i><div><b>${c.name}</b><small>${c.city}</small></div></div></td>
+    <td><div class="prog"><div class="bar"><i class="${c.appr === c.people ? 'pos' : ''}" style="width:${c.appr / c.people * 100}%"></i></div><span class="num">${c.appr}/${c.people}</span></div></td>
+    <td class="r num">${c.ex ? `<b style="color:var(--crit)">${c.ex}</b>` : '<span style="color:var(--faint)">0</span>'}</td>
+    <td style="padding-left:18px"><span class="st ${c.stage[0]}">${c.stage[0].includes('lock') ? I('lock') : ''}${c.stage[1]}</span></td>
+    <td class="r">${c.next ? `<span class="pill">${c.next}${I('arrow')}</span>` : `<span class="pill out" style="color:var(--muted)">${I('download')}File</span>`}</td></tr>`).join('');
+  const body = `
+  <div class="hero">
+    ${sunSvg()}
+    <div class="hero-l">
+      <div class="ey">Tue, Dec 1 · Week 48 <span class="tag amber">Closes Thu 5:00 pm</span></div>
+      <h1>Good morning, Maya</h1>
+      <p class="lead">Week of Nov 23–29 · 5 clients · Thanksgiving holiday pay applied on Thu</p>
+      <div class="flow">
+        <span class="s done"><i>${I('check')}</i>Open</span><span class="ln done"></span>
+        <span class="s done"><i>${I('check')}</i>Punches</span><span class="ln done"></span>
+        <span class="s done"><i>${I('check')}</i>Flags</span><span class="ln done"></span>
+        <span class="s now"><i></i>Fixes</span><span class="ln"></span>
+        <span class="s"><i>5</i>Approve</span><span class="ln"></span>
+        <span class="s"><i>6</i>Export</span><span class="ln"></span>
+        <span class="s"><i>7</i>Lock</span>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="hpanel">${ring(168, 212, 96, 8)}
+        <div class="hkv">
+          <div><span>${I('clip')}Timecards approved</span><b class="num">168<small>/212</small></b></div>
+          <div><span>${I('timer')}Hours to approve</span><b class="num">1,486<small>h</small></b></div>
+          <div><span>${I('alert')}Exceptions open</span><b class="amb num">14</b></div>
+          <div><span>${I('bank')}Ready to export</span><b class="num">2<small>/5 clients</small></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="metrics">
+    <div class="card metric"><header>Hours worked<span class="chip">${I('clock')}</span></header><div class="v"><b class="num">7,936<span>h</span></b>${spark([7420,7610,7380,7702,7815,7690,7750,7936])}</div><p><span class="delta up">${I('trend')}2.4%</span>last week · Nov 16–22</p></div>
+    <div class="card metric"><header>Overtime<span class="chip amber">${I('timer')}</span></header><div class="v"><b class="num">498<span>h</span></b>${spark([560,548,575,530,521,540,512,498], 96, 34, '#C9921C', 'rgba(226,179,60,.16)')}</div><p><span class="delta dn">${I('trenddn')}0.4 pts</span>6.3% of hours worked</p></div>
+    <div class="card metric"><header>Meal premiums<span class="chip pend">${I('utensils')}</span></header><div class="v"><b class="num">23</b><span class="tag pend" style="margin-bottom:3px">11 at Pinecrest</span></div><p>No meal by the end of the 5th hour</p></div>
+    <div class="card metric"><header>Clocks online<span class="chip lagoon">${I('tablet')}</span></header><div class="v"><b class="num">37<span>/39</span></b><span class="tag crit" style="margin-bottom:3px">2 offline</span></div><p>Cedar Row Events · last sync 6:12 am</p></div>
+  </div>
+  <div class="dash-row">
+    <div class="card" style="display:flex;flex-direction:column">
+      <div class="card-h"><h3>Week close by client</h3><span class="sub">Nov 23–29</span><div class="r"><span class="btn sm">${I('filter')}All stages</span></div></div>
+      <table class="tbl-dash"><thead><tr><th>Client</th><th style="width:140px">Approved</th><th class="r" style="width:54px">Flags</th><th style="width:146px;padding-left:18px">Stage</th><th class="r" style="width:128px">Next</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="dash-col">
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <div class="card-h"><h3>Hours by day</h3><span class="sub">8,725 h this week</span><div class="r legend"><span style="--c:#2BB0C9">Regular</span><span style="--c:#E2B33C">Overtime</span></div></div>
+        <div style="padding:10px 18px 8px;flex:1;display:flex;align-items:flex-end"><svg width="100%" viewBox="0 0 ${W} ${H}">${grid}${bars}</svg></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Exceptions by type</h3><span class="sub">14 open</span><div class="r"><span class="pill">Open queue${I('arrow')}</span></div></div>
+        <div class="ex-list">
+          <div class="stack">${EXC.map(e => `<i style="flex:${e[1]};background:var(--${e[2]})"></i>`).join('')}</div>
+          <div class="ex-leg">${EXC.map(e => `<span><i style="background:var(--${e[2]})"></i>${e[0]}<b class="num">${e[1]}</b></span>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  return shell('dash', `<span>Operate</span>${I('right')}<b>Dashboard</b>`, scope(null, 'Nov 23 – 29, 2026'), body);
+}
+
+/* ===================== 2. Work week ===================== */
+const toMin = t => { const m = t.match(/(\d+):(\d+)([ap])/); let h = +m[1] % 12; if (m[3] === 'p') h += 12; return h * 60 + +m[2]; };
+const hrsOf = (i, o, meal = 30) => { let d = toMin(o) - toMin(i); if (d < 0) d += 1440; return Math.round((d - meal) / 6) / 10; };
+// cell codes: "6:58a-3:29p" worked · "x" off · "!3:02p" missing out · "m:..." meal premium · "l18:..." late · "r:..." punch request · "s8" sick
+const EMP = [
+  ['Jonah Whitaker','Banquet Server','KR-20502','a',['x','3:04p-11:36p','!3:02p','1:58p-11:41p','m:2:55p-10:12p','3:01p-11:30p','x'],'fix'],
+  ['Amara Nwosu','Room Attendant','KR-20457','s',['7:00a-3:31p','6:58a-3:30p','!6:54a','6:59a-3:30p','x','7:03a-3:31p','x'],'fix'],
+  ['Dmitri Volkov','Houseman','KR-20433','t',['6:55a-3:30p','l18:7:18a-3:32p','6:58a-3:29p','x','6:59a-3:34p','7:00a-3:30p','x'],'pend'],
+  ['Priya Raman','Banquet Captain','KR-20377','r',['x','1:30p-11:42p','2:00p-11:48p','12:58p-11:55p','2:02p-11:31p','2:00p-11:15p','x'],'pend'],
+  ['Kofi Mensah','Banquet Server','KR-20515','t',['x','3:00p-11:33p','3:05p-11:30p','1:59p-11:52p','2:58p-11:36p','3:00p-11:30p','x'],'pend'],
+  ['Lucía Paredes','Room Attendant','KR-20418','l',['6:58a-3:29p','7:01a-3:33p','6:57a-3:30p','6:59a-3:31p','7:02a-3:30p','x','x'],'pos'],
+  ['Mateo Ibarra','Steward','KR-20549','g',['3:00p-11:30p','3:02p-11:29p','x','2:56p-11:58p','3:00p-11:31p','x','4:00p-11:00p'],'pos'],
+  ['Hana Sato','Front Desk Agent','KR-20461','l',['6:45a-3:15p','6:44a-3:16p','6:46a-3:15p','x','x','6:45a-3:14p','6:44a-3:15p'],'pos'],
+  ['Grace Abernathy','Room Attendant','KR-20488','a',['7:00a-3:30p','s8','s8','6:58a-3:32p','7:01a-3:29p','x','x'],'pos'],
+  ['Elena Marchetti','Laundry Attendant','KR-20526','s',['6:00a-2:30p','6:02a-2:31p','5:58a-2:30p','x','6:00a-2:33p','6:01a-2:30p','x'],'pos'],
+  ['Samuel Okonjo','Houseman','KR-20539','g',['x','7:00a-3:30p','7:02a-3:31p','6:57a-3:28p','7:00a-3:30p','x','8:00a-2:30p'],'pos'],
+];
+const STATUS = { fix:['crit','Needs fix'], pos:['pos','Approved'], pend:['info','Ready'] };
+function cellHtml(code, dayIdx) {
+  const hol = dayIdx === 3;
+  if (code === 'x') return `<span class="off">Off</span>`;
+  if (code[0] === 's') return `<div class="pc" style="color:var(--muted)">Sick</div><div class="ph2">${code.slice(1)}.0 h · PTO</div>`;
+  if (code[0] === '!') return `<div class="pc">${code.slice(1)}–<span class="q">?</span></div><div class="ph2"><span class="st crit">Missing out</span></div>`;
+  let flag = '', c = code;
+  if (c.startsWith('m:')) { c = c.slice(2); flag = `<span class="st pend">Meal premium</span>`; }
+  else if (c.startsWith('r:')) { c = c.slice(2); flag = `<span class="st info">Punch request</span>`; }
+  else if (c[0] === 'l') { const p = c.indexOf(':'); flag = `<span class="st pend">Late ${c.slice(1, p)}m</span>`; c = c.slice(p + 1); }
+  const [i, o] = c.split('-'), h = hrsOf(i, o, code.startsWith('m:') ? 0 : 30);
+  return `<div class="pc">${i}–${o}</div><div class="ph2">${flag || `${fmt(h)} h${hol ? ' <span class="tag amber" style="height:16px;padding:0 5px;font-size:9.5px">HOL</span>' : ''}`}</div>`;
+}
+function totals(cells) {
+  let reg = 0, ot = 0;
+  cells.forEach(code => {
+    if (code === 'x' || code[0] === '!') return;
+    if (code[0] === 's') { reg += +code.slice(1); return; }
+    let c = code.replace(/^(m|r|l\d+):/, ''); const [i, o] = c.split('-'); const h = hrsOf(i, o, code.startsWith('m:') ? 0 : 30);
+    reg += Math.min(h, 8); ot += Math.max(0, h - 8);
+  });
+  if (reg > 40) { ot += reg - 40; reg = 40; }
+  return [reg + ot, ot];
+}
+function weekTable(selected) {
+  const days = [['Mon','23'],['Tue','24'],['Wed','25'],['Thu','26'],['Fri','27'],['Sat','28'],['Sun','29']];
+  const head = `<tr><th style="width:38px;padding-right:0"><span class="cb mixed"></span></th><th style="width:212px;padding-left:4px">Employee</th>${days.map((d, k) => `<th class="dcol${k === 3 ? ' hol' : ''}">${d[0]} <b>${d[1]}</b>${k === 3 ? ' <span class="tag amber" style="height:17px;padding:0 5px;font-size:9.5px;margin-left:3px">HOL</span>' : ''}</th>`).join('')}<th class="r" style="width:54px">Total</th><th class="r" style="width:44px">OT</th><th style="width:104px;padding-left:16px">Status</th></tr>`;
+  const rows = EMP.map((e, k) => {
+    const [tot, ot] = totals(e[4]), s = STATUS[e[5]], sel = selected.includes(k);
+    return `<tr class="${sel ? 'sel' : ''} ${e[5] === 'fix' ? 'fix' : ''}"><td style="padding-right:0"><span class="cb ${sel ? 'on' : ''}">${sel ? I('check') : ''}</span></td>
+    <td class="emp"><div class="emp-c"><span class="av ${e[3]}">${e[0].split(' ').map(w => w[0]).join('')}</span><div><b>${e[0]}</b><small>${e[1]} · <span class="mono">${e[2]}</span></small></div></div></td>
+    ${e[4].map((c, d) => `<td class="${d === 3 ? 'hol' : ''}">${cellHtml(c, d)}</td>`).join('')}
+    <td class="r tot num"><b>${e[5] === 'fix' ? '<span style="color:var(--faint)">—</span>' : fmt(tot)}</b></td><td class="r num" style="font-size:12px;color:${ot ? 'var(--amber-700)' : 'var(--faint)'};font-weight:${ot ? 600 : 400}">${e[5] === 'fix' ? '—' : fmt(ot)}</td>
+    <td style="padding-left:16px"><span class="st ${s[0]}">${s[1]}</span></td></tr>`;
+  }).join('');
+  return `<table class="grid"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+}
+function weekBody(selected) {
+  return `
+  <div class="phd">
+    <div><p class="eyebrow">Harborline Hospitality · Housekeeping, Banquets, Front desk</p><h1>Work week · Nov 23–29</h1></div>
+    <div class="r">
+      <div class="track"><span class="done">${I('check')}Open</span><i></i><span class="done">${I('check')}Punches</span><i></i><span class="done">${I('check')}Flags</span><i></i><span class="now">Fixes · 6</span><i></i><span>Approve</span><i></i><span>Export</span><i></i><span>Lock</span></div>
+    </div>
+  </div>
+  <div class="card wk">
+    <div class="wk-tools">
+      <div class="seg"><span class="on">All <em>64</em></span><span>Needs fix <em>6</em></span><span>Ready <em>9</em></span><span>Approved <em>49</em></span></div>
+      <span class="field" style="width:178px">${I('users')}All departments<span class="cv">${I('down')}</span></span>
+      <span class="field ph" style="width:200px">${I('search')}Name or ID</span>
+      <div class="r"><span class="btn">${I('download')}Export CSV</span><span class="btn">${I('lock')}Lock week</span><span class="btn p">${I('check')}Approve ready (9)</span></div>
+    </div>
+    ${selected.length ? `<div class="bulk"><span class="cb on">${I('check')}</span><span><b>${selected.length} selected</b> · ${fmt(selected.reduce((a, k) => a + totals(EMP[k][4])[0], 0))} h</span><span style="color:var(--muted)">·</span><span>Confirmed by each employee, no open exceptions</span>
+      <div class="r"><span class="btn sm ghost">Clear</span><span class="btn sm p">${I('check')}Approve ${selected.length}</span></div></div>` : ''}
+    ${weekTable(selected)}
+    <div class="wk-foot"><span>Sorted by <b style="color:var(--text-2)">status</b> · rounding to the nearest 6 min · CA daily and weekly overtime</span><div class="r">1–11 of 64 <span class="ib b" style="width:28px;height:28px">${I('left')}</span><span class="ib b" style="width:28px;height:28px">${I('right')}</span></div></div>
+  </div>`;
+}
+function week() {
+  return shell('week', `<span>Operate</span>${I('right')}<b>Work week</b>`, scope('Harborline Hospitality', 'Nov 23 – 29, 2026'), weekBody([2, 3, 4]));
+}
+
+/* ===================== 3. Timecard drawer ===================== */
+function timecard() {
+  // timeline scale 12:00 pm → 12:00 am (12 h)
+  const S = 12 * 60, E = 24 * 60, pct = t => ((t - S) / (E - S) * 100).toFixed(2) + '%';
+  const seg = (a, b, cls = 'w', extra = '') => { const x = toMin(a), y = b === '12:00a' ? 1440 : toMin(b); return `<span class="${cls}" style="left:${pct(x)};width:${((y - x) / (E - S) * 100).toFixed(2)}%;${extra}"></span>`; };
+  const lb = (t, txt) => `<span class="lb" style="left:${pct(t === '12:00a' ? 1440 : toMin(t))}">${txt || t}</span>`;
+  const day = (d, dt, tl, h, extra = '') => `<div class="day ${extra}"><div class="d"><b>${d}</b><small>${dt.replace('Nov ','')}</small></div><div class="tl"><span class="rail"></span>${tl}</div><div class="h num">${h}</div></div>`;
+  const ticks = ['12p','2p','4p','6p','8p','10p','12a'].map((t, k) => `<span style="left:${k / 6 * 100}%">${t}</span>`).join('');
+  const drawer = `
+  <aside class="drawer">
+    <div class="dr-h">
+      <div class="dr-nav"><span class="ib b" style="width:30px;height:30px">${I('x')}</span>Timecard · Nov 23–29<div class="r"><span>1 of 6 needing a fix</span><span class="ib b" style="width:30px;height:30px">${I('left')}</span><span class="ib b" style="width:30px;height:30px">${I('right')}</span></div></div>
+      <div class="dr-id"><span class="av a">JW</span><div><h2>Jonah Whitaker</h2><p>Banquet Server · <span class="mono">KR-20502</span> · Hourly · CA overtime rules</p></div>
+        <div class="r"><span class="st crit">Needs fix</span><p style="margin:3px 0 0;font-size:11.5px;color:var(--muted)">1 missing punch</p></div></div>
+      <div class="asg">
+        <div class="p"><span class="chip" style="width:26px;height:26px">${I('building')}</span><div><b>Harborline Hospitality</b><small>Banquets · primary</small></div><span class="h num">32.5 h</span></div>
+        <div><span class="chip amber" style="width:26px;height:26px">${I('building')}</span><div><b>Northwind Catering</b><small>Events · same employer</small></div><span class="h num">9.0 h</span></div>
+      </div>
+    </div>
+    <div class="hrs">
+      <div><small>Total so far</small><b class="num">41.5<span>h</span></b></div>
+      <div><small>Regular</small><b class="num">39.3<span>h</span></b></div>
+      <div><small>Overtime</small><b class="num" style="color:var(--amber-700)">2.2<span>h</span></b></div>
+      <div><small>Holiday</small><b class="num">9.2<span>h</span></b></div>
+      <div><small>Meal premium</small><b class="num" style="color:var(--pend)">1<span>h</span></b></div>
+    </div>
+    <div class="dr-body">
+      <div class="axis"><span></span><div class="t">${ticks}</div><span style="text-align:right">Hours</span></div>
+      ${day('Mon','Nov 23', `<span class="flag" style="left:0;color:var(--amber-700);top:9px;font-weight:600;display:flex;align-items:center;gap:6px;background:#fff;padding-right:8px"><span class="tag amber">Northwind Catering</span>Events · 7:00a–4:30p · other assignment</span>`, '9.0')}
+      ${day('Tue','Nov 24', seg('3:04p','7:00p') + seg('7:00p','7:30p','m') + seg('7:30p','11:36p') + lb('3:04p') + lb('11:36p'), '8.0')}
+      <div class="day edit">
+        <div class="d"><b>Wed</b><small>25</small></div>
+        <div class="tl"><span class="rail"></span>${seg('3:02p','7:10p')}${seg('7:10p','7:41p','m')}${seg('7:41p','11:34p','gap')}${lb('3:02p')}${lb('11:34p','11:34p?')}</div>
+        <div class="h"><span class="tag crit">Open</span></div>
+        <div class="fix">
+          <div class="fix-h">${I('alertc')}Missing clock-out · Lobby clock 2 recorded no punch after the meal<span class="tag tide">${I('pencil')}Editing</span></div>
+          <div class="fgrid">
+            <div class="fl"><label>Clock-out <i>*</i></label><div class="inp focus">${I('clock')}<span class="mono">11:34 pm</span><span class="caret"></span></div><div class="hint">${I('sparkle')}Event close 11:30 pm</div></div>
+            <div class="fl"><label>Reason <i>*</i></label><div class="inp">Forgot to clock out<span class="cv">${I('down')}</span></div><div class="hint" style="color:var(--muted)">${I('info')}Shown to Jonah when he confirms</div></div>
+          </div>
+          <div class="fl" style="margin-top:10px"><label>Audit note</label><div class="ta">Captain Priya Raman confirmed: Winter Gala closed 11:30 pm, Jonah left with the crew.</div></div>
+          <div class="fix-f"><span class="note">${I('history')}Saved to the audit trail · clears this week's approvals for Jonah</span><span class="btn sm">Cancel</span><span class="btn sm p">${I('check')}Save fix</span></div>
+        </div>
+      </div>
+      ${day('Thu','Nov 26', seg('1:58p','6:30p') + seg('6:30p','7:00p','m') + seg('7:00p','11:41p') + lb('1:58p') + lb('11:41p') , '9.2', '').replace('<div class="d"><b>Thu</b><small>26</small></div>', '<div class="d"><b>Thu</b><small>26</small><span class="tag amber" style="height:16px;padding:0 5px;font-size:9.5px;margin-left:5px">HOL</span></div>')}
+      ${day('Fri','Nov 27', seg('2:55p','10:12p','w ot', '--s:94%') + lb('2:55p') + lb('10:12p') + `<span class="flag" style="left:${pct(toMin('5:10p'))};top:-1px;color:var(--pend)">No meal by 7:55p · +1 h premium</span>`, '7.3')}
+      ${day('Sat','Nov 28', seg('3:01p','7:00p') + seg('7:00p','7:30p','m') + seg('7:30p','11:30p') + lb('3:01p') + lb('11:30p'), '8.0')}
+      ${day('Sun','Nov 29', `<span class="flag" style="left:0;color:var(--faint);top:10px;font-weight:500;background:#fff;padding-right:8px">Off</span>`, '<span style="color:var(--faint)">—</span>')}
+      <div class="audit">
+        <h4>${I('history')}Activity</h4>
+        <div class="au a">Maya Okafor started a fix on Wed Nov 25<time>Today 9:41 am</time></div>
+        <div class="au">Kairo flagged a missing clock-out after Lobby clock 2 synced<time>Wed 11:58 pm</time></div>
+        
+      </div>
+    </div>
+    <div class="dr-f"><span style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px">${I('info')}Save the fix to approve this timecard</span><div class="r"><span class="btn">Next person${I('right')}</span><span class="btn p dis">${I('check')}Approve timecard</span></div></div>
+  </aside>`;
+  return shell('week', `<span>Operate</span>${I('right')}<span>Work week</span>${I('right')}<b>Jonah Whitaker</b>`, scope('Harborline Hospitality', 'Nov 23 – 29, 2026'), weekBody([])) + `<div class="scrim"></div>` + drawer;
+}
+
+/* ===================== 4. Payroll export ===================== */
+function exportScreen() {
+  const R = [
+    ['HH','Harborline Hospitality',64,2186.4,182.6,12.0,9,312.0,'ready'],
+    ['NC','Northwind Catering',41,1402.8,96.3,4.5,3,148.0,'ready'],
+    ['PL','Pinecrest Logistics',58,2141.0,211.4,18.2,11,232.0,'ready'],
+    ['CR','Cedar Row Events',16,498.5,41.0,6.0,0,64.0,'ready'],
+    ['SR','Silverleaf Resort & Spa',33,1096.2,74.8,3.0,2,132.0,'done'],
+  ];
+  const col = Object.fromEntries(CLIENTS.map(c => [c.id, c.col]));
+  const sel = R.filter(r => r[8] === 'ready');
+  const sum = i => sel.reduce((a, r) => a + r[i], 0);
+  const rows = R.map(r => `<tr class="${r[8] === 'done' ? 'done' : ''}">
+    <td style="width:34px;padding-right:0">${r[8] === 'done' ? `<span style="color:var(--faint)">${I('lock')}</span>` : `<span class="cb on">${I('check')}</span>`}</td>
+    <td><div class="cl-name"><i style="background:${col[r[0]][0]};color:${col[r[0]][1]};width:26px;height:26px;font-size:9.5px">${r[0]}</i><b style="font-weight:600;font-size:12.5px;overflow:hidden;text-overflow:ellipsis">${r[1]}</b></div></td>
+    <td class="r num">${r[2]}</td><td class="r num">${fmt(r[3])}</td><td class="r num">${fmt(r[4])}</td><td class="r num">${fmt(r[5])}</td><td class="r num">${r[6]}</td><td class="r num">${fmt(r[7])}</td>
+    <td class="r num"><b>${fmt(r[3] + r[4] + r[5])}</b></td>
+    <td style="padding-left:16px">${r[8] === 'done' ? `<span class="st neu">Exported</span>` : `<span class="st pos">Approved</span>`}</td></tr>`).join('');
+  const totalH = sum(3) + sum(4) + sum(5);
+  const body = `
+  <div class="phd">
+    <div><p class="eyebrow">Payroll export · Tidewater Staffing</p><h1>Week of Nov 23–29, 2026</h1><p class="lead">California pay rules · pay date Fri, Dec 4 · cutoff Thu 5:00 pm</p></div>
+    <div class="r steps">
+      <span class="s done"><i>${I('check')}</i>Integrity check</span><span class="ln"></span>
+      <span class="s done"><i>${I('check')}</i>Review totals</span><span class="ln"></span>
+      <span class="s now"><i>3</i>Export and lock</span>
+    </div>
+  </div>
+  <div class="ex-row">
+    <div style="display:flex;flex-direction:column;gap:16px;min-height:0">
+      <div class="card">
+        <div class="card-h"><span class="chip pos">${I('shield')}</span><div><h3>Integrity check passed</h3><span class="sub">Ran today 4:12 pm · 179 timecards · 4 clients</span></div><div class="r"><span class="btn sm">${I('refresh')}Run again</span></div></div>
+        <div class="checks">
+          <div class="ck"><span class="ic">${I('check')}</span><div><b>Every timecard approved</b><small>Employee confirmed, then manager approved</small></div><span class="v num">179/179</span></div>
+          <div class="ck"><span class="ic">${I('check')}</span><div><b>Hours match the approval snapshot</b><small>No punch changed after approval</small></div><span class="v">0 changes</span></div>
+          <div class="ck"><span class="ic">${I('check')}</span><div><b>No missing punches or open requests</b><small>14 exceptions fixed this week</small></div><span class="v">0 open</span></div>
+          <div class="ck"><span class="ic">${I('check')}</span><div><b>Rounding applied</b><small>Nearest 6 minutes, per client settings</small></div><span class="v">0.1 h</span></div>
+          <div class="ck"><span class="ic">${I('check')}</span><div><b>Overtime and double time</b><small>Daily 8 / 12 h, weekly 40 h</small></div><span class="v">CA rules</span></div>
+          <div class="ck"><span class="ic w">${I('info')}</span><div><b>Thanksgiving holiday mapped</b><small>Thu Nov 26 hours to the HOL code</small></div><span class="v">756 h</span></div>
+        </div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+        <div class="card-h"><h3>Summary by client</h3><span class="sub">Hours by pay code · Silverleaf already exported</span><div class="r"><span class="btn sm">${I('file')}Preview file</span></div></div>
+        <table class="tbl-ex"><thead><tr><th style="width:34px"></th><th>Client</th><th class="r" style="width:54px">Cards</th><th class="r" style="width:74px">REG</th><th class="r" style="width:60px">OT15</th><th class="r" style="width:52px">DT20</th><th class="r" style="width:52px">MEAL</th><th class="r" style="width:58px">HOL</th><th class="r" style="width:72px">Total h</th><th style="width:104px;padding-left:16px">Status</th></tr></thead>
+        <tbody>${rows}<tr class="total"><td></td><td>This export · 4 clients</td><td class="r num">${sum(2)}</td><td class="r num">${fmt(sum(3))}</td><td class="r num">${fmt(sum(4))}</td><td class="r num">${fmt(sum(5))}</td><td class="r num">${sum(6)}</td><td class="r num">${fmt(sum(7))}</td><td class="r num">${fmt(totalH)}</td><td></td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="card confirm">
+      <div class="cf-top">
+        <p class="eyebrow">${I('lock')}Step 3 of 3</p>
+        <h3>Export to payroll and lock the week</h3>
+        <p>Approved hours for 4 clients go to payroll as one file. Silverleaf was exported on Dec 1 and stays locked.</p>
+        <div class="cf-big"><div><small>Timecards</small><b class="num">${sum(2)}</b></div><div><small>Hours</small><b class="num">${fmt0(totalH)}</b></div><div><small>Pay codes</small><b>5</b></div></div>
+      </div>
+      <div class="cf-body">
+        <div class="kv"><span>Format</span><b>Pay code CSV · layout v3</b></div>
+        <div class="kv"><span>File</span><b class="mono" style="font-size:11.5px;font-weight:500">tidewater_wk48_2026-11-29.csv</b></div>
+        <div class="kv"><span>Destination</span><b>Payroll inbox · secure transfer</b></div>
+        <div class="codes"><span class="code"><b>REG</b>Regular</span><span class="code"><b>OT15</b>Overtime</span><span class="code"><b>DT20</b>Double time</span><span class="code"><b>MEAL</b>Meal premium</span><span class="code"><b>HOL</b>Holiday</span></div>
+        <div class="opt on"><span class="cb on">${I('check')}</span><div><b>Lock the week after export</b><small>Hours stop changing. Unlocking needs a reason and is logged.</small></div></div>
+        <div class="prev">${I('history')}<div><b>Earlier export this week</b><small>Silverleaf Resort & Spa · Dec 1, 10:24 am · 33 timecards</small></div></div>
+        <div class="opt"><span class="cb"></span><div><b>Notify client managers</b><small>4 clients get a "week closed" summary</small></div></div>
+      </div>
+      <div class="cf-f">
+        <span class="btn p">${I('download')}Export ${sum(2)} timecards and lock</span>
+        <small>${I('history')}Logged with the file checksum in the audit trail</small>
+      </div>
+    </div>
+  </div>`;
+  return shell('export', `<span>Operate</span>${I('right')}<b>Payroll export</b>`, scope(null, 'Nov 23 – 29, 2026'), body);
+}
+
+/* ===================== 5. Scheduler ===================== */
+function scheduler() {
+  const days = [['Mon','7'],['Tue','8'],['Wed','9'],['Thu','10'],['Fri','11'],['Sat','12'],['Sun','13']];
+  const sh = (cls, t, time, extra = '') => `<div class="sh ${cls}"><b>${t}</b><span>${time}</span>${extra}</div>`;
+  const warnB = `<span class="badge">${I('alert')}</span>`, swapB = `<span class="badge sw">${I('swap')}</span>`;
+  const OPEN = ['', '', '', sh('open','Gala prep','12p–8:30p'), '', sh('open','Bartender','4p–12a'), ''];
+  const people = [
+    { g:'Banquets', c:'var(--tide-700)', n:'3 drafts' },
+    ['Priya Raman','Captain','r', 40, ['', sh('bq','Setup','1p–9:30p'), sh('bq','Corp. lunch','10a–6:30p'), sh('bq','Gala prep','12p–8:30p'), sh('bq','Winter Gala','2p–10:30p'), sh('bq draft','Brunch','8a–4:30p'), '']],
+    ['Kofi Mensah','Server','t', 46.5, [sh('bq','Inventory','11a–3:30p'), sh('bq','Corp. lunch','10a–6:30p'), sh('bq','Corp. lunch','10a–6:30p'), sh('bq','Gala prep','12p–8:30p'), sh('bq warn','Winter Gala','1p–11:30p', warnB), sh('bq warn','Brunch','8a–4:30p', warnB), ''], 'ot'],
+    ['Jonah Whitaker','Server','a', 32, ['', sh('bq','Corp. lunch','10a–6:30p'), sh('bq','Corp. lunch','10a–6:30p'), sh('bq draft','Gala prep','12p–8:30p'), '', '', sh('bq','Brunch','8a–4:30p')]],
+    ['Mateo Ibarra','Steward','g', 32, [sh('stw','Dish line','3p–11:30p'), sh('stw','Dish line','3p–11:30p'), '', '', sh('stw','Dish line','3p–11:30p'), sh('stw draft','Dish line','3p–11:30p'), '']],
+    { g:'Housekeeping', c:'var(--lagoon)', n:'1 swap request · 1 time off' },
+    ['Lucía Paredes','Room Attendant','l', 40, [sh('hk','Floors 8–10','7a–3:30p'), sh('hk','Floors 8–10','7a–3:30p'), sh('hk','Floors 8–10','7a–3:30p'), sh('hk','Floors 8–10','7a–3:30p'), sh('hk','Floors 8–10','7a–3:30p'), '', '']],
+    ['Amara Nwosu','Room Attendant','s', 32, [sh('hk','Floors 4–7','7a–3:30p'), '', sh('hk','Floors 4–7','7a–3:30p'), sh('hk','Floors 4–7','7a–3:30p'), '', sh('hk swap','Floors 4–7','7a–3:30p', swapB), '']],
+    ['Grace Abernathy','Room Attendant','a', 24, ['', sh('pto','Time off','Approved'), sh('pto','Time off','Approved'), sh('hk','Floors 2–3','7a–3:30p'), sh('hk','Floors 2–3','7a–3:30p'), sh('hk','Floors 2–3','7a–3:30p'), '']],
+    ['Samuel Okonjo','Houseman','g', 32, ['', sh('hk','Public areas','7a–3:30p'), sh('hk','Public areas','7a–3:30p'), '', sh('hk','Public areas','7a–3:30p'), '', sh('hk','Public areas','8a–4:30p')]],
+    { g:'Front desk', c:'var(--amber-400)', n:'1 incoming swap' },
+    ['Hana Sato','Front Desk Agent','l', 28.5, [sh('fd','AM desk','6:45a–3:15p'), sh('fd','AM desk','6:45a–3:15p'), sh('fd','AM desk','6:45a–3:15p'), '', '', '', sh('fd','Lobby cover','8a–12:30p')]],
+  ];
+  const rowsP = people.filter(Array.isArray);
+  const cnt = d => rowsP.filter(p => p[4][d] && !p[4][d].includes('pto')).length;
+  let g = `<div class="hd" style="display:flex;flex-direction:column;justify-content:center"><b style="font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Team</b><small>9 people · 307 h planned</small></div>`;
+  g += days.map((d, k) => `<div class="hd"><b><span>${d[0]}</span>${d[1]}</b><small>${I('users')}${OPEN[k] ? `<span class="cov">${cnt(k)}</span><span class="cov short">+ 1 open</span>` : `<span class="cov">${cnt(k)} shifts</span>`}</small></div>`).join('');
+  // open shifts row
+  g += `<div class="who" style="height:50px"><span class="chip amber" style="width:28px;height:28px">${I('plus')}</span><div><b>Open shifts</b><small>Anyone qualified</small></div></div>`;
+  g += OPEN.map(c => `<div class="cell" style="height:50px">${c}</div>`).join('');
+  people.forEach(p => {
+    if (!Array.isArray(p)) { g += `<div class="grp" style="--c:${p.c}"><i></i>${p.g}<span>· ${p.n}</span></div>`; return; }
+    const [n, role, av, h, cells, ot] = p;
+    g += `<div class="who"><span class="av ${av}" style="width:28px;height:28px;font-size:9.5px">${n.split(' ').map(w => w[0]).join('')}</span><div style="min-width:0"><b>${n}</b><small><span class="bar"><i class="${ot ? '' : ''}" style="width:${Math.min(h, 40) / 40 * 100}%;${ot ? 'background:var(--pend-dot)' : ''}"></i></span><span class="${ot ? 'ot' : ''} num">${h} h</span></small></div></div>`;
+    g += cells.map(c => `<div class="cell">${c}</div>`).join('');
+  });
+  const body = `
+  <div class="phd">
+    <div><p class="eyebrow">Harborline Hospitality · All departments</p><h1>Schedule · Dec 7–13</h1></div>
+    <div class="r">
+      <div class="seg"><span>Day</span><span class="on">Week</span><span>Month</span></div>
+      <span class="btn">${I('copy')}Copy last week</span>
+      <span class="btn">${I('plus')}Add shift</span>
+      <span class="btn p">${I('send')}Publish 3 drafts</span>
+    </div>
+  </div>
+  <div class="sch-row">
+    <div class="card sch">
+      <div class="sg">${g}</div>
+      <div class="sh-legend"><span><i class="sw-i" style="background:var(--tide-50);box-shadow:inset 3px 0 0 var(--tide-700)"></i>Published</span><span><i class="sw-i" style="border:1.5px dashed var(--tide-700)"></i>Draft</span><span><i class="sw-i" style="border:1.5px dashed var(--amber-400);background:var(--amber-50)"></i>Open</span><span><i class="sw-i" style="background:repeating-linear-gradient(135deg,#F2F5F6 0 3px,#E2E8EA 3px 6px)"></i>Time off</span><span style="margin-left:auto">${I('alert')}Overtime risk</span><span>${I('swap')}Swap requested</span></div>
+    </div>
+    <div class="rail">
+      <div class="card swap-card">
+        <div class="card-h"><span class="chip">${I('swap')}</span><div><h3>Swap request</h3><span class="sub">Sent by Amara Nwosu · 2 h ago</span></div></div>
+        <div class="who2">
+          <div class="p2"><span class="av s">AN</span><b>Amara Nwosu</b><small>Gives away</small><span class="mono">Sat · 7a–3:30p</span></div>
+          <span class="arrow">${I('swap')}</span>
+          <div class="p2"><span class="av l">HS</span><b>Hana Sato</b><small>Takes it</small><span class="mono">Sat · day off</span></div>
+        </div>
+        <div class="imp">
+          <div>${I('check')}Hana stays under 40 h (28.5 → 36.5 h)</div>
+          <div>${I('check')}Trained for Floors 4–7</div>
+          <div>${I('check')}Registered on the Seaport Tower clock</div>
+        </div>
+        <div class="card-f"><span class="btn">Decline</span><span class="btn p">${I('check')}Approve swap</span></div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <div class="card-h"><span class="chip pend">${I('alert')}</span><div><h3>Overtime warning</h3><span class="sub">Kofi Mensah · Banquet Server</span></div></div>
+        <div class="otw">
+          <div class="row"><div style="flex:1"><b>46.5 h scheduled · 6.5 h OT</b><small>2 h daily (Fri, 10 h) + 4.5 h over 40</small></div></div>
+          <div><div class="meter"><i style="width:${40/48*100}%"></i><u style="left:${40/48*100}%;width:${6.5/48*100}%"></u><s style="left:${40/48*100}%"></s></div><div class="meter-l"><span>0 h</span><span style="margin-left:auto;margin-right:12%">40 h</span><span>48 h</span></div></div>
+          <div class="dbars">${[['M',4.5],['T',8],['W',8],['T',8],['F',10],['S',8],['S',0]].map(d => `<div><span class="b" style="height:${d[1] / 12 * 36}px">${d[1] > 8 ? `<i style="height:${(d[1] - 8) / 12 * 36}px"></i>` : ''}</span><small>${d[0]}</small></div>`).join('')}<em class="l8"><span>8 h</span></em></div>
+          <div class="sugg">${I('sparkle')}<span>Give Sat Brunch to <b>Jonah Whitaker</b> (32 → 40 h). Kofi drops to 38.5 h, 2 h OT.</span></div>
+          <div style="display:flex;gap:8px"><span class="btn sm" style="flex:1;justify-content:center">Keep</span><span class="btn sm p" style="flex:1;justify-content:center">Reassign Brunch</span></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  return shell('sched', `<span>Operate</span>${I('right')}<b>Scheduler</b>`, scope('Harborline Hospitality', 'Dec 7 – 13, 2026'), body);
+}
+
+/* ===================== 6. Kiosk ===================== */
+function kiosk() {
+  const face = `<svg class="face" viewBox="0 0 100 100"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9CFD9"/><stop offset="1" stop-color="#5E8E9B"/></linearGradient></defs>
+    <circle cx="50" cy="36" r="19" fill="url(#fg)"/><path d="M12 100c0-22 17-37 38-37s38 15 38 37Z" fill="url(#fg)" opacity=".9"/>
+    <rect x="27" y="13" width="46" height="48" rx="9" fill="none" stroke="#7FD06A" stroke-width="1.6" stroke-dasharray="5 4" opacity=".9"/></svg>`;
+  document.body.classList.add('kiosk-body');
+  return `<div class="tab"><div class="scr">
+    <div class="k-l">
+      ${sunSvg(420, 210, 210)}
+      <div class="k-sb"><span>${I('wifi')}Online · synced 6:57 am</span><span>${I('battery')}86%</span></div>
+      <div class="k-brand">${MARK(32)}<b>kairo</b></div>
+      <div class="k-site"><small>Harborline Hospitality</small><h2>Seaport Tower<br/>staff entrance</h2><p>${I('pin')}Lobby clock 2 · <span class="mono" style="font-size:12px">KC-7F3A-21</span></p></div>
+      <div class="k-time"><b>6:58<span>am</span></b><p>Tuesday, December 1</p></div>
+      <div class="k-meta"><span class="on">Accepting punches</span><span>${I('cloudoff')}Works offline</span></div>
+    </div>
+    <div class="k-r">
+      <div class="k-steps"><span class="done"><i>${I('check')}</i>Badge scanned</span><em></em><span class="done"><i>${I('check')}</i>Photo taken</span><em></em><span class="now"><i></i>Choose punch</span><span class="later">${I('timer')}Resets in 12 s</span></div>
+      <div class="k-who">
+        <div class="cam">${face}<span class="scanl"></span><span class="cr a"></span><span class="cr b"></span><span class="cr c"></span><span class="cr d"></span><span class="ok">${I('check')}Photo saved</span></div>
+        <div>
+          <small>Good morning</small>
+          <h3>Lucía Paredes</h3>
+          <span class="mono">KR-20418 · Room Attendant</span>
+          <div class="k-shift"><span class="pill">${I('calclock')}Shift 7:00 am – 3:30 pm</span><span class="pill out">${I('building')}Housekeeping · Floors 8–10</span></div>
+        </div>
+      </div>
+      <div class="k-act">
+        <div class="ka main"><span class="k-ic">${I('login')}</span><span class="go">${I('arrow')}</span><div><b>Clock in</b><small>2 min before your shift starts</small></div></div>
+        <div class="ka dis"><span class="k-ic">${I('coffee')}</span><div><b>Start break</b><small>After you clock in</small></div></div>
+        <div class="ka dis"><span class="k-ic">${I('logout')}</span><div><b>Clock out</b><small>Not clocked in yet</small></div></div>
+      </div>
+      <div class="k-note">${I('utensils')}<span>Meal break due by <b>11:58 am</b> (before the end of your 5th hour). Kairo will remind you on this clock.</span></div>
+      <div class="k-info">
+        <div><small>Last punch</small><b>Out · Mon 3:29 pm</b><span>Lobby clock 2</span></div>
+        <div><small>This week so far</small><b class="num">8.0 h <em>of 40 h planned</em></b><span class="bar" style="margin-top:6px"><i style="width:20%"></i></span></div>
+        <div><small>Rest break</small><b>10 min by 11:00 am</b><span>Paid · one per 4 h worked</span></div>
+      </div>
+      <div class="k-foot"><span class="btn">${I('scan')}Not you? Scan again</span><span class="btn">${I('hash')}Use PIN instead</span><div class="r">${I('shield')}Punches are tied to this registered clock</div></div>
+    </div>
+  </div></div>`;
+}
+
+const id = new URLSearchParams(location.search).get('s') || 'dashboard';
+const R = { dashboard, week, timecard, export: exportScreen, scheduler, kiosk };
+const el = document.getElementById(id) || document.getElementById('dashboard');
+el.innerHTML = (R[el.id] || dashboard)();
+el.classList.add('on');
+if (el.id === 'timecard') el.style.position = 'relative';
+</script>
+</body>
+</html>
