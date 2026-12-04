@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meralis app home (source for img/app-home.png)</title>
+<!-- Source for img/app-home.png: the employee mobile home of Meralis, a fictional HR and payroll product.
+     Captured at 615x1296 CSS px, deviceScaleFactor 2, by _src/capture-app-home.mjs. Not part of the shipped page. -->
+<style>
+@font-face { font-family: 'Inter'; font-weight: 100 900; src: url(../fonts/inter-latin-wght-normal.woff2) format('woff2-variations'); }
+:root {
+  --p: #7029bd; --p-600: #8549d8; --p-50: #f6f0ff; --p-100: #ece0fd;
+  --ink: #17131d; --ink-2: #5d5866; --line: #ebe7f0; --bg: #f4f2f7;
+  --warn: #c76a0a; --warn-bg: #fdf1df; --err: #e0263a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 615px; height: 1296px; background: transparent; }
+body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.device { position: relative; width: 615px; height: 1296px; border-radius: 83px; background: #111114; padding: 15px; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 68px; overflow: hidden; background: var(--bg); }
+
+/* status bar */
+.status { height: 98px; display: flex; justify-content: space-between; align-items: flex-start; padding: 34px 50px 0 54px; background: #fff; font-weight: 600; font-size: 21px; letter-spacing: -.01em; }
+.status__icons { display: flex; gap: 8px; align-items: center; padding-top: 2px; }
+.status__icons svg { display: block; }
+
+/* app bar */
+.bar { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 26px 0 28px; background: #fff; border-bottom: 1px solid var(--line); height: 72px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 27px; letter-spacing: -.045em; }
+.brand i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--p); }
+.role { margin-left: auto; display: flex; align-items: center; gap: 9px; height: 50px; padding: 0 16px 0 20px; border-radius: 999px; background: var(--p-50); color: #4b1f86; font-weight: 600; font-size: 18px; }
+.role .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--p-600); }
+.bell { position: relative; width: 48px; height: 48px; display: grid; place-items: center; color: var(--ink-2); }
+.bell b { position: absolute; top: 1px; right: 0; min-width: 24px; height: 24px; border-radius: 12px; background: var(--err); color: #fff; font-size: 14px; display: grid; place-items: center; border: 2px solid #fff; }
+
+.body { padding: 30px 24px 0; display: grid; gap: 18px; }
+
+/* greeting */
+.hello { position: relative; overflow: hidden; border-radius: 30px; padding: 28px 24px 24px; color: #fff; background: linear-gradient(135deg, #5b1ea3 0%, #7029bd 45%, #9a5cf0 100%); box-shadow: 0 18px 30px -18px rgba(76, 22, 140, .7); }
+.hello::before, .hello::after { content: ""; position: absolute; border-radius: 50%; border: 44px solid rgba(255, 255, 255, .06); }
+.hello::before { width: 360px; height: 360px; right: -150px; bottom: -210px; }
+.hello::after { width: 200px; height: 200px; right: -60px; top: -110px; border-width: 30px; }
+.hello small { display: block; font-size: 15px; font-weight: 600; letter-spacing: .08em; opacity: .78; }
+.hello h1 { margin-top: 10px; font-size: 30px; font-weight: 700; letter-spacing: -.03em; }
+.hello__job { position: relative; z-index: 1; margin-top: 20px; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .13); border: 1.5px solid rgba(255, 255, 255, .28); display: grid; gap: 10px; }
+.hello__job div { display: flex; align-items: center; gap: 12px; font-size: 18px; }
+.hello__job div:first-child { font-weight: 700; font-size: 20px; }
+.hello__job div:last-child { opacity: .85; }
+
+.card { background: #fff; border-radius: 30px; padding: 26px 28px; box-shadow: 0 1px 2px rgba(23, 19, 29, .04); }
+.card__head { display: flex; align-items: center; justify-content: space-between; }
+.card__head h2 { font-size: 25px; font-weight: 600; letter-spacing: -.02em; }
+.card__head svg { color: var(--p-600); }
+.card--rule .card__head { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+
+.sig { display: flex; align-items: center; gap: 18px; }
+.sig h2 { margin-right: auto; }
+.pill { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 16px; border-radius: 999px; background: var(--warn-bg); color: #6b3a05; font-size: 17px; font-weight: 500; }
+.pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--warn); }
+
+.ann h3 { margin-top: 20px; font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+.who { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 18px; color: var(--ink-2); }
+.who i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e6efff; color: #2a5bb8; font-style: normal; font-size: 14px; font-weight: 700; }
+.who b { color: var(--ink); font-weight: 600; }
+.ann p { margin-top: 14px; font-size: 18px; line-height: 1.6; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ann a { display: inline-block; margin-top: 14px; color: var(--p-600); font-weight: 600; font-size: 19px; text-decoration: none; }
+
+.bal { margin-top: 18px; border-radius: 20px; background: #f8f5fc; padding: 20px 20px 22px; }
+.bal__top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 19px; }
+.bal__top svg { color: var(--p-600); }
+.bal__num { display: flex; align-items: baseline; justify-content: space-between; margin-top: 12px; color: var(--ink-2); font-size: 17px; }
+.bal__num b { font-size: 36px; font-weight: 700; color: var(--ink); letter-spacing: -.03em; margin-right: 6px; }
+
+/* tab bar */
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: #fff; border-radius: 34px 34px 0 0; box-shadow: 0 -6px 24px rgba(23, 19, 29, .06); display: grid; grid-template-columns: 1.05fr 1fr 1.25fr .9fr .8fr; padding: 10px 12px 0; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 16px; color: var(--ink-2); font-weight: 500; }
+.tab span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; }
+.tab--on { color: var(--p-600); font-weight: 600; }
+.tab--on span { background: var(--p-100); color: var(--p); }
+.home-ind { position: absolute; left: 50%; bottom: 14px; width: 200px; height: 7px; border-radius: 4px; background: #17131d; translate: -50% 0; }
+</style>
+</head>
+<body>
+<div class="device"><div class="screen">
+  <div class="status">
+    <span>9:41</span>
+    <span class="status__icons">
+      <svg width="28" height="18" viewBox="0 0 28 18"><rect x="0" y="12" width="5" height="6" rx="1.2" fill="#17131d"/><rect x="7.5" y="8" width="5" height="10" rx="1.2" fill="#17131d"/><rect x="15" y="4" width="5" height="14" rx="1.2" fill="#17131d"/><rect x="22.5" y="0" width="5" height="18" rx="1.2" fill="#17131d"/></svg>
+      <svg width="26" height="19" viewBox="0 0 26 19" fill="none" stroke="#17131d" stroke-width="3" stroke-linecap="round"><path d="M2 7a16 16 0 0 1 22 0"/><path d="M6.5 11.3a9.5 9.5 0 0 1 13 0"/><circle cx="13" cy="16" r="1.6" fill="#17131d" stroke="none"/></svg>
+      <svg width="38" height="19" viewBox="0 0 38 19"><rect x="1" y="1" width="32" height="17" rx="5" fill="none" stroke="#17131d" stroke-opacity=".4" stroke-width="2"/><rect x="4" y="4" width="26" height="11" rx="2.5" fill="#17131d"/><rect x="35" y="6" width="2.5" height="7" rx="1.2" fill="#17131d" fill-opacity=".5"/></svg>
+    </span>
+  </div>
+
+  <div class="bar">
+    <span class="brand"><i><svg width="34" height="34" viewBox="0 0 32 32"><path d="M9 23V9.5h3.2l3.8 7.2 3.8-7.2H23V23h-3v-8.4l-3.1 5.8h-1.8L12 14.6V23z" fill="#fff"/></svg></i>Meralis</span>
+    <span class="role">Line Lead <span class="dot"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+    <span class="bell"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b>2</b></span>
+  </div>
+
+  <div class="body">
+    <section class="hello">
+      <small>FRIDAY, DECEMBER 4</small>
+      <h1>Good afternoon, Jordan</h1>
+      <div class="hello__job">
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Line Lead</div>
+        <div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Plant 3 · Line B · Caldera Foods</div>
+      </div>
+    </section>
+
+    <section class="card sig">
+      <h2>My Signatures</h2>
+      <span class="pill">2 pending</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5d5866" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </section>
+
+    <section class="card card--rule ann">
+      <div class="card__head"><h2>Announcements</h2><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <h3>Holiday hours for the week of Dec 22</h3>
+      <div class="who"><i>NP</i><b>Nadia Park</b> | 2 days ago</div>
+      <p>The plant closes at 2 PM on Wednesday, December 24, and stays closed on Thursday. Regular shifts resume Friday at 6 AM.</p>
+      <a href="#">View details</a>
+    </section>
+
+    <section class="card card--rule">
+      <div class="card__head"><h2>Time Off</h2><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="bal">
+        <div class="bal__top">Vacation <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="bal__num"><span><b>52</b>hours available</span><span>12 hours used</span></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabs">
+    <div class="tab tab--on"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</div>
+    <div class="tab"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg></span>My Work</div>
+    <div class="tab"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>My Time Off</div>
+    <div class="tab"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>Pay</div>
+    <div class="tab"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.7v-.7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v.7"/></svg></span>Me</div>
+    <span class="home-ind"></span>
+  </nav>
+</div></div>
+</body>
+</html>

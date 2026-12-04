@@ -633,7 +633,7 @@ function runIntro() {
     overlay.addEventListener("pointerleave", () => { pointer.on = false; pointer.tx = pointer.ty = 0; });
 
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const FORM = 4600, HOLD = 1500, LEAVE = 1900;
+    const FORM = 4600, HOLD = 250, LEAVE = 1700;
     const t0 = performance.now();
     let leaveAt = 0;
     const leave = () => {
@@ -647,7 +647,7 @@ function runIntro() {
       geo.attributes.aToneFrom.array.set(logo.tone); geo.attributes.aToneTo.array.set(logo.tone);
       from.needsUpdate = to.needsUpdate = geo.attributes.aToneFrom.needsUpdate = geo.attributes.aToneTo.needsUpdate = true;
       uniforms.uProgress.value = 0;
-      setTimeout(finish, LEAVE * 0.55);
+      setTimeout(finish, LEAVE * 0.4);
     };
     overlay.addEventListener("click", leave);
     addEventListener("keydown", (e) => { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") leave(); }, { once: true });
@@ -661,7 +661,8 @@ function runIntro() {
         const t = Math.min((now - t0) / FORM, 1);
         uniforms.uProgress.value = ease(t);
         spin = (1 - ease(t)) * Math.PI * 1.5;
-        counter.innerHTML = `${Math.round(ease(t) * 100)}<span>%</span>`;
+        // Counter eases out and lands on 100 exactly when the cat is formed, so it never sits at 100.
+        counter.innerHTML = `${Math.floor((1 - Math.pow(1 - t, 2)) * 99 + (t >= 1 ? 1 : 0))}<span>%</span>`;
         if (now - t0 > FORM + HOLD) leave();
       } else {
         const t = Math.min((now - leaveAt) / LEAVE, 1);
