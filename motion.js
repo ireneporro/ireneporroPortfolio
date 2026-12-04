@@ -77,10 +77,14 @@
     html.classList.add("hero-go");
     setTimeout(() => {
       const first = document.querySelector(".studio-slide:not([hidden])");
-      if (first && !document.querySelector(".studio-slide.is-active")) first.classList.add("is-active");
+      if (first && !document.querySelector(".studio-slide.is-active")) { first.classList.add("is-active"); first.dispatchEvent(new CustomEvent("studio:enter", { bubbles: true })); }
     }, 1450);
   });
-  (document.fonts?.ready || Promise.resolve()).then(startHero);
+  // With the particle intro on, the hero waits until the intro has finished.
+  const introDone = html.classList.contains("intro")
+    ? new Promise((resolve) => document.addEventListener("intro:done", resolve, { once: true }))
+    : Promise.resolve();
+  Promise.all([document.fonts?.ready || Promise.resolve(), introDone]).then(startHero);
 
   /* ---------- Focus pills ---------- */
   const pills = document.querySelector(".hero-pills");

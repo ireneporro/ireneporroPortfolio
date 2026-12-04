@@ -22,14 +22,14 @@
     <meta name="twitter:image" content="https://www.ireneporro.com/assets/og-image-v4.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./premium.css" />
-    <link rel="stylesheet" href="./premium-resume.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./premium.css?v=9" />
+    <link rel="stylesheet" href="./resume.css" />
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+    </script>
   </head>
-  <body class="premium-resume">
+  <body class="rs">
     <header class="premium-nav">
       <a class="premium-logo" href="./index.html" aria-label="Irene Porro, home"><span>I</span><span>P</span></a>
       <nav id="premium-menu" aria-label="Resume navigation">
@@ -38,214 +38,174 @@
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
       </nav>
-      <a class="nav-contact" href="./assets/Irene_Porro_Senior_Product_Designer.pdf?v=5">View PDF</a>
-      <button class="premium-menu-button" type="button" aria-expanded="false" aria-controls="premium-menu" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
+      <a class="nav-contact" href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry&amp;body=Hello%20Irene%2C%0A%0AI%20want%20to%20know%20more%20about%20your%20work%20and%20availability.%0A%0AThank%20you%2C">Message me</a>
+      <button class="premium-menu-button" type="button" aria-expanded="false" aria-controls="premium-menu" aria-label="Open navigation"><span></span><span></span></button>
     </header>
 
-    <main class="resume-page">
-      <section class="cv-hero reveal">
-        <div>
-          <p class="eyebrow">Resume / product design</p>
-          <h1>Irene Porro</h1>
-          <p class="cv-role">Senior Product Designer</p>
-          <p>
-            Senior Product Designer with 5+ years of experience shipping complex
-            B2B SaaS products and simplifying role-based workflows. I led redesigns
-            that helped bring two long-running enterprise products into production,
-            build scalable design systems and create functional, code-based
-            prototypes with VS Code, AI-assisted development, GitHub/Bitbucket and
-            Vercel. I own product journeys from discovery and scope definition
-            through implementation and Design QA.
-          </p>
-          <div class="proof-strip">
-            <span>5+ years experience</span>
-            <span>Design Systems</span>
-            <span>Design Engineering</span>
-            <span>AI-Assisted Prototyping</span>
-            <span>Enterprise B2B SaaS</span>
-            <span>English C1</span>
-            <span>Spanish Native</span>
-          </div>
+    <main class="rs-main">
+      <section class="rs-top">
+        <div class="rs-intro">
+          <p class="rs-role rs-in">Senior Product Designer, based in Spain</p>
+          <h1 class="rs-name" aria-label="Irene Porro"><span class="rs-line"><span>Irene</span></span> <span class="rs-line"><span class="rs-mark">Porro</span></span></h1>
+          <p class="rs-summary rs-in">5+ years delivering enterprise B2B SaaS. I’ve shipped 4 enterprise products, 2 of them after years stuck in development, built a shared design system adopted across five interconnected products and authored functional UI code that engineering teams integrate into production.</p>
+          <p class="rs-summary rs-craft rs-in">I care about UX and UI equally. Good UX makes a product work; a great UI, down to the motion, is what makes it unforgettable.</p>
         </div>
-        <aside class="cv-contact-card">
-          <img src="./assets/irene-portrait-professional-v6.jpg" alt="Irene Porro" width="1200" height="1200" />
-          <a href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry&body=Hello%20Irene%2C%0A%0AI%20want%20to%20know%20more%20about%20your%20work%20and%20availability.%0A%0AThank%20you%2C">ireneporro6@gmail.com</a>
-          <a href="tel:+34672103896">+34 672 10 38 96</a>
-          <a href="https://www.linkedin.com/in/ireneporro16/">LinkedIn</a>
-          <a href="https://www.behance.net/ireneporro16">Behance</a>
+
+        <aside class="rs-card rs-in" aria-label="Contact and download">
+          <a class="rs-download" href="./assets/Irene_Porro_Senior_Product_Designer.pdf?v=7" download>
+            <span><b>Download resume</b><small>PDF · 2 pages</small></span>
+            <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg></i>
+          </a>
+          <ul class="rs-contact">
+            <li><span>Email</span><a href="mailto:ireneporro6@gmail.com">ireneporro6@gmail.com</a></li>
+            <li><span>Phone</span><a href="tel:+34672103896">+34 672 10 38 96</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ireneporro16/">/in/ireneporro16</a></li>
+            <li><span>Behance</span><a href="https://www.behance.net/ireneporro16">/ireneporro16</a></li>
+            <li><span>Languages</span><b>Spanish (native) · English C1</b></li>
+          </ul>
         </aside>
       </section>
 
-      <section id="experience" class="cv-spread reveal">
-        <div class="section-title">
-          <span>Work Experience</span>
-          <h2>Product work across enterprise platforms, interactive experiences and digital services.</h2>
-        </div>
-
-        <div class="cv-timeline">
-          <article>
-            <span>Aug 2024 - Present · Senior since Feb 2025 · Los Angeles, CA, USA · Remote</span>
-            <h3>Senior Product Designer · Kraferd INC / emmyHealth</h3>
-            <p>
-              Led end-to-end redesigns of three enterprise HR SaaS products across a
-              four-product portfolio.
-            </p>
-            <ul>
-              <li>Helped launch 2 products that had been in development for up to 5 years, now used by approximately 200–300 people across 10+ client companies.</li>
-              <li>Own discovery through release across complex role-based workflows, permissions, eSignature and time tracking; user-usage measurements indicated an estimated ~80% improvement in workflow efficiency following redesign.</li>
-              <li>Built shared design-system foundations, grids, dashboard patterns and component libraries across products: ~38 core components (~42 with shared patterns), 177 CSS tokens and token adoption across 500+ files.</li>
-              <li>Build and deploy functional UI prototypes in VS Code with Claude, Codex and MCP workflows, using GitHub/Bitbucket repositories and Vercel; hand working code to engineers for adaptation and integration into production.</li>
-              <li>Partner with ~7 engineers and Product on requirements, technical trade-offs, MVP scope and implementation; review production UI, interaction states and edge cases against design intent to reduce handoff ambiguity and rework.</li>
-              <li>Validate workflows with stakeholders, document implementation decisions and maintain reusable UI guidance; shared foundations support ~8 developers and feature delivery within two-week sprints.</li>
-              <li>Design and build role-based training experiences for each product, including animated user journeys, to help internal teams and end users understand workflows, onboard and complete tasks.</li>
-            </ul>
-          </article>
-
-          <article>
-            <span>Jun 2023 - Present</span>
-            <h3>Independent Product Designer · Selected freelance projects</h3>
-            <p>
-              Project-based product design for international clients and distributed
-              teams.
-            </p>
-            <ul>
-              <li>Delivered 6+ engagements spanning SaaS/product redesigns, responsive web experiences, agency work and end-to-end design of a consumer mobile app.</li>
-              <li>Led projects from ambiguous requirements through discovery, UX flows, interaction design, functional prototypes and delivery; collaborated with international clients and distributed teams.</li>
-            </ul>
-          </article>
-
-          <article>
-            <span>Nov 2023 - Jun 2026</span>
-            <h3>UX/UI Design Mentor · Coderhouse</h3>
-            <p>
-              Mentored 300+ UX/UI students across approximately 5 cohorts,
-              providing structured feedback on research, user journeys, interface
-              craft, design systems and portfolio case studies.
-            </p>
-          </article>
-
-          <article>
-            <span>Mar 2024 - Jun 2024</span>
-            <h3>UX & Product Designer · HeyAndes</h3>
-            <p>
-              Redesigned onboarding and SaaS experiences, translating friction
-              points and business goals into clearer journeys; collaborated with
-              development, marketing and leadership.
-            </p>
-          </article>
-
-          <article>
-            <span>Sep 2023 - Feb 2024</span>
-            <h3>Project Manager · Sur Studio</h3>
-            <p>
-              Coordinated delivery across clients, designers and developers,
-              managing timelines, priorities, communication and multiple
-              simultaneous digital projects.
-            </p>
-          </article>
-
-          <article>
-            <span>2020 - 2021</span>
-            <h3>Product & UX Designer · Escorpio</h3>
-            <p>
-              Designed and prototyped web and mobile experiences, interaction
-              patterns, e-commerce improvements and visual systems.
-            </p>
-          </article>
+      <section class="rs-chart rs-in" aria-labelledby="chart-title">
+        <div class="rs-chart-head"><h2 id="chart-title">What the work adds up to</h2></div>
+        <div class="rs-units" data-units>
+          <figure class="u-chart" data-count="177" data-kind="token"><figcaption><b>177</b><span>CSS tokens shared across 5 products</span></figcaption><div class="u-grid" aria-hidden="true"></div></figure>
+          <figure class="u-chart" data-count="42" data-kind="component"><figcaption><b>42</b><span>components with shared patterns</span></figcaption><div class="u-grid" aria-hidden="true"></div></figure>
+          <figure class="u-chart" data-count="300" data-kind="student"><figcaption><b>300+</b><span>UX/UI students mentored</span></figcaption><div class="u-grid" aria-hidden="true"></div></figure>
+          <figure class="u-chart" data-count="10" data-kind="company"><figcaption><b>10+</b><span>client organizations using the products</span></figcaption><div class="u-grid" aria-hidden="true"></div></figure>
         </div>
       </section>
 
-      <section id="skills" class="cv-grid-section reveal">
-        <article class="cv-note">
-          <p class="eyebrow">Product</p>
-          <ul>
-            <li>Product Discovery</li>
-            <li>User Journeys</li>
-            <li>Complex Workflows</li>
-            <li>Information Architecture</li>
-            <li>Interaction Design</li>
-            <li>High-Fidelity UI</li>
-            <li>Responsive Design</li>
-            <li>Functional Prototyping</li>
-            <li>Design QA</li>
-            <li>Product–Engineering Collaboration</li>
-            <li>MVP Scoping</li>
-          </ul>
-        </article>
+      <div class="rs-body">
+        <section id="experience" class="rs-exp" aria-labelledby="exp-title">
+          <div class="rs-head rs-in"><h2 id="exp-title">Experience</h2><p>Select a role to open it</p></div>
+          <ol class="rs-timeline">
+            <li class="rs-job is-open">
+              <button class="rs-job-head" type="button" aria-expanded="true" aria-controls="job-0" id="job-0-t">
+                <span class="rs-when">Aug 2024 – Present · Senior since Feb 2025 · Remote (Los Angeles, CA)</span>
+                <span class="rs-title">Senior Product Designer <em>Kraferd INC / emmyHealth</em></span>
+                <span class="rs-one">UX/UI redesigns of 3 enterprise HR SaaS products, and one shared design system across 5.</span>
+                <span class="rs-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+              </button>
+              <div class="rs-job-panel" id="job-0" role="region" aria-labelledby="job-0-t">
+                <div class="rs-job-inner">
+                  <div class="rs-kpis"><div><b>4</b><span>enterprise products shipped, 2 after up to 5 years stuck in development</span></div><div><b>~80%</b><span>more efficient workflows, by task time and number of steps</span></div><div><b>10+</b><span>client organizations, ~200–300 active users</span></div></div>
+                  <ul>
+                    <li>Improved workflow efficiency by approximately 80% in redesigned flows, based on before-and-after comparisons of task completion time and number of steps.</li>
+                    <li>Architected and coded a shared design system with ~38 core components (~42 including shared patterns) and 177 CSS tokens, now reused across 5 interconnected enterprise HR products.</li>
+                    <li>Authored reusable UI code and functional prototypes in VS Code using Claude, Codex and MCP workflows; delivered original implementation files that engineers integrated into product repositories.</li>
+                    <li>Currently redesigning a timekeeping experience covering shifts and clock-in/clock-out, while designing a job-search portal using the same shared design system.</li>
+                    <li>Partnered with ~7 engineers and product stakeholders on discovery, permissions, eSignature, requirements, MVP scope, technical trade-offs and Design QA.</li>
+                    <li>Documented implementation decisions and reusable UI guidance; created role-based training experiences and animated user journeys to support adoption and onboarding.</li>
+                  </ul>
+                  <div class="rs-tags"><span>HR Tech</span><span>Design systems</span><span>Design engineering</span><span>AI-assisted</span></div>
+                </div>
+              </div>
+            </li>
+            <li class="rs-job">
+              <button class="rs-job-head" type="button" aria-expanded="false" aria-controls="job-1" id="job-1-t">
+                <span class="rs-when">Jun 2023 – Present</span>
+                <span class="rs-title">Independent Product Designer <em>Selected freelance projects</em></span>
+                <span class="rs-one">Project-based product design for international clients and distributed teams.</span>
+                <span class="rs-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+              </button>
+              <div class="rs-job-panel" id="job-1" role="region" aria-labelledby="job-1-t" inert>
+                <div class="rs-job-inner">
+                  <div class="rs-kpis"><div><b>6+</b><span>engagements across SaaS, web and mobile</span></div></div>
+                  <ul>
+                    <li>Delivered 6+ engagements spanning SaaS/product redesigns, responsive web experiences, agency work and end-to-end design of a consumer mobile app.</li>
+                    <li>Led discovery, UX flows, interaction design, functional prototyping and delivery with international clients and distributed teams.</li>
+                  </ul>
+                  <div class="rs-tags"><span>SaaS</span><span>Responsive web</span><span>Mobile app</span></div>
+                </div>
+              </div>
+            </li>
+            <li class="rs-divider" aria-hidden="true">Additional experience</li>
+            <li class="rs-job">
+              <button class="rs-job-head" type="button" aria-expanded="false" aria-controls="job-2" id="job-2-t">
+                <span class="rs-when">Nov 2023 – Jun 2026</span>
+                <span class="rs-title">UX/UI Design Mentor <em>Coderhouse</em></span>
+                <span class="rs-one">Mentored 300+ UX/UI students across approximately 5 cohorts.</span>
+                <span class="rs-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+              </button>
+              <div class="rs-job-panel" id="job-2" role="region" aria-labelledby="job-2-t" inert>
+                <div class="rs-job-inner">
+                  <div class="rs-kpis"><div><b>300+</b><span>students mentored</span></div><div><b>~5</b><span>cohorts</span></div></div>
+                  <ul><li>Structured feedback on research, user journeys, interface craft, design systems and portfolio case studies.</li></ul>
+                  <div class="rs-tags"><span>Mentoring</span><span>Design critique</span></div>
+                </div>
+              </div>
+            </li>
+            <li class="rs-job">
+              <button class="rs-job-head" type="button" aria-expanded="false" aria-controls="job-3" id="job-3-t">
+                <span class="rs-when">Mar 2024 – Jun 2024</span>
+                <span class="rs-title">UX &amp; Product Designer <em>HeyAndes</em></span>
+                <span class="rs-one">Redesigned onboarding and SaaS experiences.</span>
+                <span class="rs-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+              </button>
+              <div class="rs-job-panel" id="job-3" role="region" aria-labelledby="job-3-t" inert>
+                <div class="rs-job-inner"><ul><li>Turned friction points and business goals into clearer user journeys in collaboration with development, marketing and leadership.</li></ul></div>
+              </div>
+            </li>
+            <li class="rs-job">
+              <button class="rs-job-head" type="button" aria-expanded="false" aria-controls="job-4" id="job-4-t">
+                <span class="rs-when">Sep 2023 – Feb 2024</span>
+                <span class="rs-title">Project Manager <em>Sur Studio</em></span>
+                <span class="rs-one">Coordinated delivery across clients, designers and developers.</span>
+                <span class="rs-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+              </button>
+              <div class="rs-job-panel" id="job-4" role="region" aria-labelledby="job-4-t" inert>
+                <div class="rs-job-inner"><ul><li>Managed timelines, priorities, communication and multiple simultaneous digital projects.</li></ul></div>
+              </div>
+            </li>
+            <li class="rs-job">
+              <button class="rs-job-head" type="button" aria-expanded="false" aria-controls="job-5" id="job-5-t">
+                <span class="rs-when">2020 – 2021</span>
+                <span class="rs-title">Product &amp; UX Designer <em>Escorpio</em></span>
+                <span class="rs-one">Web and mobile experiences, interaction patterns and visual systems.</span>
+                <span class="rs-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg></span>
+              </button>
+              <div class="rs-job-panel" id="job-5" role="region" aria-labelledby="job-5-t" inert>
+                <div class="rs-job-inner"><ul><li>Designed and prototyped web and mobile experiences, interaction patterns, e-commerce improvements and visual systems.</li></ul></div>
+              </div>
+            </li>
+          </ol>
+        </section>
 
-        <article class="cv-note">
-          <p class="eyebrow">Systems</p>
-          <ul>
-            <li>Design System Architecture</li>
-            <li>Design Tokens</li>
-            <li>Component Libraries</li>
-            <li>Variants &amp; States</li>
-            <li>Documentation</li>
-            <li>Cross-Product Consistency</li>
-            <li>Design-to-Code Collaboration</li>
-          </ul>
-        </article>
-
-        <article class="cv-note">
-          <p class="eyebrow">Design + code</p>
-          <ul>
-            <li>VS Code</li>
-            <li>GitHub</li>
-            <li>Bitbucket</li>
-            <li>Vercel</li>
-            <li>Claude</li>
-            <li>Codex</li>
-            <li>MCP Integrations</li>
-            <li>AI-Assisted Development</li>
-            <li>HTML / CSS</li>
-            <li>Figma (advanced, motion &amp; prototyping)</li>
-            <li>Framer</li>
-            <li>Webflow</li>
-          </ul>
-        </article>
-
-        <article class="cv-note">
-          <p class="eyebrow">Domains</p>
-          <ul>
-            <li>Enterprise B2B SaaS</li>
-            <li>HR Tech</li>
-            <li>MSP / EOR</li>
-            <li>Payroll</li>
-            <li>Time Tracking</li>
-            <li>CRM</li>
-            <li>Internal Tools</li>
-            <li>Dashboards</li>
-            <li>Web &amp; Mobile</li>
-          </ul>
-        </article>
-      </section>
-
-      <section id="education" class="cv-spread cv-education reveal">
-        <div class="section-title">
-          <span>Education & Training</span>
-          <h2>Formal studies, UX training and product-adjacent foundations.</h2>
-        </div>
-        <div class="cv-education-grid">
-          <article>
-            <h3>University Studies</h3>
-            <p><strong>Marketing · Universidad Tecnológica Nacional (UTN), Argentina</strong><br>Bachelor's degree studies · In Progress · Expected graduation: 2028</p>
-            <p><strong>Interior Design · Universidad Nacional de Río Negro, Argentina</strong><br>University studies · 2 years completed</p>
-            <p><strong>English Translation · Universidad Nacional del Comahue, Argentina</strong><br>University studies · 2 years completed</p>
-          </article>
-          <article>
-            <h3>Certifications</h3>
-            <ul>
-              <li>UX/UI Design Program · Universidad Tecnológica Nacional</li>
-              <li>UX Research, UX Writing, Advanced UX/UI · Coderhouse</li>
-              <li>Project Management Fundamentals · Google / Coursera</li>
-              <li>Agile Methodologies · Blas Pascal University</li>
+        <aside class="rs-side">
+          <section id="skills" class="rs-panel rs-in" aria-labelledby="skills-title">
+            <h3 id="skills-title">Skills</h3>
+            <div class="rs-group"><small>Product</small><div><span class="hi">Complex workflows</span><span>Product discovery</span><span>User journeys</span><span>Information architecture</span><span>Interaction design</span><span>High-fidelity UI</span><span>Design QA</span><span>MVP scoping</span></div></div>
+            <div class="rs-group"><small>Systems</small><div><span class="hi">Design tokens</span><span>Design system architecture</span><span>Component libraries</span><span>Variants &amp; states</span><span>Documentation</span></div></div>
+            <div class="rs-group"><small>Design + code</small><div><span class="hi">Claude · Codex · MCP</span><span>VS Code</span><span>GitHub</span><span>Bitbucket</span><span>Vercel</span><span>HTML / CSS</span><span>Figma (advanced, motion)</span><span>Framer</span><span>Webflow</span></div></div>
+            <div class="rs-group"><small>Domains</small><div><span>Enterprise B2B SaaS</span><span>HR Tech</span><span>MSP / EOR</span><span>Payroll</span><span>Time tracking</span><span>CRM</span><span>Dashboards</span></div></div>
+          </section>
+          <section id="education" class="rs-panel rs-in" aria-labelledby="edu-title">
+            <h3 id="edu-title">Education</h3>
+            <ul class="rs-edu">
+              <li><b>Marketing · UTN, Argentina</b><span>Bachelor’s degree, in progress · expected 2028</span></li>
+              <li><b>Interior Design · Universidad Nacional de Río Negro</b><span>2 years completed</span></li>
+              <li><b>English Translation · Universidad Nacional del Comahue</b><span>2 years completed</span></li>
             </ul>
-          </article>
-        </div>
+            <h3 class="rs-sub">Certifications</h3>
+            <ul class="rs-edu">
+              <li><b>UX/UI Design Program</b><span>Universidad Tecnológica Nacional</span></li>
+              <li><b>UX Research, UX Writing, Advanced UX/UI</b><span>Coderhouse</span></li>
+              <li><b>Project Management Fundamentals</b><span>Google / Coursera</span></li>
+              <li><b>Agile Methodologies</b><span>Blas Pascal University</span></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <section class="rs-cta rs-in">
+        <p>Like what you see?</p>
+        <a href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry">Let’s talk <span aria-hidden="true">↗</span></a>
+        <a class="rs-back" href="./index.html#work">See the work</a>
       </section>
     </main>
+
     <script src="./premium.js"></script>
+    <script src="./resume.js"></script>
   </body>
 </html>

@@ -7,7 +7,7 @@
   const description = root.querySelector('.studio-project-description');
   const caption = root.querySelector('.studio-caption');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const DURATION = 8000;
+  const DURATION = 10000;
   let index = 0, visible = true, timer, leaveTimer;
   root.style.setProperty('--slide-duration', `${DURATION}ms`);
   // With motion on, motion.js activates the first slide once the screen has powered on.
@@ -59,6 +59,9 @@
   }
 
   dots.forEach(dot => dot.addEventListener('click', () => { show(Number(dot.dataset.slide)); schedule(); }));
+  // Start the clock when the first slide actually appears (after the screen intro), so it plays in full.
+  let entered = false;
+  root.addEventListener('studio:enter', () => { if (entered) return; entered = true; schedule(); });
   root.addEventListener('focusin', schedule);
   root.addEventListener('focusout', () => setTimeout(schedule, 0));
   document.addEventListener('visibilitychange', schedule);
