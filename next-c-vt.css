@@ -1,0 +1,24 @@
+/* next-c-vt: cross-document View Transitions for agent C's pages (more-work, case-*.html, cv.html).
+   Same opt-in and root cross-fade as motion.css on the home, so every page pair animates alike.
+   A case hero carries view-transition-name: case-<slug>-cover (inline) and view-transition-class: nc-cover;
+   the same name sits on the home cover (agent A) and on the More work cover that was clicked (more-work.js). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  /* Page cross-fade: the old page eases out while the new one settles in. */
+  ::view-transition-old(root) { animation: nc-vt-out .6s cubic-bezier(.65, 0, .35, 1) both; }
+  ::view-transition-new(root) { animation: nc-vt-in .9s cubic-bezier(.22, 1, .36, 1) both; }
+  /* The cover → hero morph: one long, soft glide; the two images cross-fade across most of it. */
+  ::view-transition-group(*.nc-cover) { animation-duration: .85s; animation-timing-function: cubic-bezier(.22, 1, .36, 1); z-index: 50; }
+  ::view-transition-image-pair(*.nc-cover) { isolation: isolate; }
+  ::view-transition-old(*.nc-cover), ::view-transition-new(*.nc-cover) { height: 100%; width: 100%; object-fit: cover; object-position: 50% 0;
+    mix-blend-mode: normal; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  ::view-transition-old(*.nc-cover) { animation-name: nc-vt-fade-out; animation-duration: .6s; }
+  ::view-transition-new(*.nc-cover) { animation-name: nc-vt-fade-in; animation-duration: .7s; animation-delay: .05s; animation-fill-mode: both; }
+}
+@keyframes nc-vt-out { to { opacity: 0; transform: translateY(-10px); filter: blur(3px); } }
+@keyframes nc-vt-in { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
+@keyframes nc-vt-fade-out { to { opacity: 0; } }
+@keyframes nc-vt-fade-in { from { opacity: 0; } }
+[data-nc-hero] { view-transition-class: nc-cover; }
+/* The hero has to be visible on the very first frame for the morph to land on it. */
+[data-nc-hero].premium-media-reveal { opacity: 1; transform: none; }

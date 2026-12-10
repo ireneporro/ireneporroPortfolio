@@ -1,0 +1,112 @@
+/* next-c-nav: pill header + text scramble for more-work, the case studies and the resume (agent C).
+   Same behaviour and look as the home header (agent A, next-a-home.css), implemented separately:
+   - More work + resume: the floating full header itself collapses into a pill [IP | ● section ⌄ | Message me].
+   - Case studies: the white case bar scrolls away and the same pill drops in [IP | ● section ⌄ | Let's talk].
+   - The section name rolls like a slot machine; ⌄ opens a menu that glides to each section.
+   - Nav labels scramble on hover.
+   Everything here is added by next-c-nav.js; without JS the original headers keep working. */
+
+:root {
+  --nc-ink: #f3f1ec;
+  --nc-muted: rgba(255, 255, 255, .5);
+  --nc-acid: #dfff5d;
+  --nc-ease: cubic-bezier(.16, 1, .3, 1);
+  --nc-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+}
+
+/* ── Case pages: the sticky bar scrolls away, the floating pill takes over ── */
+.nc-js .case-nav { position: relative; }
+.nc-js .case-nav > * { transition: opacity .25s linear; }
+
+.nc-pill { position: fixed; left: 50%; top: 14px; z-index: 70; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px;
+  max-width: calc(100vw - 24px); border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; color: #fff; font-family: Inter, system-ui, sans-serif;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .035) 42%, rgba(216, 212, 255, .07)), rgba(14, 14, 18, .84);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -1px 0 rgba(255, 255, 255, .05);
+  -webkit-backdrop-filter: blur(30px) saturate(165%); backdrop-filter: blur(30px) saturate(165%);
+  transform: translate(-50%, -22px) scale(.9); opacity: 0; visibility: hidden;
+  transition: transform .45s cubic-bezier(.4, 0, .6, 1), opacity .3s ease, visibility 0s .45s; }
+.nc-pill.is-shown { transform: translate(-50%, 0) scale(1); opacity: 1; visibility: visible;
+  transition: transform .7s cubic-bezier(.34, 1.4, .64, 1), opacity .35s ease, visibility 0s; }
+.nc-pill a { color: inherit; text-decoration: none; }
+.nc-pill .nc-pill__mark { flex: none; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); color: #fff; font-size: 15px; font-weight: 700; }
+.nc-pill .nc-pill__mark span:last-child { color: var(--nc-acid); }
+.nc-pill .nc-pill__cta { flex: none; display: inline-flex; align-items: center; padding: 10px 16px; border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .04)), rgba(223, 255, 93, .88); color: #141416;
+  font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .58), 0 8px 24px rgba(146, 180, 21, .14); }
+.nc-pill :focus-visible { outline: 2px solid var(--nc-acid); outline-offset: 2px; }
+
+/* ── More work + resume: the full header collapses into the pill ── */
+.nc-js .premium-nav { interpolate-size: allow-keywords; transition: width .6s var(--nc-ease), gap .4s ease, padding .4s ease; }
+.premium-nav .nc-menu { display: none; justify-self: center; }
+.premium-nav.nc-pill-mode .nc-menu { display: block; animation: nc-menu-in .55s var(--nc-ease) .1s both; }
+.rs .premium-nav.nc-pill-mode { background-color: rgba(14, 14, 18, .82); }
+@keyframes nc-menu-in { from { opacity: 0; transform: translateY(6px) scale(.96); filter: blur(4px); } }
+.premium-nav.nc-pill-mode .premium-logo { width: 38px; height: 38px; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, .08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); font-size: 15px; }
+@media (min-width: 761px) {
+  .premium-nav.nc-pill-mode { width: fit-content; gap: 8px; padding-left: 8px; }
+  .premium-nav > #premium-menu { transition: opacity .25s ease, visibility 0s; }
+  .premium-nav.nc-pill-mode > #premium-menu { position: absolute; left: 50%; top: 50%; translate: -50% -50%; opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .2s ease, visibility 0s .2s; }
+  .premium-nav.nc-pill-mode .nav-contact { padding: 10px 16px; }
+}
+@media (max-width: 760px) {
+  .premium-nav.nc-pill-mode { padding-left: 6px; }
+  .premium-nav .nc-menu summary { padding: 0 12px; }
+  .premium-nav .nc-menu .nc-chev, .premium-nav .nc-menu .nc-menu__panel { display: none; }
+  .premium-nav .nc-menu summary { pointer-events: none; }
+}
+
+/* ── Section menu (shared) ── */
+.nc-menu { position: relative; min-width: 0; }
+.nc-menu summary { list-style: none; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 14px; border-radius: 99px; cursor: pointer; color: #fff;
+  font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; transition: background .2s; }
+.nc-menu summary::-webkit-details-marker { display: none; }
+.nc-menu summary:hover, .nc-menu[open] summary { background: rgba(255, 255, 255, .08); }
+.nc-menu summary:focus-visible { outline: 2px solid var(--nc-acid); outline-offset: 2px; }
+.nc-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--nc-acid); box-shadow: 0 0 10px var(--nc-acid); }
+.nc-chev { width: 14px; height: 14px; flex: none; color: rgba(255, 255, 255, .55); transition: transform .4s var(--nc-ease); }
+.nc-menu[open] .nc-chev { transform: rotate(180deg); }
+
+/* The rolling name: a clipping box whose width follows the label; labels slide through it vertically. */
+.nc-name { position: relative; display: block; height: 20px; overflow: hidden; width: var(--w, auto); max-width: min(46vw, 300px); transition: width .55s var(--nc-ease); }
+.nc-name__t { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 7px; height: 20px; white-space: nowrap; }
+.nc-name__t b { font: 500 10.5px/1 var(--nc-mono); letter-spacing: .06em; color: rgba(255, 255, 255, .5); }
+.nc-name:not([style]) .nc-name__t { position: static; }
+
+.nc-menu__panel { position: absolute; left: 50%; top: calc(100% + 16px); width: 268px; max-width: calc(100vw - 32px); max-height: calc(100vh - 100px); overflow: auto; padding: 6px;
+  border-radius: 18px; transform: translateX(-50%); transform-origin: 50% 0;
+  background: #131218; box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 28px 60px -18px rgba(0, 0, 0, .85); }
+.nc-menu__panel a { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px;
+  color: rgba(255, 255, 255, .86); font-size: 13.5px; font-weight: 500; letter-spacing: -.01em; text-decoration: none; }
+.nc-menu__panel a b { font: 500 10.5px/1 var(--nc-mono); color: rgba(255, 255, 255, .42); }
+.nc-menu__panel a b svg { width: 14px; height: 14px; display: block; color: rgba(255, 255, 255, .5); }
+.nc-menu__panel a i { width: 6px; height: 6px; border-radius: 50%; background: var(--nc-acid); opacity: 0; transform: scale(.4); transition: opacity .25s, transform .35s var(--nc-ease); }
+.nc-menu__panel a:hover, .nc-menu__panel a:focus-visible { background: rgba(255, 255, 255, .07); color: #fff; outline: none; }
+.nc-menu__panel a[aria-current="true"] { color: #fff; }
+.nc-menu__panel a[aria-current="true"] i { opacity: 1; transform: none; box-shadow: 0 0 10px var(--nc-acid); }
+.nc-menu__sep { height: 1px; margin: 6px 8px; background: rgba(255, 255, 255, .1); }
+
+@media (max-width: 420px) {
+  .nc-pill { top: 10px; gap: 6px; min-height: 52px; padding: 6px; }
+  .nc-pill .nc-pill__cta { padding: 9px 13px; font-size: 12.5px; }
+  .nc-pill .nc-menu summary { padding: 0 8px 0 10px; font-size: 13px; }
+  .nc-pill .nc-name { max-width: calc(100vw - 236px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-pill, .nc-pill.is-shown, .nc-name, .nc-chev, .nc-js .premium-nav, .premium-nav > #premium-menu { transition: none !important; }
+  .premium-nav.nc-pill-mode .nc-menu { animation: none; }
+}
+
+/* ── Text scramble ─────────────────────────────────────────────────── */
+/* Each letter box is locked to its final glyph width, so nothing moves while the glyphs shuffle. */
+.sc-w { display: inline-block; white-space: nowrap; }
+.sc-c { display: inline-block; white-space: pre; text-align: left; }
+.sc-c.is-scr { font-family: var(--nc-mono); font-weight: 400; text-align: center; letter-spacing: 0; text-transform: none; color: var(--nc-scr, var(--nc-acid)); }
+.case-nav, .nav-contact, .nc-pill__cta { --nc-scr: var(--brand, var(--case-accent, #7029bd)); }
+.nav-contact, .nc-pill__cta { --nc-scr: #5a2d68; }
+
+/* Tablets: the full row of section links doesn't fit next to the back link and contact (Foundry has seven),
+   so it gives way to the pill's section menu, as it already does on phones. */
+@media (max-width: 1024px) { .nc-js .case-nav nav { display: none; } }

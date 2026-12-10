@@ -101,14 +101,14 @@
   /* ---------- Staggered reveals ---------- */
   [".project-grid", ".ai-assisted-items", ".standards-list", ".contact-links"].forEach((selector) => {
     document.querySelectorAll(`${selector} > .reveal, ${selector}.reveal > *`).forEach((item, i) => {
-      item.style.setProperty("--d", `${i * 110}ms`);
+      item.style.setProperty("--d", `${i * 70}ms`);
     });
   });
   const settle = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const delay = parseFloat(getComputedStyle(entry.target).getPropertyValue("--d")) || 0;
-      setTimeout(() => entry.target.classList.add("settled"), 1300 + delay);
+      setTimeout(() => entry.target.classList.add("settled"), 1500 + delay);
       settle.unobserve(entry.target);
     });
   }, { threshold: 0.12 });

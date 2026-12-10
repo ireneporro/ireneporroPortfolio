@@ -1,98 +1,93 @@
-/* Hero headline: "<build them in code>." loads like a tag being written.
-   The period appears first, then the letters load from right to left, each one
-   rising in horizontal slices with a liquid gradient flowing through it. When the
-   load ends the period keeps blinking like a cursor.
-   Runs after motion.js has split the headline into words; static when reduced
-   motion is on (motion.js never adds .motion then). */
+/* Hero headline: "<build them in code />" is typed like code.
+   The rest of the headline rises (motion.js masked words). Then a caret appears where the phrase goes, blinks
+   for a moment and types it one glyph at a time: the opening bracket, the words with a slightly uneven human
+   rhythm, then the self-closing " />". When it's done only the caret keeps blinking.
+   Hidden glyphs use visibility (not display), so the line never reflows while typing; the caret is zero-width.
+   Static (everything visible, no caret) when reduced motion is on: motion.js never adds .motion then. */
 (() => {
   const html = document.documentElement;
   const title = document.querySelector(".premium-hero h1");
-  const words = title ? [...title.querySelectorAll(".hero-accent")] : [];
-  if (!words.length) return;
-  const animated = html.classList.contains("motion");
+  const accents = title ? [...title.querySelectorAll(".hero-accent")] : [];
+  if (!accents.length) return;
+  const make = (cls, text) => Object.assign(document.createElement("span"), { className: cls, textContent: text });
 
-  // Wrap the phrase as a tag: "<" before the first word, ">" after the last.
-  const open = Object.assign(document.createElement("span"), { className: "code-br", textContent: "<" });
-  const close = Object.assign(document.createElement("span"), { className: "code-br", textContent: ">" });
-  words[0].prepend(open);
-  words[words.length - 1].append(close);
+  // The phrase becomes a self-closing tag, as real JSX/HTML is written: "<build them in code />".
+  // The sentence's period is dropped (a period inside or right after a tag isn't code).
+  accents[0].prepend(make("hc-br hc-open", "<"));
+  const lastAccent = accents[accents.length - 1];
+  const tail = lastAccent.nextSibling;
+  if (tail && tail.nodeType === Node.TEXT_NODE && tail.textContent.startsWith(".")) tail.textContent = tail.textContent.slice(1);
+  // Non-breaking space, so "/>" never wraps onto a line of its own.
+  lastAccent.append(document.createTextNode("\u00A0"), make("hc-br hc-slash", "/"), make("hc-br hc-close", ">"));
+  title.classList.add("hc-ready");
+  if (!html.classList.contains("motion")) return;
 
-  // Split every glyph (brackets included) so each can load on its own.
-  const chars = [];
-  words.forEach((word) => {
-    [...word.childNodes].forEach((node) => {
+  // One span per glyph, in typing order.
+  const glyphs = [];
+  accents.forEach((accent, ai) => {
+    [...accent.childNodes].forEach((node) => {
       if (node.nodeType === Node.TEXT_NODE) {
         const frag = document.createDocumentFragment();
         [...node.textContent].forEach((ch) => {
-          const span = document.createElement("span");
-          span.className = "code-ch";
-          span.textContent = ch;
-          frag.append(span);
-          chars.push(span);
+          const s = make("tw", ch);
+          frag.append(s);
+          glyphs.push({ el: s, ch, wordStart: false });
         });
         node.replaceWith(frag);
-      } else if (node.classList?.contains("code-br")) {
-        node.classList.add("code-ch");
-        chars.push(node);
+      } else if (node.classList?.contains("hc-br") || node.classList?.contains("hc-dot")) {
+        node.classList.add("tw");
+        glyphs.push({ el: node, ch: node.textContent, wordStart: false });
       }
     });
-    word.closest(".w-i")?.classList.add("code-word");
+    // The first glyph of every word after the first gets a little "space bar" pause.
+    const first = glyphs.find((g) => accent.contains(g.el) && !g.el.classList.contains("hc-open"));
+    if (ai > 0 && first) first.wordStart = true;
   });
 
-  // The trailing period becomes the cursor.
-  const last = words[words.length - 1].closest(".w-i") || words[words.length - 1].parentElement;
-  const tail = last && [...last.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim() === ".");
-  const dot = Object.assign(document.createElement("span"), { className: "code-dot", textContent: "." });
-  if (tail) tail.replaceWith(dot);
+  const caret = make("tw-caret", "");
+  caret.setAttribute("aria-hidden", "true");
 
-  // One continuous gradient across all glyphs: each glyph offsets the shared
-  // background by its own position inside the headline.
-  const measure = () => {
-    const box = title.getBoundingClientRect();
-    chars.forEach((span) => {
-      const r = span.getBoundingClientRect();
-      span.style.setProperty("--bx", `${(r.left - box.left).toFixed(1)}px`);
-      span.style.setProperty("--by", `${(r.top - box.top).toFixed(1)}px`);
-    });
-  };
-  title.classList.add("code-ready");
-  measure();
-  (document.fonts?.ready || Promise.resolve()).then(measure);
-  addEventListener("resize", measure);
-
-  if (!animated) { title.classList.add("code-done"); return; }
-
-  // Hovering the headline shifts the tone of the gradient and drags it with the cursor.
-  if (matchMedia("(hover: hover)").matches) {
-    title.addEventListener("pointermove", (event) => {
-      const box = title.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width - 0.5;
-      const y = (event.clientY - box.top) / box.height - 0.5;
-      title.style.setProperty("--hue", `${(x * 140 + y * 40).toFixed(1)}deg`);
-      title.style.setProperty("--push", `${(x * 260).toFixed(1)}px`);
-    });
-    title.addEventListener("pointerleave", () => {
-      title.style.setProperty("--hue", "0deg");
-      title.style.setProperty("--push", "0px");
-    });
-  }
-
-  title.classList.add("code-wait");
-  chars.forEach((span, i) => span.style.setProperty("--d", `${(chars.length - 1 - i) * 55}ms`));
-
-  const run = () => {
-    measure();
-    title.classList.remove("code-wait");
-    title.classList.add("code-loading");
-    const total = 380 + chars.length * 55 + 1000;
-    setTimeout(() => {
-      title.classList.remove("code-loading");
-      title.classList.add("code-done");
-    }, total);
+  const delayFor = (g, i) => {
+    if (i === 0) return 0;
+    if (g.ch === "\u00A0") return 170;
+    if (g.ch === "/") return 150;
+    if (g.ch === ">") return 120;
+    let d = 58 + Math.random() * 46;          // 58–104 ms per letter: human, not mechanical
+    if (g.wordStart) d += 120;                 // the space between words
+    if (i === 1) d += 60;                      // a beat after the opening bracket
+    return d;
   };
 
-  // Start once the rest of the headline has risen in.
-  const begin = () => setTimeout(run, 900);
+  let started = false;
+  const type = () => {
+    if (started) return;
+    started = true;
+    title.classList.add("tw-on");
+    glyphs[0].el.before(caret);
+    caret.classList.add("is-blink");
+    let i = 0;
+    const next = () => {
+      const g = glyphs[i];
+      g.el.classList.add("is-typed");
+      g.el.after(caret);
+      i++;
+      if (i < glyphs.length) setTimeout(next, delayFor(glyphs[i], i));
+      else {
+        // Done: only the caret keeps blinking, after the closing bracket.
+        setTimeout(() => {
+          caret.classList.add("is-blink");
+          title.classList.add("tw-done");
+        }, 260);
+      }
+    };
+    // Blink a couple of times before typing, like a cursor waiting in an editor.
+    setTimeout(() => { caret.classList.remove("is-blink"); next(); }, 1150);
+  };
+
+  // Start once the rest of the headline has settled (word rise: 1.3 s + 60 ms stagger).
+  const words = title.querySelectorAll(".w-i").length || 12;
+  const settleAt = 180 + words * 60 + 1350;
+  const begin = () => setTimeout(type, settleAt);
   if (html.classList.contains("hero-go")) begin();
   else new MutationObserver((_, observer) => {
     if (!html.classList.contains("hero-go")) return;

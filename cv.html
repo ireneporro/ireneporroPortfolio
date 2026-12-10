@@ -14,22 +14,35 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Irene Porro — Senior Product Designer Resume" />
     <meta property="og:description" content="Experience across complex B2B SaaS, enterprise workflows, design systems and functional prototyping." />
-    <meta property="og:image" content="https://www.ireneporro.com/assets/og-image-v5.jpg" />
+    <meta property="og:image" content="https://www.ireneporro.com/assets/og-image-v6.jpg" />
     <meta property="og:url" content="https://www.ireneporro.com/cv.html" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Irene Porro — Senior Product Designer Resume" />
     <meta name="twitter:description" content="Complex B2B SaaS, enterprise workflows, design systems and functional prototyping." />
-    <meta name="twitter:image" content="https://www.ireneporro.com/assets/og-image-v5.jpg" />
+    <meta name="twitter:image" content="https://www.ireneporro.com/assets/og-image-v6.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./premium.css?v=9" />
     <link rel="stylesheet" href="./resume.css" />
+    <link rel="stylesheet" href="./next-c-nav.css" />
+    <link rel="stylesheet" href="./next-c-vt.css" />
+    <link rel="stylesheet" href="./next-c-back.css" />
+    <link rel="stylesheet" href="./next-c-units.css" />
     <script>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+      // Arriving from the home's footer dive: its preview already shows this page's top, so the top appears
+      // in its final state and the hand-off is a short plain cross-fade (next-c-back.css).
+      addEventListener("pagereveal", (e) => {
+        if (!e.viewTransition) return;
+        try {
+          const from = new URL((window.navigation && navigation.activation && navigation.activation.from && navigation.activation.from.url) || document.referrer);
+          if (from.origin === location.origin && /(^|\/)(index\.html)?$/.test(from.pathname)) document.documentElement.classList.add("nc-from-home");
+        } catch (err) { /* no referrer */ }
+      });
     </script>
   </head>
-  <body class="rs">
+  <body class="rs" data-nc-page="Resume">
     <header class="premium-nav">
       <a class="premium-logo" href="./index.html" aria-label="Irene Porro, home"><span>I</span><span>P</span></a>
       <nav id="premium-menu" aria-label="Resume navigation">
@@ -43,7 +56,7 @@
     </header>
 
     <main class="rs-main">
-      <section class="rs-top">
+      <section class="rs-top" data-nc-section="Resume">
         <div class="rs-intro">
           <p class="rs-role rs-in">Senior Product Designer</p>
           <h1 class="rs-name" aria-label="Irene Porro"><span class="rs-line"><span>Irene</span></span> <span class="rs-line"><span class="rs-mark">Porro</span></span></h1>
@@ -66,7 +79,7 @@
         </aside>
       </section>
 
-      <section class="rs-chart rs-in" aria-labelledby="chart-title">
+      <section class="rs-chart rs-in" data-nc-section="What the work adds up to" aria-labelledby="chart-title">
         <div class="rs-chart-head"><h2 id="chart-title">What the work adds up to</h2></div>
         <div class="rs-units" data-units>
           <figure class="u-chart" data-count="177" data-kind="token"><figcaption><b>177</b><span>CSS tokens adopted across 500+ files</span></figcaption><div class="u-grid" aria-hidden="true"></div></figure>
@@ -77,7 +90,7 @@
       </section>
 
       <div class="rs-body">
-        <section id="experience" class="rs-exp" aria-labelledby="exp-title">
+        <section id="experience" class="rs-exp" data-nc-section="Experience" aria-labelledby="exp-title">
           <div class="rs-head rs-in"><h2 id="exp-title">Experience</h2><p>Select a role to open it</p></div>
           <ol class="rs-timeline">
             <li class="rs-job is-open">
@@ -207,5 +220,8 @@
 
     <script src="./premium.js"></script>
     <script src="./resume.js"></script>
+    <script src="./next-c-units.js"></script>
+    <script src="./next-c-nav.js"></script>
+    <script src="./next-c-back.js"></script>
   </body>
 </html>

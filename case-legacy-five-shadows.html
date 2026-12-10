@@ -14,11 +14,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Irene Porro - Senior Product Designer" />
     <meta property="og:description" content="Product design across complex systems, B2B SaaS and interactive digital experiences." />
-    <meta property="og:image" content="https://www.ireneporro.com/assets/og-image-v5.jpg" />
+    <meta property="og:image" content="https://www.ireneporro.com/assets/og-image-v6.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Irene Porro - Senior Product Designer" />
     <meta name="twitter:description" content="Product design across complex systems, B2B SaaS and interactive digital experiences." />
-    <meta name="twitter:image" content="https://www.ireneporro.com/assets/og-image-v5.jpg" />
+    <meta name="twitter:image" content="https://www.ireneporro.com/assets/og-image-v6.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -29,8 +29,8 @@
     <link rel="stylesheet" href="./premium-case.css?v=7" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Montserrat:wght@400;600;700&display=swap" />
     <link rel="stylesheet" href="./legacy-case.css" />
-  </head>
-  <body>
+  <link rel="stylesheet" href="./next-c-nav.css" /><link rel="stylesheet" href="./next-c-case.css" /><link rel="stylesheet" href="./next-c-vt.css" /><link rel="stylesheet" href="./next-c-morph.css" /><link rel="expect" href="#nc-hero" blocking="render" /><script src="./next-c-case.js"></script></head>
+  <body data-nc-page="The Legacy of the Five Shadows">
     <div class="paper-grain" aria-hidden="true"></div>
 
     <header class="case-nav">
@@ -57,7 +57,7 @@
             <span>Visual Direction</span>
           </div>
         </div>
-        <div class="lg-hero">
+        <div id="nc-hero" data-nc-hero style="view-transition-name: case-legacy-five-shadows-cover" class="lg-hero">
           <img src="./assets/legacy/screens/cover.webp" alt="El Legado de las 5 Sombras key art: the five heroines in front of the castle, flanked by dragons" width="1200" height="813" fetchpriority="high" decoding="async" />
         </div>
       </section>
@@ -205,6 +205,9 @@
       </section>
 
       <section id="mobile" class="case-section case-section-vertical">
+        <div class="nc-morph" data-nc-morph data-crop-left="55">
+          <div class="nc-morph__glow" aria-hidden="true"></div>
+          <div class="nc-morph__copy">
         <div class="case-section-copy">
           <p class="eyebrow">03 / Mobile UX</p>
           <h2>Keep the atmosphere. Remove the friction.</h2>
@@ -218,6 +221,21 @@
             <li>Maintained readable typography in a high-contrast dark interface.</li>
             <li>Created semantic button patterns for primary conversion moments.</li>
           </ul>
+        </div>
+            <div class="nc-morph__ticks" aria-hidden="true"><i></i><span class="is-on">Desktop</span><span>Phone</span></div>
+          </div>
+          <div class="nc-morph__view">
+            <div class="nc-device__shadow" aria-hidden="true"></div>
+            <div class="nc-device">
+              <i class="nc-device__cam" aria-hidden="true"></i>
+              <div class="nc-device__screen">
+                <img class="nc-shot nc-shot--a" src="./assets/legacy/screens/landing-desktop.webp" alt="Landing page on desktop" width="1200" height="2965" loading="lazy" decoding="async" />
+                <img class="nc-shot nc-shot--b" src="./assets/legacy/screens/landing-mobile.webp" alt="The same landing page on a phone" width="444" height="4802" loading="lazy" decoding="async" />
+              </div>
+              <i class="nc-device__island" aria-hidden="true"></i>
+              <i class="nc-device__stand" aria-hidden="true"></i>
+            </div>
+          </div>
         </div>
         <div class="lg-phones">
           <figure><div class="lg-phone"><div class="lg-scroll" tabindex="0" aria-label="Mobile landing, scrollable"><img src="./assets/legacy/screens/landing-mobile.webp" alt="Mobile landing page" width="444" height="4802" loading="lazy" decoding="async" /></div></div><figcaption>Landing</figcaption></figure>
@@ -253,5 +271,5 @@
         button.replaceWith(frame);
       });
     </script>
-  </body>
+  <script src="./next-c-nav.js" defer></script><script src="./next-c-morph.js" defer></script></body>
 </html>

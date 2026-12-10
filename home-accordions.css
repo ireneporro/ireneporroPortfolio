@@ -580,16 +580,16 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 22px; 
 .mw-kicker { color: var(--acid); font: 600 11px/1 ui-monospace, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; }
 .mw-title { font-size: clamp(30px, 3.4vw, 48px); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
 .mw-list { color: rgba(255,255,255,.5); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mw-stack { position: relative; width: 230px; height: 110px; }
-.mw-thumb { position: absolute; top: 50%; left: 50%; width: 120px; height: 82px; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 16px 30px rgba(0,0,0,.45); transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
-.mw-thumb.t0 { transform: translate(-50%, -50%) translateX(-42px) rotate(-10deg); }
-.mw-thumb.t1 { transform: translate(-50%, -50%) translateX(-14px) rotate(-3deg); }
-.mw-thumb.t2 { transform: translate(-50%, -50%) translateX(14px) rotate(4deg); }
-.mw-thumb.t3 { transform: translate(-50%, -50%) translateX(42px) rotate(11deg); }
-.more-work:hover .mw-thumb.t0 { transform: translate(-50%, -50%) translate(-96px, 6px) rotate(-16deg); }
-.more-work:hover .mw-thumb.t1 { transform: translate(-50%, -50%) translate(-34px, -10px) rotate(-6deg); }
-.more-work:hover .mw-thumb.t2 { transform: translate(-50%, -50%) translate(34px, -10px) rotate(6deg); }
-.more-work:hover .mw-thumb.t3 { transform: translate(-50%, -50%) translate(96px, 6px) rotate(16deg); }
+.mw-stack { position: relative; width: 300px; height: 140px; }
+.mw-thumb { position: absolute; top: 50%; left: 50%; width: 164px; height: 108px; object-fit: cover; object-position: center; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 18px 36px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.3); transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
+.mw-thumb.t0 { transform: translate(-50%, -50%) translateX(-54px) rotate(-9deg); }
+.mw-thumb.t1 { transform: translate(-50%, -50%) translateX(-18px) rotate(-3deg); }
+.mw-thumb.t2 { transform: translate(-50%, -50%) translateX(18px) rotate(3deg); }
+.mw-thumb.t3 { transform: translate(-50%, -50%) translateX(54px) rotate(9deg); }
+.more-work:hover .mw-thumb.t0 { transform: translate(-50%, -50%) translate(-86px, 4px) rotate(-12deg); }
+.more-work:hover .mw-thumb.t1 { transform: translate(-50%, -50%) translate(-30px, -8px) rotate(-4deg); }
+.more-work:hover .mw-thumb.t2 { transform: translate(-50%, -50%) translate(30px, -8px) rotate(4deg); }
+.more-work:hover .mw-thumb.t3 { transform: translate(-50%, -50%) translate(86px, 4px) rotate(12deg); }
 .mw-arrow { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--acid); color: var(--ink); transition: transform .5s var(--ease-out, ease); }
 .mw-arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .more-work:hover .mw-arrow { transform: rotate(45deg) scale(1.06); }

@@ -14,12 +14,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Irene Porro — Senior Product Designer | B2B SaaS &amp; Product Systems" />
     <meta property="og:description" content="Senior Product Designer working across complex B2B SaaS, enterprise workflows, design systems and functional product prototypes." />
-    <meta property="og:image" content="https://www.ireneporro.com/assets/og-image-v5.jpg" />
+    <meta property="og:image" content="https://www.ireneporro.com/assets/og-image-v6.jpg" />
     <meta property="og:url" content="https://www.ireneporro.com/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Irene Porro — Senior Product Designer | B2B SaaS &amp; Product Systems" />
     <meta name="twitter:description" content="Complex B2B SaaS, enterprise workflows, design systems and functional product prototypes." />
-    <meta name="twitter:image" content="https://www.ireneporro.com/assets/og-image-v5.jpg" />
+    <meta name="twitter:image" content="https://www.ireneporro.com/assets/og-image-v6.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,12 +30,28 @@
     <link rel="stylesheet" href="./portfolio-devices.css?v=4" />
     <link rel="stylesheet" href="./motion.css" />
     <link rel="stylesheet" href="./home-accordions.css" />
+    <!-- Agent A: header pill, aurora hero, What I do, portal work, More work strip -->
+    <link rel="stylesheet" href="./next-a-home.css" />
+    <script defer src="./next-a-gl.js"></script>
+    <script defer src="./next-a-nav.js"></script>
+    <script defer src="./next-a-aurora.js"></script>
+    <script defer src="./next-a-portal.js"></script>
+    <script type="module" src="./next-a-sphere.js"></script>
     <script>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         var root = document.documentElement;
         root.classList.add("motion");
-        // Particle intro on every load, before the page opens (particles.js).
-        root.classList.add("intro");
+        // Particle intro on every load, before the page opens (particles.js); not when coming back from the
+        // resume (#from-resume lands at the footer, agent B).
+        if (location.hash !== "#from-resume") root.classList.add("intro");
+        else {
+          // Back from the resume: stay dark until the page has landed at the footer (next-b-contact.js lifts this).
+          root.classList.add("nb-from-resume");
+          var st = document.createElement("style");
+          st.textContent = "html.nb-from-resume body{background:#08070a}html.nb-from-resume main>*:not(.nb-hole),html.nb-from-resume body>header{visibility:hidden}html.nb-from-resume .nb-hole{visibility:visible;opacity:1;position:fixed;inset:0;background:#08070a}";
+          document.head.appendChild(st);
+          setTimeout(function () { root.classList.remove("nb-from-resume"); }, 5000);
+        }
         setTimeout(function () { if (!root.classList.contains("intro")) root.classList.add("hero-go"); }, 2500);
         // Safety net: never keep the intro up if something fails to load.
         setTimeout(function () {
@@ -54,19 +70,26 @@
     <header class="premium-nav">
       <a class="premium-logo" href="#top" aria-label="Irene Porro, home"><span>I</span><span>P</span></a>
       <nav id="premium-menu" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#process">Process</a>
-        <a href="#about">About</a>
-        <a href="./cv.html">Resume</a>
+        <a href="#work" data-scramble>Work</a>
+        <a href="#process" data-scramble>Process</a>
+        <a href="#about" data-scramble>About</a>
+        <a href="./cv.html" data-scramble>Resume</a>
       </nav>
-      <a class="nav-contact" href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry&amp;body=Hello%20Irene%2C%0A%0AI%20want%20to%20know%20more%20about%20your%20work%20and%20availability.%0A%0AThank%20you%2C">Message me</a>
+      <details class="ctx-menu" data-ctx-menu>
+        <summary aria-label="Current section. Jump to a section"><span class="ctx-dot" aria-hidden="true"></span><span class="ctx-name" data-ctx-name><span class="ctx-name__t">Home</span></span><svg class="ctx-chev a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div class="ctx-menu__panel" role="navigation" aria-label="Sections" data-ctx-list></div>
+      </details>
+      <a class="nav-contact" data-scramble href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry&amp;body=Hello%20Irene%2C%0A%0AI%20want%20to%20know%20more%20about%20your%20work%20and%20availability.%0A%0AThank%20you%2C">Message me</a>
       <button class="premium-menu-button" type="button" aria-expanded="false" aria-controls="premium-menu" aria-label="Open navigation">
         <span></span><span></span>
       </button>
     </header>
 
     <main id="top">
-      <section class="premium-hero">
+      <section class="premium-hero" data-section="Home">
+        <div class="a-sky" aria-hidden="true"></div>
+        <canvas class="a-aurora" aria-hidden="true"></canvas>
+        <div class="a-sky-scrim" aria-hidden="true"></div>
         <div class="hero-content reveal">
           <p class="kicker hero-role">Senior Product Designer</p>
           <h1>I’m Irene. I design complex B2B products and <span class="hero-accent">build them in code</span>.</h1>
@@ -113,6 +136,8 @@
             <div><p class="studio-project-title">From design to working code</p><p class="studio-project-description">I design the flow, then build it as a working prototype.</p></div>
             <div class="studio-dots" aria-label="Choose a slide"><button type="button" data-slide="0" aria-label="Show design to code" aria-pressed="true"><span aria-hidden="true"></span></button><button type="button" data-slide="1" aria-label="Show selected impact in numbers" aria-pressed="false"><span aria-hidden="true"></span></button></div>
           </div>
+          <!-- Companion card START slot (agent B animates the card into it; desktop only) -->
+          <div class="a-companion-start" data-companion-slot="start" aria-hidden="true"></div>
         </aside>
 
         <ul class="hero-pills" aria-label="Focus areas">
@@ -122,13 +147,168 @@
       </section>
 
 
-      <section id="work" class="section section-work">
-        <div class="section-heading reveal">
+      <section id="what-i-do" class="a-services" data-section="What I do" aria-labelledby="ms-title">
+        <div class="ms" data-ms>
+          <div class="ms__stage">
+            <div class="ms__copy">
+              <div class="ms__head">
+                <p class="ms__eyebrow">What I do</p>
+                <h2 class="ms__title" id="ms-title">One person, from sketch to production.</h2>
+                <p class="ms__lead">Design, code and AI in one pair of hands, so nothing gets lost between the idea and what ships.</p>
+              </div>
+              <ol class="ms__list">
+                <li class="ms__item is-on"><button type="button" aria-pressed="true">
+                  <span class="ms__num">01 · Sketch</span>
+                  <span><span class="ms__name">Design</span>
+                    <span class="ms__desc">Products with many roles, dense workflows and requirements that keep moving. I map roles, flows and states before they turn into screen-level inconsistencies.</span>
+                    <span class="ms__tags"><i>Product design</i><i>Design systems</i><i>Multi-role workflows</i></span></span>
+                </button></li>
+                <li class="ms__item"><button type="button" aria-pressed="false">
+                  <span class="ms__num">02 · Structure</span>
+                  <span><span class="ms__name">Code</span>
+                    <span class="ms__desc">I build functional prototypes so teams test flows, states and edge cases early, and I author UI code that engineers integrate into product repositories.</span>
+                    <span class="ms__tags"><i>Functional prototypes</i><i>UI &amp; motion craft</i><i>Design engineering</i></span></span>
+                </button></li>
+                <li class="ms__item"><button type="button" aria-pressed="false">
+                  <span class="ms__num">03 · Signal</span>
+                  <span><span class="ms__name">AI</span>
+                    <span class="ms__desc">AI-assisted product development: prototypes built in VS Code with Claude, Codex and MCP workflows, and design-system rules that developers and AI tools follow.</span>
+                    <span class="ms__tags"><i>AI-assisted prototyping</i><i>Claude &amp; Codex</i><i>MCP workflows</i></span></span>
+                </button></li>
+              </ol>
+            </div>
+            <div class="ms__visual">
+              <canvas class="ms__canvas" aria-hidden="true"></canvas>
+              <div class="ms__fallback" aria-hidden="true">
+                <svg viewBox="0 0 200 200" fill="none" stroke="#d8d4ff" stroke-width=".7" opacity=".75">
+                  <circle cx="100" cy="100" r="80" />
+                  <ellipse cx="100" cy="100" rx="56" ry="80" /><ellipse cx="100" cy="100" rx="28" ry="80" /><path d="M100 20v160" />
+                  <ellipse cx="100" cy="100" rx="80" ry="10" /><ellipse cx="100" cy="64" rx="70" ry="8" /><ellipse cx="100" cy="136" rx="70" ry="8" />
+                  <ellipse cx="100" cy="34" rx="42" ry="5" /><ellipse cx="100" cy="166" rx="42" ry="5" />
+                </svg>
+              </div>
+            </div>
+            <p class="ms__stat" aria-hidden="true"><b>design</b> · 12 meridians · 8 parallels</p>
+            <div class="nb-stop" data-companion-slot="what" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="a-work" data-section="Selected work" aria-labelledby="work-title">
+        <div class="a-work-head section-heading reveal">
           <div>
             <p class="kicker">Selected work</p>
-            <h2>Work that started with more questions than answers.</h2>
+            <h2 id="work-title">Work that started with more questions than answers.</h2>
           </div>
-          <p>Two multi-role B2B platforms, a staffing marketplace, a time and attendance redesign in progress, and the design system behind them.</p>
+          <div class="a-work-side">
+            <p>Two multi-role B2B platforms, a staffing marketplace, a time and attendance redesign in progress, and the design system behind them.</p>
+            <ul class="a-work-proof" aria-label="Impact so far"><li><b>4</b><span>enterprise products shipped</span></li><li><b>~80%</b><span>more efficient workflows</span></li><li><b>177</b><span>tokens across 500+ files</span></li></ul>
+          </div>
+          <div class="nb-stop" data-companion-slot="workhead" aria-hidden="true"></div>
+        </div>
+
+        <div class="pw" data-pw>
+          <div class="pw-stage">
+            <canvas class="pw-swirl" aria-hidden="true"></canvas>
+            <ol class="pw-list">
+              <li class="pw-work" data-slug="meralis" style="--case-hue:#5b22a6">
+                <a class="pw-cover" href="./case-meralis.html" aria-label="Open Meralis case study" data-label="Enterprise SaaS, HR &amp; Payroll, Product Strategy, Live prototype">
+                  <div class="pc" style="--hue-a:#5b22a6;--hue-b:#13091f;--hi:#cdb2ff">
+                    <div class="pc-copy"><div class="pc-brand"><span>M</span>Meralis</div><p class="pc-line">Complex operations.<br><em>One shared language.</em></p><ul class="pc-chips"><li>9 roles</li><li>51 flows</li><li>42 components</li></ul></div>
+                    <div class="pc-stage" aria-hidden="true"><figure class="pc-screen pc-main"><span class="pc-chrome"><i></i><i></i><i></i><b>Meralis · HR overview</b></span><img src="./assets/meralis/v2/dashboard.webp" alt="" width="2880" height="1800" loading="lazy" draggable="false" style="view-transition-name: case-meralis-cover" /></figure><figure class="pc-screen pc-sub"><span class="pc-chrome"><i></i><i></i><i></i><b>Meralis · Requests</b></span><img src="./assets/meralis/v2/requests.webp" alt="" width="2880" height="1800" loading="lazy" draggable="false" /></figure></div>
+                  </div>
+                </a>
+                <div class="pw-meta">
+                  <p class="pw-num">01 / Featured case</p>
+                  <h3 class="pw-name">Meralis</h3>
+                  <p class="pw-desc">HR and payroll for people who are already hired. Nine roles share one employee record.</p>
+                  <ul class="pw-chips"><li>Only designer &amp; design lead</li><li>9 roles, 51 documented flows</li><li>42 components, ~150 tokens</li></ul>
+                  <a class="pw-open" href="./case-meralis.html">Open case study <svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+                </div>
+              </li>
+              <li class="pw-work" data-slug="kairo" style="--case-hue:#0B5E73">
+                <a class="pw-cover" href="./case-kairo.html" aria-label="Open Kairo case study" data-label="Time &amp; attendance, Enterprise workflows, Design system, In progress">
+                  <div class="pc" style="--hue-a:#0B5E73;--hue-b:#061219;--hi:#E2B33C">
+                    <div class="pc-copy"><div class="pc-brand"><span>K</span>Kairo</div><p class="pc-line">Clock-ins become<br><em>hours payroll can pay.</em></p><ul class="pc-chips"><li>79 routes</li><li>5 roles</li><li>In progress</li></ul></div>
+                    <div class="pc-stage" aria-hidden="true"><figure class="pc-screen pc-main"><span class="pc-chrome"><i></i><i></i><i></i><b>Kairo · Dashboard</b></span><img src="./assets/kairo/dashboard.png" alt="" width="2880" height="1800" loading="lazy" draggable="false" style="view-transition-name: case-kairo-cover" /></figure><figure class="pc-screen pc-sub"><span class="pc-chrome"><i></i><i></i><i></i><b>Kairo · Timecard</b></span><img src="./assets/kairo/timecard.png" alt="" width="2880" height="1800" loading="lazy" draggable="false" /></figure></div>
+                  </div>
+                </a>
+                <div class="pw-meta">
+                  <p class="pw-num">02 / Redesign in progress</p>
+                  <h3 class="pw-name">Kairo</h3>
+                  <p class="pw-desc">A time and attendance platform for staffing and hospitality operators: punches, exceptions, approvals and payroll export.</p>
+                  <ul class="pw-chips"><li>Only designer &amp; design lead</li><li>79 routes, 5 roles</li><li>Redesign in review</li></ul>
+                  <a class="pw-open" href="./case-kairo.html">Open case study <svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+                </div>
+              </li>
+              <li class="pw-work" data-slug="foundry" style="--case-hue:#4a2aa8">
+                <a class="pw-cover" href="./case-foundry.html" aria-label="Open Foundry design system case study" data-label="Design System, Accessibility, AI-assisted, Live prototype">
+                  <div class="pc" style="--hue-a:#4a2aa8;--hue-b:#071726;--hi:#8fd6ff">
+                    <div class="pc-copy"><div class="pc-brand"><span>F</span>Foundry</div><p class="pc-line">One system.<br><em>Four products.</em></p><ul class="pc-chips"><li>45 components</li><li>4 products</li><li>WCAG AA per theme</li></ul></div>
+                    <div class="pc-stage" aria-hidden="true"><figure class="pc-screen pc-main"><span class="pc-chrome"><i></i><i></i><i></i><b>Foundry · Four themes</b></span><img src="./assets/foundry/themes4.png" alt="" width="2880" height="1781" loading="lazy" draggable="false" style="view-transition-name: case-foundry-cover" /></figure><figure class="pc-screen pc-sub"><span class="pc-chrome"><i></i><i></i><i></i><b>Foundry · Theme contract</b></span><img src="./assets/foundry/contract.png" alt="" width="2880" height="1549" loading="lazy" draggable="false" /></figure></div>
+                  </div>
+                </a>
+                <div class="pw-meta">
+                  <p class="pw-num">03 / Product system</p>
+                  <h3 class="pw-name">Foundry</h3>
+                  <p class="pw-desc">The design system I created for two live B2B products and grew into one central system for four.</p>
+                  <ul class="pw-chips"><li>45 components</li><li>4 products</li><li>WCAG AA per theme</li></ul>
+                  <a class="pw-open" href="./case-foundry.html">Open case study <svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+                </div>
+              </li>
+              <li class="pw-work" data-slug="certa" style="--case-hue:#2f6a22">
+                <a class="pw-cover" href="./case-certa.html" aria-label="Open Certa Admin case study" data-label="Multi-tenant SaaS, Workflow Design, Brand Identity, Live prototype">
+                  <div class="pc" style="--hue-a:#2f6a22;--hue-b:#08120a;--hi:#ffb26b">
+                    <div class="pc-copy"><div class="pc-brand"><span>C</span>Certa Admin</div><p class="pc-line">Applications, inspections<br><em>and certificates.</em></p><ul class="pc-chips"><li>4 roles</li><li>58 screens</li><li>Brand identity</li></ul></div>
+                    <div class="pc-stage" aria-hidden="true"><figure class="pc-screen pc-main"><span class="pc-chrome"><i></i><i></i><i></i><b>Certa · Agency dashboard</b></span><img src="./assets/certa/dashboard.webp" alt="" width="2880" height="1800" loading="lazy" draggable="false" style="view-transition-name: case-certa-cover" /></figure><figure class="pc-screen pc-sub"><span class="pc-chrome"><i></i><i></i><i></i><b>Certa · Field visits</b></span><img src="./assets/certa/visits.webp" alt="" width="2880" height="1800" loading="lazy" draggable="false" /></figure></div>
+                  </div>
+                </a>
+                <div class="pw-meta">
+                  <p class="pw-num">04 / B2B SaaS</p>
+                  <h3 class="pw-name">Certa Admin</h3>
+                  <p class="pw-desc">A certification platform for food and ingredient agencies: applications, inspections, field visits and certificates for four types of users.</p>
+                  <ul class="pw-chips"><li>Only designer &amp; design lead</li><li>4 roles, 2 admin levels</li><li>58 screens</li></ul>
+                  <a class="pw-open" href="./case-certa.html">Open case study <svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+                </div>
+              </li>
+              <li class="pw-work" data-slug="relay" style="--case-hue:#0a5f9c">
+                <a class="pw-cover" href="./case-relay.html" aria-label="Open Relay case study" data-label="B2B SaaS, Workflow Rules, Design System">
+                  <div class="pc" style="--hue-a:#0a5f9c;--hue-b:#06111c;--hi:#9fdcff">
+                    <div class="pc-copy"><div class="pc-brand"><span>R</span>Relay</div><p class="pc-line">Every order<br><em>has an owner.</em></p><ul class="pc-chips"><li>Client</li><li>MSP</li><li>Agency branch</li></ul></div>
+                    <div class="pc-stage" aria-hidden="true"><figure class="pc-screen pc-main"><span class="pc-chrome"><i></i><i></i><i></i><b>Relay · Manage orders</b></span><img src="./assets/relay/status.webp" alt="" width="2880" height="1800" loading="lazy" draggable="false" style="view-transition-name: case-relay-cover" /></figure><figure class="pc-screen pc-sub"><span class="pc-chrome"><i></i><i></i><i></i><b>Relay · Order detail</b></span><img src="./assets/relay/detail.webp" alt="" width="2880" height="1800" loading="lazy" draggable="false" /></figure></div>
+                  </div>
+                </a>
+                <div class="pw-meta">
+                  <p class="pw-num">05 / Staffing marketplace</p>
+                  <h3 class="pw-name">Relay</h3>
+                  <p class="pw-desc">How a staffing order moves from the client company to the MSP and agency branches, and what each side is allowed to see.</p>
+                  <ul class="pw-chips"><li>Client</li><li>MSP</li><li>Agency branch</li></ul>
+                  <a class="pw-open" href="./case-relay.html">Open case study <svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+                </div>
+              </li>
+            </ol>
+            <div class="pw-intro" aria-hidden="true"><div><b>Five cases</b><small>Scroll to enter</small></div></div>
+            <div class="pw-ring" aria-hidden="true"><i class="ticks"></i><i class="ticks major"></i><i class="rim"></i></div>
+            <div class="pw-scrim" aria-hidden="true"></div>
+            <div class="pw-top"><div class="pw-top__l"><span class="pw-kick" aria-hidden="true">Selected work</span><span class="pw-hint pw-hint--m" aria-hidden="true">Scroll to browse</span><a class="pw-skip" href="#selected-index" data-pw-skip aria-label="Skip to all cases"><span class="pw-skip__l">Skip to all cases</span><span class="pw-skip__s" aria-hidden="true">Skip</span> <svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></a></div><span class="pw-count" aria-hidden="true"><b>01</b> / 05</span><div class="pw-top__r"><span class="pw-hint"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7" /><path class="pw-hint__wheel" d="M12 6v4" /></svg>Scroll to browse the cases</span><nav class="pw-index" aria-label="Jump to a case" data-pw-index></nav></div></div>
+            <div class="pw-ui">
+              <div class="pw-caption" aria-hidden="true"></div>
+              <div class="pw-actions">
+                <a class="pw-btn primary" href="./case-meralis.html" data-pw-open>Open case study <svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
+                <button class="pw-btn is-icon" type="button" data-go="-1" aria-label="Previous case"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg></button>
+                <button class="pw-btn is-icon" type="button" data-go="1" aria-label="Next case"><svg class="a-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agent A: the live portfolio's Selected work accordion + "Explore more work" card, copied as-is (styles: home-accordions.css, premium.css; behaviour: accordion.js). -->
+      <section id="selected-index" class="section section-work" data-section="All cases" aria-labelledby="selected-index-title">
+        <div class="section-heading reveal">
+          <div>
+            <p class="kicker" id="selected-index-title">All selected cases</p>
+          </div>
         </div>
 
         <div class="work-gallery is-waiting" data-gallery>
@@ -274,115 +454,124 @@
         </div>
         <a class="more-work reveal" href="./more-work.html">
           <span class="mw-copy"><span class="mw-kicker">+7 projects</span><span class="mw-title">Explore more work</span><span class="mw-list">Spark · Haven · WattlePay · Design System 1.0 · Honeybee Health · Five Shadows · Brand</span></span>
-          <span class="mw-stack" aria-hidden="true"><img class="mw-thumb t0" src="./assets/spark/explore.webp" alt="" loading="lazy" /><img class="mw-thumb t1" src="./assets/haven/listing.webp" alt="" loading="lazy" /><img class="mw-thumb t2" src="./assets/wallet/screens/home.webp" alt="" loading="lazy" /><img class="mw-thumb t3" src="./assets/legacy/screens/cover.webp" alt="" loading="lazy" /></span>
+          <span class="mw-stack" aria-hidden="true"><img class="mw-thumb t0" src="./assets/more-work-thumbs/spark.webp" alt="" width="480" height="316" loading="lazy" /><img class="mw-thumb t1" src="./assets/more-work-thumbs/haven.webp" alt="" width="480" height="316" loading="lazy" /><img class="mw-thumb t2" src="./assets/more-work-thumbs/design-system.webp" alt="" width="480" height="316" loading="lazy" /><img class="mw-thumb t3" src="./assets/more-work-thumbs/wattlepay.webp" alt="" width="480" height="316" loading="lazy" /></span>
           <span class="mw-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
         </a>
       </section>
 
-
-      <section id="process" class="hiw" aria-labelledby="hiw-title" data-accordion data-autoplay="9000">
-        <canvas class="hiw-canvas" aria-hidden="true"></canvas>
-        <div class="section-heading light reveal">
-          <div><p class="kicker">How I work</p><h2 id="hiw-title">I do not start with screens.</h2></div>
-          <p>I start by finding the decision hidden inside the request: the business context, the people involved, what can go wrong and what the team needs to keep moving. Then I make it testable, often in code.</p>
+      <section id="process" class="nb-process" data-section="How I work" aria-labelledby="nb-process-title">
+        <link rel="stylesheet" href="./next-b.css" />
+        <!-- 7a. Observer eye: the eye looks, the light finds the room, the objects break into cubes and settle on a grid. -->
+        <div class="nb-ov" data-ov>
+          <div class="nb-ov__stage">
+            <canvas class="nb-ov__canvas" aria-hidden="true"></canvas>
+            <div class="nb-ov__veil" aria-hidden="true"></div>
+            <div class="nb-ov__grain" aria-hidden="true"></div>
+            <div class="nb-ov__head">
+              <p class="kicker">How I work</p>
+              <h2 id="nb-process-title">I do not start with screens.</h2>
+              <p>I start by finding the decision hidden inside the request: the business context, the people involved, what can go wrong and what the team needs to keep moving. Then I make it testable, often in code.</p>
+            </div>
+            <div class="nb-ov__fallback" aria-hidden="true">
+              <svg viewBox="0 0 400 200">
+                <defs>
+                  <radialGradient id="nb-ov-iris" cx="50%" cy="50%" r="50%"><stop offset=".32" stop-color="#c3dc4a" /><stop offset=".55" stop-color="#7a5cc9" /><stop offset="1" stop-color="#1c1626" /></radialGradient>
+                  <radialGradient id="nb-ov-ball" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#d6d1e2" /><stop offset="1" stop-color="#3b3746" /></radialGradient>
+                  <clipPath id="nb-ov-lid"><path d="M10 100 Q200 -30 390 100 Q200 210 10 100Z" /></clipPath>
+                </defs>
+                <path d="M10 100 Q200 -30 390 100 Q200 210 10 100Z" fill="url(#nb-ov-ball)" />
+                <g clip-path="url(#nb-ov-lid)"><circle cx="200" cy="100" r="62" fill="url(#nb-ov-iris)" /><circle cx="200" cy="100" r="20" fill="#000" /><ellipse cx="178" cy="78" rx="12" ry="8" fill="#fff" opacity=".6" /></g>
+                <path d="M6 100 Q200 -36 394 100 Q200 214 6 100Z" fill="none" stroke="rgba(244,241,234,.4)" stroke-width="1.5" />
+              </svg>
+            </div>
+            <ol class="nb-ov__captions" aria-label="Four steps">
+              <li class="is-on"><span>01</span><b>Frame the problem.</b><small>Find the decision hidden inside the request.</small></li>
+              <li><span>02</span><b>Model the system.</b><small>Roles, flows, states and dependencies, mapped first.</small></li>
+              <li><span>03</span><b>Make decisions tangible.</b><small>Something concrete to test, often in code.</small></li>
+              <li><span>04</span><b>Stay close to delivery.</b><small>So the product keeps its intent after handoff.</small></li>
+            </ol>
+            <div class="nb-ov__foot" aria-hidden="true"><span class="nb-ov__dots"><i class="on"></i><i></i><i></i><i></i></span><span class="nb-ov__hint">Scroll</span></div>
+          </div>
         </div>
 
-        <div class="hiw-body">
-          <div class="hiw-stage" aria-hidden="true">
-            <img class="hiw-fallback" src="./assets/logos/ip-cat-head.svg" alt="" width="200" height="200" loading="lazy" />
-            <div class="hiw-caption">
-              <span class="hiw-caption-dots"><i class="on"></i><i></i><i></i><i></i></span>
-              <span class="hiw-caption-text">Tangled requirements</span>
-            </div>
-          </div>
-
-          <div class="hiw-list">
-            <div class="hiw-item reveal is-open" data-caption="Tangled requirements">
-              <h3 class="hiw-h">
-                <button class="hiw-trigger" type="button" id="hiw-t0" aria-expanded="true" aria-controls="hiw-p0">
-                  <span class="hiw-num">01</span>
-                  <span class="hiw-title">Frame the problem</span>
-                  <span class="hiw-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7" /></svg></span>
-                </button>
-              </h3>
-              <span class="hiw-progress" aria-hidden="true"><i></i></span>
-              <div class="hiw-panel" id="hiw-p0" role="region" aria-labelledby="hiw-t0">
-                <div class="hiw-panel-inner"><div class="hiw-content">
-                  <p>Clarify the real need, the constraints and whose decision the product has to support. Requests usually arrive as a list of features; the work starts by finding the decision inside them.</p>
-                  <ul>
-                    <li>The business context, before any solution.</li>
-                    <li>The people involved and what each of them needs to decide.</li>
-                    <li>What can go wrong, and for whom.</li>
-                  </ul>
-                  <div class="hiw-tags"><span>Discovery</span><span>Product strategy</span><span>Stakeholders</span></div>
-                </div></div>
-              </div>
-            </div>
-
-            <div class="hiw-item reveal" data-caption="A system map">
-              <h3 class="hiw-h">
-                <button class="hiw-trigger" type="button" id="hiw-t1" aria-expanded="false" aria-controls="hiw-p1">
-                  <span class="hiw-num">02</span>
-                  <span class="hiw-title">Model the system</span>
-                  <span class="hiw-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7" /></svg></span>
-                </button>
-              </h3>
-              <span class="hiw-progress" aria-hidden="true"><i></i></span>
-              <div class="hiw-panel" id="hiw-p1" role="region" aria-labelledby="hiw-t1" inert>
-                <div class="hiw-panel-inner"><div class="hiw-content">
-                  <p>Map roles, flows, states and dependencies before they turn into screen-level inconsistencies.</p>
-                  <ul>
-                    <li>Patterns should remove decisions: a shared pattern is useful when it reduces ambiguity for users and the team, not simply because it looks the same.</li>
-                    <li>The same product rule behaves consistently across flows.</li>
-                  </ul>
-                  <div class="hiw-tags"><span>Roles &amp; permissions</span><span>Flows &amp; states</span><span>Design systems</span></div>
-                </div></div>
-              </div>
-            </div>
-
-            <div class="hiw-item reveal" data-caption="Something concrete to test">
-              <h3 class="hiw-h">
-                <button class="hiw-trigger" type="button" id="hiw-t2" aria-expanded="false" aria-controls="hiw-p2">
-                  <span class="hiw-num">03</span>
-                  <span class="hiw-title">Make decisions tangible</span>
-                  <span class="hiw-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7" /></svg></span>
-                </button>
-              </h3>
-              <span class="hiw-progress" aria-hidden="true"><i></i></span>
-              <div class="hiw-panel" id="hiw-p2" role="region" aria-labelledby="hiw-t2" inert>
-                <div class="hiw-panel-inner"><div class="hiw-content">
-                  <p>Use flows, interface design and prototypes to test the logic and give the team something concrete to challenge.</p>
-                  <p>I build and deploy functional prototypes in VS Code with Claude, Codex and MCP workflows, versioned in GitHub or Bitbucket and published on Vercel. The goal is not more screens: it is testing flows, states, logic and edge cases earlier.</p>
-                  <ul>
-                    <li>The next action is clear without extra explanation.</li>
-                    <li>Empty, loading, permission and error states are intentional.</li>
-                    <li>Interface and motion are part of the decision, never decoration.</li>
-                  </ul>
-                  <div class="hiw-tags"><span>Interaction design</span><span>Functional prototypes</span><span>AI-assisted</span></div>
-                </div></div>
-              </div>
-            </div>
-
-            <div class="hiw-item reveal" data-caption="A product that keeps its intent">
-              <h3 class="hiw-h">
-                <button class="hiw-trigger" type="button" id="hiw-t3" aria-expanded="false" aria-controls="hiw-p3">
-                  <span class="hiw-num">04</span>
-                  <span class="hiw-title">Stay close to delivery</span>
-                  <span class="hiw-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7" /></svg></span>
-                </button>
-              </h3>
-              <span class="hiw-progress" aria-hidden="true"><i></i></span>
-              <div class="hiw-panel" id="hiw-p3" role="region" aria-labelledby="hiw-t3" inert>
-                <div class="hiw-panel-inner"><div class="hiw-content">
-                  <p>Work through edge cases and implementation questions so the product keeps its intent after handoff. Handoff is part of the design: implementation questions often reveal missing logic.</p>
-                  <ul>
-                    <li>I author UI code that engineers integrate into product repositories, not only visual specs.</li>
-                    <li>Engineering can understand the decision, not only copy the screen.</li>
-                  </ul>
-                  <p class="hiw-goal"><span>The goal</span> Make the next decision easier, for the user and for the team building the product.</p>
-                  <div class="hiw-tags"><span>Delivery</span><span>Edge cases</span><span>Design engineering</span></div>
-                </div></div>
-              </div>
+        <!-- 7b. The four steps in full, on horizontal panels pinned while you scroll. -->
+        <div class="nb-hs" data-hs>
+          <div class="nb-hs__sticky">
+            <header class="nb-hs__head">
+              <div><p class="kicker">The process, in full</p><h3>From tangled requirements to a product that keeps its intent.</h3></div>
+              <div class="nb-hs__progress" aria-hidden="true"><span><b class="nb-hs__count">01</b> / 05</span><span class="nb-hs__track"><i></i></span></div>
+            </header>
+            <div class="nb-hs__viewport">
+              <ol class="nb-hs__strip">
+                <li class="nb-panel nb-panel--1">
+                  <div class="nb-sym" data-sym="frame" aria-hidden="true"><canvas></canvas></div>
+                  <div class="nb-panel__copy">
+                    <span class="nb-panel__num">01</span>
+                    <h4>Frame the problem</h4>
+                    <div class="nb-panel__body">
+                      <p>Clarify the real need, the constraints and whose decision the product has to support. Requests usually arrive as a list of features; the work starts by finding the decision inside them.</p>
+                      <ul>
+                        <li>The business context, before any solution.</li>
+                        <li>The people involved and what each of them needs to decide.</li>
+                        <li>What can go wrong, and for whom.</li>
+                      </ul>
+                    </div>
+                    <div class="nb-panel__tags"><span>Discovery</span><span>Product strategy</span><span>Stakeholders</span></div>
+                  </div>
+                </li>
+                <li class="nb-panel nb-panel--2">
+                  <div class="nb-sym" data-sym="model" aria-hidden="true"><canvas></canvas></div>
+                  <div class="nb-panel__copy">
+                    <span class="nb-panel__num">02</span>
+                    <h4>Model the system</h4>
+                    <div class="nb-panel__body">
+                      <p>Map roles, flows, states and dependencies before they turn into screen-level inconsistencies.</p>
+                      <ul>
+                        <li>Patterns should remove decisions: a shared pattern is useful when it reduces ambiguity for users and the team, not simply because it looks the same.</li>
+                        <li>The same product rule behaves consistently across flows.</li>
+                      </ul>
+                    </div>
+                    <div class="nb-panel__tags"><span>Roles &amp; permissions</span><span>Flows &amp; states</span><span>Design systems</span></div>
+                  </div>
+                </li>
+                <li class="nb-panel nb-panel--3">
+                  <div class="nb-sym" data-sym="tangible" aria-hidden="true"><canvas></canvas></div>
+                  <div class="nb-panel__copy">
+                    <span class="nb-panel__num">03</span>
+                    <h4>Make decisions tangible</h4>
+                    <div class="nb-panel__body">
+                      <p>Use flows, interface design and functional prototypes to test the logic early and give the team something concrete to challenge. I build them in code with Claude, Codex and MCP workflows, published on Vercel.</p>
+                      <ul>
+                        <li>Empty, loading, permission and error states are intentional.</li>
+                        <li>Interface and motion are part of the decision, never decoration.</li>
+                      </ul>
+                    </div>
+                    <div class="nb-panel__tags"><span>Interaction design</span><span>Functional prototypes</span><span>AI-assisted</span></div>
+                  </div>
+                </li>
+                <li class="nb-panel nb-panel--4">
+                  <div class="nb-sym" data-sym="delivery" aria-hidden="true"><canvas></canvas></div>
+                  <div class="nb-panel__copy">
+                    <span class="nb-panel__num">04</span>
+                    <h4>Stay close to delivery</h4>
+                    <div class="nb-panel__body">
+                      <p>Work through edge cases and implementation questions so the product keeps its intent after handoff. Handoff is part of the design: implementation questions often reveal missing logic.</p>
+                      <ul>
+                        <li>I author UI code that engineers integrate into product repositories, not only visual specs.</li>
+                        <li>Engineering can understand the decision, not only copy the screen.</li>
+                      </ul>
+                    </div>
+                    <div class="nb-panel__tags"><span>Delivery</span><span>Edge cases</span><span>Design engineering</span></div>
+                  </div>
+                </li>
+                <li class="nb-panel nb-panel--goal">
+                  <div class="nb-panel__copy">
+                    <span class="nb-panel__num">The goal</span>
+                    <p class="nb-panel__goal">Make the next decision easier, for the user and for the team building the product.</p>
+                    <img class="nb-panel__mark" src="./assets/logos/ip-cat-head.svg" alt="" width="96" height="96" loading="lazy" />
+                  </div>
+                </li>
+              </ol>
             </div>
           </div>
         </div>
@@ -390,7 +579,7 @@
 
       <div class="stamina" aria-hidden="true"><span class="stamina-bar"><span class="stamina-fill"></span></span></div>
 
-      <section id="about" class="about-console" aria-labelledby="about-title">
+      <section id="about" class="about-console" data-section="About" aria-labelledby="about-title">
         <div class="ac-device reveal">
         <div class="ac-frame">
           <div class="ac-bar" aria-hidden="true">
@@ -401,10 +590,8 @@
 
           <div class="ac-main">
             <div class="ac-player reveal">
-              <div class="ac-portrait">
-                <img src="./assets/irene-portrait-acid-about.jpg" alt="Portrait of Irene Porro" width="1200" height="1200" loading="lazy" decoding="async" />
-                <i class="ac-corner tl"></i><i class="ac-corner tr"></i><i class="ac-corner bl"></i><i class="ac-corner br"></i>
-                <span class="ac-scan" aria-hidden="true"></span>
+              <div class="nb-dock nb-dock--1" data-companion-slot="dock-1" role="img" aria-label="Player card: Irene Porro, Senior Product Designer.">
+                <span class="nb-dock__note" aria-hidden="true"><i></i>Player card</span>
               </div>
               <div class="ac-id">
                 <p class="ac-name">Irene Porro</p>
@@ -424,12 +611,12 @@
 
             <div class="ac-content reveal">
               <p class="kicker">About</p>
-              <h2 id="about-title">I like making sense of messy systems.</h2>
+              <h2 id="about-title">Hi, I’m Irene.</h2>
               <p class="ac-lead">Senior product designer, 5+ years deep in B2B SaaS, CRMs and dashboards with way too much data. My job: make all of that feel simple.</p>
 
-              <div class="ac-tabs" data-tabs>
-                <div class="ac-tablist" role="tablist" aria-label="About Irene">
-                  <span class="about-tab-pill" aria-hidden="true"></span>
+              <div class="ac-tabs nb-tabs" data-nb-tabs>
+                <div class="ac-tablist nb-seg" role="tablist" aria-label="About Irene">
+                  <span class="nb-seg__pill" aria-hidden="true"><i class="nb-seg__cap"></i><i class="nb-seg__mid"></i><i class="nb-seg__cap"></i></span>
                   <button type="button" role="tab" id="about-tab-work" aria-selected="true" aria-controls="about-panel-work">At work</button>
                   <button type="button" role="tab" id="about-tab-life" aria-selected="false" aria-controls="about-panel-life" tabindex="-1">Off the clock</button>
                 </div>
@@ -480,90 +667,160 @@
         </div>
       </section>
 
+      <!-- 9. Where I work from: a dotted globe with her real photos pinned to the places. -->
+      <section id="where" class="nb-where" data-section="Where I work from" aria-labelledby="nb-where-title">
+        <div class="nb-where__copy">
+          <p class="kicker">Where I work from</p>
+          <h2 id="nb-where-title">Based in Spain.</h2>
+          <p class="nb-where__remote">Remote, on Central European Time (CET).</p>
+          <p class="nb-where__lede">Designing for teams in the US and Chile. Working from wherever the laptop fits.</p>
+          <ul class="nb-where__legend">
+            <li><button type="button" class="is-home" data-globe-go="spain"><i aria-hidden="true"></i><span>Home base</span><b>Spain</b></button></li>
+            <li><button type="button" class="is-team" data-globe-go="boston"><i aria-hidden="true"></i><span>Teams I’ve designed for</span><b>Boston · Los Angeles · Miami · Santiago</b></button></li>
+            <li><button type="button" class="is-road" data-globe-go="milan"><i aria-hidden="true"></i><span>Worked from here</span><b>Milan · Lake Como · Turin · Rome · Kraków · Valencia</b></button></li>
+          </ul>
+          <p class="nb-where__readout" aria-live="polite">Drag to spin the globe</p>
+        </div>
 
-      <section id="contact" class="premium-contact">
-        <div class="contact-card">
-          <div class="contact-main reveal">
-            <p class="kicker">Start a conversation</p>
-            <h2>Let’s connect.</h2>
-            <p class="contact-sub">Complex product, messy requirements? That’s exactly where I like to start.</p>
-            <ul class="contact-list">
-              <li><a class="contact-primary" href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry&amp;body=Hello%20Irene%2C%0A%0AI%20want%20to%20know%20more%20about%20your%20work%20and%20availability.%0A%0AThank%20you%2C"><span>Email</span><b>ireneporro6@gmail.com</b><i aria-hidden="true">↗</i></a></li>
-              <li><a href="https://www.linkedin.com/in/ireneporro16/"><span>LinkedIn</span><b>/in/ireneporro16</b><i aria-hidden="true">↗</i></a></li>
-            </ul>
-          </div>
-
-          <div class="mind reveal">
-            <svg class="mind-sprite" width="0" height="0" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="g-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a57cf0" /><stop offset="1" stop-color="#4a2a8a" /></linearGradient>
-                <linearGradient id="g-black" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4255" /><stop offset="1" stop-color="#121016" /></linearGradient>
-                <linearGradient id="g-heart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9db5" /><stop offset="1" stop-color="#e2245e" /></linearGradient>
-                <linearGradient id="g-nib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece9ff" /><stop offset="1" stop-color="#7a4fd0" /></linearGradient>
-                <linearGradient id="g-code" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2a38" /><stop offset="1" stop-color="#121018" /></linearGradient>
-                <linearGradient id="g-plane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#9fd3ff" /></linearGradient>
-                <linearGradient id="g-palette" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e6" /><stop offset="1" stop-color="#e2cda6" /></linearGradient>
-                <linearGradient id="g-acid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ffc2" /><stop offset="1" stop-color="#b9d83c" /></linearGradient>
-                <linearGradient id="g-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
-                <symbol id="ic-games" viewBox="0 0 48 48"><path fill="url(#g-violet)" d="M14 15h20c6 0 9.5 4 10.5 10l1.3 8c.8 5-3.4 8.3-7.2 6l-5.4-4.3c-.9-.7-2-1.1-3.1-1.1H17.9c-1.1 0-2.2.4-3.1 1.1l-5.4 4.3c-3.8 2.3-8-1-7.2-6l1.3-8C4.5 19 8 15 14 15z" /><path fill="url(#g-gloss)" d="M14 16.5h20c4 0 6.8 2.2 8 5.5H6c1.2-3.3 4-5.5 8-5.5z" /><path fill="url(#g-acid)" d="M11.5 23h3v-3h3v3h3v3h-3v3h-3v-3h-3z" /><circle cx="33.5" cy="22" r="2.3" fill="url(#g-acid)" /><circle cx="38" cy="26.5" r="2.3" fill="#d8d4ff" /><circle cx="29" cy="26.5" r="1.4" fill="#2b1850" opacity=".55" /></symbol>
-                <symbol id="ic-cat" viewBox="0 0 48 48"><path fill="url(#g-black)" d="M10 17 11 6l8.5 6.2Q24 10.8 28.5 12.2L37 6l1 11q4.2 6 2.2 13.6Q37.6 40.6 24 41.5 10.4 40.6 7.8 30.6 5.8 23 10 17z" /><path fill="#ff9db5" opacity=".75" d="m12.8 10.5.6 5.6 4-2.8zM35.2 10.5l-.6 5.6-4-2.8z" /><ellipse cx="17.6" cy="25.5" rx="3.3" ry="3.9" fill="url(#g-acid)" /><ellipse cx="30.4" cy="25.5" rx="3.3" ry="3.9" fill="url(#g-acid)" /><ellipse cx="17.6" cy="25.8" rx="1.1" ry="3" fill="#141018" /><ellipse cx="30.4" cy="25.8" rx="1.1" ry="3" fill="#141018" /><path fill="#ff9db5" d="M22.4 31.2h3.2L24 33.2z" /><path stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-linecap="round" d="M5 30.5l8-.8M5.5 34l7.6-2M43 30.5l-8-.8M42.5 34l-7.6-2" /><path fill="url(#g-gloss)" opacity=".5" d="M13 15q11-6 22 0-11-3-22 0z" /></symbol>
-                <symbol id="ic-love" viewBox="0 0 48 48"><path fill="url(#g-heart)" d="M24 42S6.5 31.6 6.5 19.2A9.2 9.2 0 0 1 24 14.6a9.2 9.2 0 0 1 17.5 4.6C41.5 31.6 24 42 24 42z" /><ellipse cx="15.5" cy="18.5" rx="4.6" ry="2.8" fill="#fff" opacity=".5" transform="rotate(-32 15.5 18.5)" /><circle cx="33" cy="17" r="1.4" fill="#fff" opacity=".7" /></symbol>
-                <symbol id="ic-design" viewBox="0 0 48 48"><path fill="none" stroke="url(#g-acid)" stroke-width="2" d="M5 40C14 29 34 29 43 40" /><rect x="2.5" y="37.5" width="5" height="5" rx="1" fill="url(#g-acid)" /><rect x="40.5" y="37.5" width="5" height="5" rx="1" fill="url(#g-acid)" /><path fill="url(#g-nib)" d="M24 5 34.5 25 28.5 38h-9l-6-13z" /><path fill="url(#g-gloss)" opacity=".6" d="M24 7 32 23H24z" /><path stroke="#2b1850" stroke-width="1.6" stroke-linecap="round" d="M24 6.5v15" /><circle cx="24" cy="24.5" r="2.7" fill="#2b1850" /><rect x="19" y="37" width="10" height="4" rx="1.4" fill="#4a2a8a" /></symbol>
-                <symbol id="ic-code" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="6" fill="url(#g-code)" /><rect x="5.5" y="8.5" width="37" height="31" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".14" /><circle cx="10.5" cy="13.5" r="1.5" fill="#ff8f8f" /><circle cx="15" cy="13.5" r="1.5" fill="#ffd36b" /><circle cx="19.5" cy="13.5" r="1.5" fill="#7fe08a" /><rect x="10" y="20" width="8" height="2.8" rx="1.4" fill="#c9b6ff" /><rect x="20" y="20" width="13" height="2.8" rx="1.4" fill="url(#g-acid)" /><rect x="14" y="26" width="15" height="2.8" rx="1.4" fill="#8fd6ff" /><rect x="10" y="32" width="10" height="2.8" rx="1.4" fill="#c9b6ff" /><rect x="22" y="32" width="5" height="2.8" rx="1.4" fill="url(#g-acid)" /><rect x="29" y="31.4" width="1.6" height="4" fill="#dfff5d" /></symbol>
-                <symbol id="ic-travel" viewBox="0 0 48 48"><path fill="none" stroke="#c9b6ff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="1 4" d="M3 45q5-11 15-14" /><g transform="rotate(38 24 24)"><path fill="url(#g-plane)" d="M24 4c1.8 0 3.1 1.7 3.1 3.8V19l14.4 8.3v4.2L27.1 27.4v8.3l4.2 3.1v3.1L24 39.8l-7.3 2.1v-3.1l4.2-3.1v-8.3L6.5 31.5v-4.2L20.9 19V7.8C20.9 5.7 22.2 4 24 4z" /><path fill="#7fb8e6" opacity=".6" d="M24 4c1.8 0 3.1 1.7 3.1 3.8V19l14.4 8.3v4.2L27.1 27.4v8.3l4.2 3.1v3.1L24 39.8z" /></g></symbol>
-                <symbol id="ic-art" viewBox="0 0 48 48"><path fill="url(#g-palette)" d="M24 6C13 6 5 13.5 5 23c0 9.6 8 17 18 17 2.6 0 3.6-2 2.7-4-1-2.2.4-4.5 2.8-4.5H33c5.5 0 10-3.6 10-9C43 13 34.6 6 24 6z" /><circle cx="16.5" cy="31" r="3" fill="#2a2433" opacity=".85" /><circle cx="13.5" cy="21.5" r="3.4" fill="url(#g-acid)" /><circle cx="19.5" cy="13.8" r="3.4" fill="#b99cff" /><circle cx="29" cy="12.8" r="3.4" fill="#ff8fab" /><circle cx="36" cy="19.5" r="3.4" fill="#7cc8ff" /><circle cx="12.4" cy="20.4" r="1" fill="#fff" opacity=".8" /><circle cx="18.4" cy="12.7" r="1" fill="#fff" opacity=".8" /><circle cx="27.9" cy="11.7" r="1" fill="#fff" opacity=".8" /><circle cx="34.9" cy="18.4" r="1" fill="#fff" opacity=".8" /></symbol>
-                <symbol id="ic-system" viewBox="0 0 48 48"><path fill="#2f1a58" d="M8 33l16 8 16-8v3.4l-16 8-16-8z" /><path fill="url(#g-violet)" d="M24 25l16 8-16 8-16-8z" /><path fill="#6c55b8" d="M8 25l16 8 16-8v3.4l-16 8-16-8z" /><path fill="#d8d4ff" d="M24 17l16 8-16 8-16-8z" /><path fill="#9aa83a" d="M8 17l16 8 16-8v3.4l-16 8-16-8z" /><path fill="url(#g-acid)" d="M24 9l16 8-16 8-16-8z" /><path fill="url(#g-gloss)" d="M24 10.5 36 17H12z" /></symbol>
-              </defs>
-            </svg>
-            <ul class="mind-items" id="mind-items" aria-label="What’s on my mind">
-              <li class="mind-item" data-label="Video games"><svg class="mind-ill" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-games" /></svg><span class="mind-label">Video games</span></li>
-              <li class="mind-item" data-label="Design"><svg class="mind-ill" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-design" /></svg><span class="mind-label">Design</span></li>
-              <li class="mind-item" data-label="Code"><svg class="mind-ill" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-code" /></svg><span class="mind-label">Code</span></li>
-              <li class="mind-item" data-label="Travel"><svg class="mind-ill" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-travel" /></svg><span class="mind-label">Travel</span></li>
-              <li class="mind-item" data-label="My cats"><svg class="mind-ill" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-cat" /></svg><span class="mind-label">My cats</span></li>
-              <li class="mind-item" data-label="Art"><svg class="mind-ill" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-art" /></svg><span class="mind-label">Art</span></li>
-              <li class="mind-item" data-label="Design systems"><svg class="mind-ill" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-system" /></svg><span class="mind-label">Design systems</span></li>
-              <li class="mind-item" data-label="People I love"><svg class="mind-ill" viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-love" /></svg><span class="mind-label">People I love</span></li>
-            </ul>
-            <button class="mind-cat" type="button" aria-expanded="false" aria-controls="mind-items" aria-label="Open the cat’s head to see what’s on my mind">
-              <svg viewBox="0 0 200 200" aria-hidden="true">
-                <defs>
-                  <radialGradient id="mind-fur" gradientUnits="userSpaceOnUse" cx="78" cy="58" r="135"><stop offset="0" stop-color="#6a3a80" /><stop offset=".55" stop-color="#3d2149" /><stop offset="1" stop-color="#24112d" /></radialGradient>
-                  <linearGradient id="mind-ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4fa0" /><stop offset="1" stop-color="#4f2860" /></linearGradient>
-                  <radialGradient id="mind-glow" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#f3ffbf" /><stop offset=".35" stop-color="#9fbf2c" /><stop offset="1" stop-color="#160a1d" /></radialGradient>
-                  <clipPath id="mind-lid-clip"><path d="M0 0 H200 V70 Q100 80 0 70 Z" /></clipPath>
-                  <clipPath id="mind-face-clip"><path d="M0 70 Q100 80 200 70 V200 H0 Z" /></clipPath>
-                </defs>
-                <g class="mind-body">
-                  <ellipse class="mind-hole" cx="100" cy="73" rx="63" ry="9" fill="url(#mind-glow)" />
-                  <g clip-path="url(#mind-face-clip)">
-                    <path fill="url(#mind-fur)" d="M38 64 L44 22 Q46 12 55 17 L86 41 Q100 37 114 41 L145 17 Q154 12 156 22 L162 64 Q176 86 172 113 Q166 162 100 172 Q34 162 28 113 Q24 86 38 64 Z" />
-                    <path fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1.5" d="M38 64 L44 22 Q46 12 55 17 L86 41 Q100 37 114 41 L145 17 Q154 12 156 22 L162 64 Q176 86 172 113 Q166 162 100 172 Q34 162 28 113 Q24 86 38 64 Z" />
-                  </g>
-                  <g class="mind-face">
-                    <g fill="#dfff5d" transform="translate(-4 2)">
-                      <rect x="60" y="99" width="20" height="47" rx="10" />
-                      <path fill-rule="evenodd" d="M96 82 Q96 72 106 72 L120 72 Q150 72 150 99 Q150 126 120 126 L116 126 L116 136 Q116 146 106 146 Q96 146 96 136 Z M116 89 L116 109 L120 109 Q130 109 130 99 Q130 89 120 89 Z" />
-                    </g>
-                    <g stroke="#dfff5d" stroke-width="3.5" stroke-linecap="round"><path d="M8 104 L30 108" /><path d="M10 124 L30 121" /><path d="M192 104 L170 108" /><path d="M190 124 L170 121" /></g>
-                    <path fill="#dfff5d" transform="translate(66 85) rotate(-8) scale(.52) translate(-61 -38)" d="M61 60 C38 48 33 30 41 21 C48 14 57 16 61 25 C65 16 74 14 81 21 C89 30 84 48 61 60 Z" />
-                  </g>
-                </g>
-                <g class="mind-lid">
-                  <g clip-path="url(#mind-lid-clip)">
-                    <path fill="url(#mind-fur)" d="M38 64 L44 22 Q46 12 55 17 L86 41 Q100 37 114 41 L145 17 Q154 12 156 22 L162 64 Q176 86 172 113 Q166 162 100 172 Q34 162 28 113 Q24 86 38 64 Z" />
-                    <path fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5" d="M38 64 L44 22 Q46 12 55 17 L86 41 Q100 37 114 41 L145 17 Q154 12 156 22 L162 64 Q176 86 172 113 Q166 162 100 172 Q34 162 28 113 Q24 86 38 64 Z" />
-                    <path fill="url(#mind-ear)" d="M53 30 L56 54 L74 44 Z M147 30 L144 54 L126 44 Z" />
-                  </g>
-                  <path class="mind-rim" d="M37 70 Q100 80 163 70" />
-                </g>
-              </svg>
-            </button>
-            <p class="mind-caption" aria-live="polite"><span class="mind-caption-idle">↑ Open my head</span><span class="mind-caption-on">On my mind: <b>Video games</b></span></p>
+        <div class="nb-globe" data-globe aria-label="Globe with the places Irene works from and the teams she designs for">
+          <div class="nb-globe__orb" aria-hidden="true"></div>
+          <canvas class="nb-globe__canvas" aria-hidden="true"></canvas>
+          <div class="nb-globe__cards">
+            <div class="nb-gc" data-city="spain" data-side="tr">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Spain, my home base, on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/alicante-puerto.webp" type="image/webp" /><img src="./fotos/sm/alicante-puerto.jpg" alt="" width="520" height="528" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Home base</b><small>Spain</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="spain" data-side="bl">
+              <button class="nb-gc__card nb-gc__photo nb-gc__cat" type="button" aria-label="My Siamese co-worker, at home in Spain">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/gata-sofa.webp" type="image/webp" /><img src="./fotos/sm/gata-sofa.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>My Siamese co-worker</b><small>Harshest design critic</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="boston" data-side="tl">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Boston on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/boston.webp" type="image/webp" /><img src="./fotos/sm/boston.jpg" alt="" width="520" height="293" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Boston</b><small>Teams I’ve designed for</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="los-angeles" data-side="tl">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Los Angeles on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/los-angeles-santa-monica.webp" type="image/webp" /><img src="./fotos/sm/los-angeles-santa-monica.jpg" alt="" width="520" height="293" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Los Angeles</b><small>Teams I’ve designed for</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="miami" data-side="br">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Miami on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/miami-beach.webp" type="image/webp" /><img src="./fotos/sm/miami-beach.jpg" alt="" width="520" height="347" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Miami</b><small>Teams I’ve designed for</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="santiago" data-side="br">
+              <button class="nb-gc__card nb-gc__chip" type="button" aria-label="Show Santiago on the globe">
+                <span class="nb-gc__pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg></span>
+                <span class="nb-gc__cap"><b>Santiago</b><small>Teams I’ve designed for</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="milan" data-side="tr">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Milan on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/milan-noche-tram.webp" type="image/webp" /><img src="./fotos/sm/milan-noche-tram.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Milan, by night</b><small>Worked from here</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="milan" data-side="bl">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Milan on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/milan-dia.webp" type="image/webp" /><img src="./fotos/sm/milan-dia.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Milan, by day</b><small>Worked from here</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="como" data-side="tr">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Lake Como on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/lago-di-como.webp" type="image/webp" /><img src="./fotos/sm/lago-di-como.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Lake Como</b><small>Worked from here</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="turin" data-side="bl">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Turin on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/turin.webp" type="image/webp" /><img src="./fotos/sm/turin.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Turin</b><small>Worked from here</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="rome" data-side="tr">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Rome on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/roma-coliseo.webp" type="image/webp" /><img src="./fotos/sm/roma-coliseo.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Rome</b><small>Worked from here</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="rome" data-side="br">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Working on the road, at the Vatican Museums in Rome">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/vaticano-irene.webp" type="image/webp" /><img src="./fotos/sm/vaticano-irene.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Working on the road</b><small>Vatican Museums, Rome</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="krakow" data-side="tr">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Kraków on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/cracovia-nieve.webp" type="image/webp" /><img src="./fotos/sm/cracovia-nieve.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Kraków</b><small>Worked from here</small></span>
+              </button>
+            </div>
+            <div class="nb-gc" data-city="valencia" data-side="tl">
+              <button class="nb-gc__card nb-gc__photo" type="button" aria-label="Show Valencia on the globe">
+                <span class="nb-gc__img"><picture><source srcset="./fotos/sm/valencia.webp" type="image/webp" /><img src="./fotos/sm/valencia.jpg" alt="" width="520" height="924" loading="lazy" decoding="async" /></picture></span>
+                <span class="nb-gc__cap"><b>Valencia</b><small>Worked from here</small></span>
+              </button>
+            </div>
           </div>
         </div>
-        <p class="contact-note">Irene Porro · Senior Product Designer · 2026</p>
       </section>
+
+      <!-- 10. Contact: the case covers burst around the headline; the companion card lands next to the links. -->
+      <section id="contact" class="nb-finale" data-section="Contact" aria-labelledby="nb-contact-title">
+        <link rel="stylesheet" href="./next-b-grid.css" />
+        <link rel="stylesheet" href="./next-covers.css" />
+        <!-- A slow curved infinite grid of the More work covers, dimmed behind the contact card (next-b-contact.js). -->
+        <div class="nb-cg" aria-hidden="true"><div class="nb-cg__world"></div><div class="nb-cg__veil"></div></div>
+        <div class="nb-finale__copy">
+          <p class="kicker">Start a conversation</p>
+          <h2 id="nb-contact-title">Let’s connect.</h2>
+          <p class="nb-finale__sub">Complex product, messy requirements? That’s exactly where I like to start.</p>
+          <div class="nb-finale__row">
+            <div class="nb-dock nb-dock--2" data-companion-slot="dock-2" role="img" aria-label="Player card: Irene Porro, Senior Product Designer.">
+              <span class="nb-dock__note" aria-hidden="true"><i></i>Player card</span>
+            </div>
+            <ul class="contact-list nb-contact-list">
+              <li><a class="contact-primary" href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry&amp;body=Hello%20Irene%2C%0A%0AI%20want%20to%20know%20more%20about%20your%20work%20and%20availability.%0A%0AThank%20you%2C"><span>Email</span><b>ireneporro6@gmail.com</b><i aria-hidden="true">↗</i></a></li>
+              <li><a href="https://www.linkedin.com/in/ireneporro16/"><span>LinkedIn</span><b>/in/ireneporro16</b><i aria-hidden="true">↗</i></a></li>
+              <li><a href="./cv.html"><span>Resume</span><b>View resume</b><i aria-hidden="true">↗</i></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer: a giant IP mark; keep scrolling and the resume opens. -->
+      <div class="nb-outro" data-open>
+        <footer class="nb-foot">
+          <div class="nb-foot__top">
+            <div class="nb-foot__hello"><b>Irene Porro</b><span>Senior Product Designer · Based in Spain</span><small class="nb-foot__credit">Designed and built in code by me.</small><a href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry">ireneporro6@gmail.com</a></div>
+            <nav class="nb-foot__cols" aria-label="Footer">
+              <div><h4>Work</h4><a href="./case-meralis.html">Meralis</a><a href="./case-kairo.html">Kairo</a><a href="./case-foundry.html">Foundry</a><a href="./case-certa.html">Certa Admin</a><a href="./case-relay.html">Relay</a><a href="./more-work.html">More work</a></div>
+              <div><h4>Explore</h4><a href="#process">How I work</a><a href="#about">About</a><a href="#where">Where I work from</a><a href="./cv.html">Resume</a></div>
+              <div><h4>Contact</h4><a href="mailto:ireneporro6@gmail.com?subject=Portfolio%20inquiry">Email</a><a href="https://www.linkedin.com/in/ireneporro16/">LinkedIn</a><a href="./assets/Irene_Porro_Senior_Product_Designer.pdf?v=9" download>Resume (PDF)</a></div>
+            </nav>
+          </div>
+          <div class="nb-foot__mark"><p class="nb-wordmark" aria-label="Irene Porro"><span class="nb-wordmark__line" aria-hidden="true"><span class="nb-wordmark__text">Irene</span><img src="./assets/logos/ip-cat-head.svg" alt="" width="200" height="200" /></span><span class="nb-wordmark__line" aria-hidden="true"><span class="nb-wordmark__text">Porro</span></span></p></div>
+          <div class="nb-foot__bottom">
+            <span>© 2026 Irene Porro</span>
+            <a class="nb-open-pill" href="./cv.html"><span class="nb-open-pill__label">Keep scrolling to open my resume</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+            <span>Spain</span>
+          </div>
+        </footer>
+      </div>
+      <!-- Keep scrolling past the footer: a black hole dive into the resume (next-b-contact.js). -->
+      <div class="nb-hole" aria-hidden="true">
+        <canvas class="nb-hole__canvas"></canvas>
+        <div class="nb-hole__end"><p>Resume</p><small>Irene Porro · Senior Product Designer</small></div>
+      </div>
     </main>
 
     <script src="./premium.js?v=4"></script>
@@ -572,5 +829,44 @@
     <script src="./hero-code.js"></script>
     <script src="./accordion.js"></script>
     <script src="./particles.js?v=2"></script>
+    <!-- Agent B: the companion card (one template, cloned into every [data-companion-slot] and into the flying copy). -->
+    <template id="nb-card-tpl">
+      <div class="nb-card" aria-hidden="true">
+        <span class="nb-card__shadow"></span>
+        <div class="nb-card__face nb-card__front">
+          <div class="nb-card__in">
+            <div class="nb-card__top"><span><img src="./assets/favicon.svg" alt="" width="20" height="20" />IP-01</span><span>XP 5+</span></div>
+            <div class="nb-card__photo"><picture><source srcset="./next-b-media/card-portrait.webp" type="image/webp" /><img src="./next-b-media/card-portrait.jpg" alt="" width="640" height="640" decoding="async" /></picture></div>
+            <div class="nb-card__meta"><b>Irene Porro</b><span>Senior Product Designer</span></div>
+          </div>
+          <i class="nb-card__foil"></i><i class="nb-card__sparkle"></i><i class="nb-card__glare"></i><i class="nb-card__edge"></i>
+        </div>
+        <div class="nb-card__face nb-card__back">
+          <span class="nb-card__pattern"></span>
+          <div class="nb-card__in nb-card__in--back">
+            <span class="nb-card__corner">IP</span><span class="nb-card__corner nb-card__corner--b">IP</span>
+            <img class="nb-card__mark" src="./assets/logos/ip-cat-head.svg" alt="" width="200" height="200" decoding="async" />
+            <div class="nb-card__backname">Irene Porro</div>
+          </div>
+          <i class="nb-card__foil"></i><i class="nb-card__sparkle"></i><i class="nb-card__glare"></i><i class="nb-card__edge"></i>
+        </div>
+      </div>
+    </template>
+    <!-- More work covers for the Contact grid (next-b-contact.js reads them from here). -->
+    <template id="nc-covers">
+      <a href="./case-meralis-website.html"><div class="mcv mcv--meralisweb"><div class="mcv__art" aria-hidden="true"><div class="mcv-tilt"><div class="mcv-tilt__page"><img src="./assets/meralis-website/full.jpg" alt="" width="1199" height="6560" loading="lazy" decoding="async" /></div></div><div class="mcv-phone"><div class="mcv-phone__body"><div class="mcv-phone__screen"><img src="./assets/meralis-website/mobile.jpg" alt="" width="780" height="1688" loading="lazy" decoding="async" /></div></div></div></div><div class="mcv__meta"><span class="mcv__chip" aria-hidden="true">M</span><span class="mcv__txt"><b>Meralis website <i class="mcv__new">New</i></b><small>Marketing website for an HR &amp; payroll product</small></span></div><span class="mcv__open" aria-hidden="true">Open case ↗</span></div></a>
+      <a href="./case-spark.html"><div class="cv2 v-spark" style="--hue-a:#c2410c;--hue-b:#1a0b08;--hi:#ffb59e"> <div class="c-copy"><div class="c-brand"><i>S</i>Spark</div><p class="c-line">Meet the people<br><em>doing the job.</em></p><ul class="c-chips"><li>EdTech</li><li>Multi-role</li><li>Shipped</li></ul></div> <div class="c-stage" aria-hidden="true"><figure class="c-screen s-shot"><span class="c-chrome"><i></i><i></i><i></i><b>Spark · Explore</b></span><img src="./assets/spark/explore.webp" alt="" width="2880" height="1800" loading="lazy" /></figure> <div class="s-mentor"><span class="s-kick">Mentor of the day</span><div class="s-who"><i>MA</i><div><b>Maya Alvarez</b><small>UX designer · 6 yrs</small></div></div><p>“Ask me how I got my first design job.”</p><span class="s-btn">Book a 20-min chat</span></div> <div class="s-opp s-o1"><span class="s-tag">Internship</span><b>Junior lab assistant</b><small>Summer · 6 weeks</small></div> <div class="s-opp s-o2"><span class="s-tag s-tag2">Job shadow</span><b>A day at a newsroom</b><small>1 day · Saturday</small></div></div> <span class="cv2-open" aria-hidden="true">Open case ↗</span> </div></a>
+      <a href="./case-haven.html"><div class="cv2 v-haven" style="--hue-a:#1f6b4f;--hue-b:#061410;--hi:#8fe0b7"> <div class="c-copy"><div class="c-brand"><i>H</i>Haven</div><p class="c-line">A referral<br><em>that can’t wait.</em></p><ul class="c-chips"><li>Real estate</li><li>UI redesign</li><li>3 roles</li></ul></div> <div class="c-stage" aria-hidden="true"><div class="h-photo"><img src="./assets/haven/listing.webp" alt="" loading="lazy" /></div> <div class="h-card"><div class="h-top"><span class="h-new">New referral</span><span class="h-ring"><em>4:59</em></span></div><b>Jordan &amp; Lee Park</b><small>2-bed · up to $640k · Oak Hills</small><div class="h-btns"><span class="h-pri">Accept referral</span><span class="h-sec">Pass</span></div></div></div> <span class="cv2-open" aria-hidden="true">Open case ↗</span> </div></a>
+      <a href="./case-wattlepay.html"><div class="mcv mcv--wattle"><div class="mcv__art" aria-hidden="true"><svg class="wp-chart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wp-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6df5c" stop-opacity=".16"/><stop offset="1" stop-color="#d6df5c" stop-opacity="0"/></linearGradient></defs><path class="wp-area" d="M0 172 L50 158 L100 166 L150 136 L200 146 L250 112 L300 122 L350 92 L400 100 L450 66 L500 76 L550 40 L600 28 L600 200 L0 200 Z"/><path class="wp-glow" d="M0 172 L50 158 L100 166 L150 136 L200 146 L250 112 L300 122 L350 92 L400 100 L450 66 L500 76 L550 40 L600 28"/><path class="wp-line" d="M0 172 L50 158 L100 166 L150 136 L200 146 L250 112 L300 122 L350 92 L400 100 L450 66 L500 76 L550 40 L600 28"/></svg><div class="wp-stage"><div class="wp-group"><div class="mcv-phone"><div class="mcv-phone__body"><div class="mcv-phone__screen"><img src="./assets/wallet/screens/cards.webp" alt="" width="780" height="1688" loading="lazy" decoding="async" /></div></div></div><div class="mcv-phone"><div class="mcv-phone__body"><div class="mcv-phone__screen"><img src="./assets/wallet/screens/home.webp" alt="" width="780" height="1688" loading="lazy" decoding="async" /></div></div></div><div class="mcv-phone"><div class="mcv-phone__body"><div class="mcv-phone__screen"><img src="./assets/wallet/screens/send-receipt.webp" alt="" width="780" height="1688" loading="lazy" decoding="async" /></div></div></div></div></div></div><div class="wp-copy"><ul class="wp-tags"><li>Product design</li><li>Mobile UX</li><li>Fintech</li></ul><p class="wp-title">WattlePay<em>Case study</em></p></div><span class="mcv__open" aria-hidden="true">Open case ↗</span></div></a>
+      <a href="./case-design-system.html"><div class="cv2 v-ds" style="--hue-a:#3b3f9e;--hue-b:#0b0c1f;--hi:#b8bcff"> <div class="c-copy"><div class="c-brand"><i>1.0</i>Design System 1.0</div><p class="c-line">Every component,<br><em>every state.</em></p><ul class="c-chips"><li>Foundations</li><li>Components</li><li>v1.0</li></ul></div> <div class="c-stage" aria-hidden="true"><div class="d-spec"><div class="d-row"><div><span class="d-b">Save</span><small>Default</small></div><div><span class="d-b hov">Save</span><small>Hover</small></div><div><span class="d-b prs">Save</span><small>Press</small></div><div><span class="d-b foc">Save</span><small>Focus</small></div><div><span class="d-b dis">Save</span><small>Disabled</small></div></div> <div class="d-row d-row2"><span class="d-field">Email address<i></i></span><span class="d-check"><i></i>Remember me</span><span class="d-toggle"><i></i></span></div><code>transition · 400ms ease-in-out</code></div></div> <span class="cv2-open" aria-hidden="true">Open case ↗</span> </div></a>
+      <a href="./case-honeybee.html"><div class="mcv mcv--honey mcv--light"><div class="mcv__art" aria-hidden="true"><div class="mcv-win hb-back"><div class="mcv-win__body"><div class="mcv-win__bar"><i></i><i></i><i></i></div><div class="mcv-win__view"><img src="./assets/honeybee/redesign/plans.webp" alt="" width="2880" height="2260" loading="lazy" decoding="async" /></div></div></div><div class="mcv-win hb-front"><div class="mcv-win__body"><div class="mcv-win__bar"><i></i><i></i><i></i></div><div class="mcv-win__view"><img src="./assets/honeybee/redesign/home.webp" alt="" width="2880" height="1800" loading="lazy" decoding="async" /></div></div></div></div><div class="mcv__meta"><span class="mcv__chip" aria-hidden="true">H</span><span class="mcv__txt"><b>Honeybee Health</b><small>Wellness subscription website redesign</small></span></div><span class="mcv__open" aria-hidden="true">Open case ↗</span></div></a>
+      <a href="./case-legacy-five-shadows.html"><div class="cv2 v-legacy" style="--hue-a:#8b1e1e;--hue-b:#0c0606;--hi:#f0b27a"> <div class="c-copy"><div class="c-brand"><i>V</i>The Legacy of the Five Shadows</div><p class="c-line">Immersive,<br><em>but easy to enter.</em></p><ul class="c-chips"><li>Game website</li><li>Conversion</li><li>Mobile</li></ul></div> <div class="c-stage" aria-hidden="true"><div class="l-art"><img src="./assets/legacy/screens/cover.webp" alt="" loading="lazy" /></div></div> <span class="cv2-open" aria-hidden="true">Open case ↗</span> </div></a>
+      <a href="./case-brand.html"><div class="cv2 v-brand" style="--hue-a:#a21caf;--hue-b:#12061a;--hi:#f5a3ff"> <div class="c-copy"><div class="c-brand"><i>B</i>Brand &amp; visual work</div><p class="c-line">Two brands,<br><em>from guide to feed.</em></p><ul class="c-chips"><li>Brand identity</li><li>Social</li><li>Print</li></ul></div> <div class="bx-art" aria-hidden="true"><div class="bx-col bx-col--a"><figure><img src="./assets/brand/identity.webp" alt="" width="2880" height="1384" loading="lazy" decoding="async" /></figure><figure><img src="./assets/brand/presentations.webp" alt="" width="2880" height="1902" loading="lazy" decoding="async" /></figure></div><div class="bx-col bx-col--b"><figure><img src="./assets/brand/elburro-cover.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /></figure><figure><img src="./assets/brand/elburro-style.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" /></figure></div></div> <span class="cv2-open" aria-hidden="true">Open case ↗</span> </div></a>
+    </template>
+    <script src="./next-b-process.js"></script>
+    <script src="./next-b-about.js"></script>
+    <script src="./next-b-globe.js"></script>
+    <script src="./next-b-contact.js"></script>
+    <script src="./next-b-companion.js"></script>
   </body>
 </html>
