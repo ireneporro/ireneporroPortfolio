@@ -419,13 +419,17 @@ html:not(.nb-fly) .nb-stop, .nb-stop.is-off { display: none; }
 .nb-foot { position: sticky; top: 0; z-index: 2; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
   padding: clamp(96px, 12vh, 130px) var(--nb-gutter) clamp(18px, 2.4vw, 28px); background: #08070b; color: #fff; }
 .nb-foot__top { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+/* One mention of each thing: the wordmark is the name, Let's connect above holds the contact links. */
+.nb-foot__lead { margin: 0; max-width: 16em; font-size: clamp(22px, 2.3vw, 32px); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; color: rgba(255, 255, 255, .92); }
+.nb-foot__top-link { color: rgba(255, 255, 255, .6); transition: color .2s ease; }
+.nb-foot__top-link:hover { color: #fff; }
 .nb-foot__hello { display: grid; gap: 6px; align-content: start; }
 .nb-foot__hello b { font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -.03em; }
 .nb-foot__hello span { color: rgba(255, 255, 255, .56); font-size: 14px; }
 .nb-foot__credit { color: rgba(255, 255, 255, .5); font: 600 11px/1.4 var(--nb-mono); letter-spacing: .08em; text-transform: uppercase; }
 .nb-foot__hello a { justify-self: start; margin-top: 8px; padding-bottom: 2px; border-bottom: 1px solid rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .86); font-size: 14px; transition: color .2s ease, border-color .2s ease; }
 .nb-foot__hello a:hover { color: var(--nb-acid); border-color: var(--nb-acid); }
-.nb-foot__cols { display: grid; grid-template-columns: repeat(3, minmax(110px, auto)); gap: 12px clamp(24px, 4vw, 64px); font-size: 14px; }
+.nb-foot__cols { display: grid; grid-template-columns: repeat(2, minmax(110px, auto)); gap: 12px clamp(24px, 4vw, 64px); font-size: 14px; }
 .nb-foot__cols h4 { margin: 0 0 10px; color: rgba(255, 255, 255, .46); font: 600 11px/1 var(--nb-mono); letter-spacing: .14em; text-transform: uppercase; }
 .nb-foot__cols a { display: block; padding: 4px 0; color: rgba(255, 255, 255, .82); transition: color .2s ease; }
 .nb-foot__cols a:hover { color: #fff; }
@@ -450,7 +454,6 @@ html:not(.nb-fly) .nb-stop, .nb-stop.is-off { display: none; }
   .nb-foot__bottom { grid-template-columns: 1fr 1fr; }
   .nb-foot__bottom .nb-open-pill { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
 }
-@media (max-width: 720px) and (max-height: 760px) { .nb-foot__cols > div:last-child { display: none; } }
 
 /* The page under the footer: a preview of the resume, then the browser opens cv.html. */
 
