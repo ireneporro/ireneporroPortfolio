@@ -49,12 +49,12 @@
 
   const delayFor = (g, i) => {
     if (i === 0) return 0;
-    if (g.ch === "\u00A0") return 170;
-    if (g.ch === "/") return 150;
-    if (g.ch === ">") return 120;
-    let d = 58 + Math.random() * 46;          // 58–104 ms per letter: human, not mechanical
-    if (g.wordStart) d += 120;                 // the space between words
-    if (i === 1) d += 60;                      // a beat after the opening bracket
+    if (g.ch === "\u00A0") return 110;
+    if (g.ch === "/") return 100;
+    if (g.ch === ">") return 80;
+    let d = 40 + Math.random() * 32;          // 40–72 ms per letter: human, not mechanical
+    if (g.wordStart) d += 75;                 // the space between words
+    if (i === 1) d += 40;                      // a beat after the opening bracket
     return d;
   };
 
@@ -81,12 +81,12 @@
       }
     };
     // Blink a couple of times before typing, like a cursor waiting in an editor.
-    setTimeout(() => { caret.classList.remove("is-blink"); next(); }, 1150);
+    setTimeout(() => { caret.classList.remove("is-blink"); next(); }, 520);
   };
 
-  // Start once the rest of the headline has settled (word rise: 1.3 s + 60 ms stagger).
+  // Start as the rest of the headline is landing (word rise: 1.3 s + 60 ms stagger), not after it fully settles.
   const words = title.querySelectorAll(".w-i").length || 12;
-  const settleAt = 180 + words * 60 + 1350;
+  const settleAt = 180 + words * 60 + 650;
   const begin = () => setTimeout(type, settleAt);
   if (html.classList.contains("hero-go")) begin();
   else new MutationObserver((_, observer) => {

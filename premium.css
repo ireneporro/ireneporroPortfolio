@@ -36,7 +36,7 @@ button { font: inherit; }
 }
 .premium-nav::after { content: ""; position: absolute; left: 12%; right: 12%; top: 0; height: 1px; background: linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent); pointer-events: none; }
 .premium-logo { display: inline-flex; align-items: center; font-weight: 700; font-size: 18px; }
-.premium-logo span:last-child { color: var(--acid); }
+.premium-logo span:last-child { color: #ec5a8f; }
 .premium-nav nav { display: flex; justify-content: center; gap: 30px; }
 .premium-nav nav a { color: rgba(255,255,255,.72); font-size: 13px; font-weight: 600; transition: color .2s ease; }
 .premium-nav nav a:hover { color: white; }
