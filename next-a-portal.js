@@ -98,7 +98,10 @@
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const inOut = (t) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(t)); // sine in-out: no burst in the middle
   const outCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
-  const TAIL = 0.4;
+  // Finale: after the last case, FORM_A of hold, then the cover turns and deals the five cards over FORM_LEN,
+  // then the formed grid holds for FORM_HOLD before the stage unpins.
+  const FORM_A = 0.2, FORM_LEN = 1.5, FORM_HOLD = 0.5;
+  const TAIL = FORM_A + FORM_LEN + FORM_HOLD;
   // Each case owns STEP_VH of scroll (about one viewport): a short hold, then the iris opens over OPEN_B − OPEN_A of it.
   const STEP_VH = 0.72, OPEN_A = 0.1, OPEN_B = 0.84, INTRO_A = 0.16; // iris ≈ 53 vh, short hold, ~¾ vh per case
   const CAP_OUT = 0.3, CAP_IN = 0.7; // old caption leaves early; the new one arrives once the circle is mostly open
@@ -136,10 +139,9 @@
         col += texture2D(tex, vec2(uv.x, 1. - uv.y), 2.4).rgb;
       }
       col /= 7.;
-      // Screens are mostly white: tint the smear with the case hue so each portal has its own colour.
       float lum = dot(col, vec3(.3, .59, .11));
-      vec3 tint = hue / max(max(hue.r, hue.g), max(hue.b, .001));
-      col = mix(col, lum * mix(vec3(1.), tint, .75), .78);
+      // Sober palette: a neutral smear for every case, so the stage never changes colour.
+      col = mix(col, lum * vec3(.92, .91, .89), .82);
       return col * (1. - .6 * smoothstep(.3, 1.1, r));
     }
     void main() {
@@ -195,7 +197,21 @@
   if (!ctx) stage.classList.add("no-gl");
 
   /* ---------- Layout ---------- */
-  let W = 0, H = 0, R0 = 0, RF = 0, CX = 0, CY = 0, STEP = 0;
+  let W = 0, H = 0, R0 = 0, RF = 0, CX = 0, CY = 0, STEP = 0, PW = 0;
+  const form = stage.querySelector("[data-pw-form]");
+  const fcards = form ? [...form.querySelectorAll(".ci-card")] : [];
+  const formLabel = form?.querySelector(".pw-form__label");
+  const pwTop = stage.querySelector(".pw-top"), pwUi = stage.querySelector(".pw-ui");
+  const TILT = [-7, 5, -3, 8, -5];
+  let homes = [], lastF = -1;
+  if (form) { form.hidden = false; form.inert = true; }
+  function measureForm() {
+    if (!form) return;
+    fcards.forEach((c) => { c.style.transform = ""; });
+    const sr = stage.getBoundingClientRect();
+    homes = fcards.map((c) => { const r = c.getBoundingClientRect(); return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2, w: r.width }; });
+    lastF = -1;
+  }
   function resize() {
     W = stage.clientWidth; H = stage.clientHeight;
     const phone = W < 761;
@@ -205,7 +221,7 @@
     const room = Math.max(160, H - top - bottom);
     const ratio = phone ? 4 / 5 : 16 / 10;
     const pw = Math.min(phone ? W - 28 : W < 1100 ? W - 48 : W * 0.66, room * ratio, 1060);
-    CY = top + room / 2;
+    CY = top + room / 2; PW = pw;
     stage.style.setProperty("--pw-w", `${Math.round(pw)}px`);
     stage.style.setProperty("--pw-cy", `${Math.round(CY)}px`);
     works.forEach((w) => { w.cover.style.aspectRatio = phone ? "4 / 5" : ""; });
@@ -214,6 +230,7 @@
     RF = Math.hypot(Math.max(CX, W - CX), Math.max(CY, H - CY)) + 30;
     STEP = innerHeight * STEP_VH;
     track.style.height = `${(N + TAIL) * STEP + innerHeight}px`;
+    measureForm();
     const gl = ctx?.gl;
     if (gl) {
       const cw = Math.round(W * SC), ch = Math.round(H * SC);
@@ -276,6 +293,37 @@
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
+  // The finale: f 0 → .32 the last cover turns edge-on while the case UI fades; .3 → .42 the deck turns in at the
+  // same spot; .4 → 1 the cards deal out to their places, one after the other.
+  function renderForm(f, tiltT) {
+    if (!form || (f === 0 && lastF === 0)) return;
+    lastF = f;
+    const spin = inOut(f / 0.32);
+    const last = works[N - 1];
+    if (f > 0) {
+      last.cover.style.transform = `${tiltT} rotateY(${(spin * 90).toFixed(2)}deg) scale(${(1 - 0.3 * spin).toFixed(4)})`;
+      last.cover.style.opacity = spin > 0.97 ? "0" : "1";
+    }
+    last.cover.style.pointerEvents = f > 0 ? "none" : "";
+    const ui = 1 - smooth(0, 0.22, f);
+    [pwTop, pwUi].forEach((el) => { if (!el) return; el.style.opacity = ui.toFixed(3); el.style.visibility = ui < 0.02 ? "hidden" : ""; });
+    if (canvas) canvas.style.opacity = (1 - 0.55 * smooth(0, 0.6, f)).toFixed(3);
+    form.style.visibility = f > 0.3 ? "" : "hidden";
+    if (formLabel) formLabel.style.opacity = smooth(0.78, 1, f).toFixed(3);
+    const turn = inOut((f - 0.3) / 0.12);
+    fcards.forEach((c, i) => {
+      const h = homes[i];
+      if (!h) return;
+      const d = outCubic((f - 0.4 - i * 0.06) / 0.36), k = 1 - d;
+      const s0 = clamp((PW * 0.42) / h.w, 1, 2.2);
+      const dx = (CX - h.x) * k, dy = (CY - h.y) * k + (i - 2) * 5 * k;
+      c.style.transform = `perspective(1400px) translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) rotateY(${(-90 * (1 - turn)).toFixed(2)}deg) rotate(${(TILT[i] * k).toFixed(2)}deg) scale(${(1 + (s0 - 1) * k).toFixed(4)})`;
+      c.style.zIndex = d < 1 ? String(10 - i) : "";
+    });
+    const formed = f >= 0.99;
+    if (formed !== form.classList.contains("is-formed")) { form.classList.toggle("is-formed", formed); form.inert = !formed; }
+  }
+
   let lastK = -9, ringMode = "";
   function render(time) {
     if (!Number.isFinite(pos)) pos = Number.isFinite(target) ? target : 0;
@@ -321,6 +369,7 @@
     const inAt = shown === k ? CAP_IN - 0.04 : CAP_IN;
     const idx = u >= inAt ? k : k - 1;
     setCaption(idx, u > CAP_OUT && u < inAt);
+    renderForm(clamp((pos - N - FORM_A) / FORM_LEN), tiltT);
   }
 
   let time = 0, last = 0, raf = 0, visible = false;
@@ -360,12 +409,11 @@
   btnNext.addEventListener("click", () => go(1));
   btnPrev.addEventListener("click", () => go(-1));
   indexBtns.forEach((b, i) => b.addEventListener("click", () => jump(i)));
-  // Skip: straight past the pinned section to the all-cases accordion.
+  // Skip: straight to the finale, where all five cases sit as cards.
   skip?.addEventListener("click", (e) => {
-    const next = document.getElementById("selected-index") || track.closest("section")?.nextElementSibling;
-    if (!next) return;
+    if (!form) return;
     e.preventDefault();
-    scrollTo({ top: next.getBoundingClientRect().top + scrollY, behavior: "smooth" });
+    scrollTo({ top: track.getBoundingClientRect().top + scrollY + (N + FORM_A + FORM_LEN + 0.1) * STEP, behavior: "smooth" });
   });
   // ←/→ step between cases while the pinned stage fills the viewport.
   addEventListener("keydown", (e) => {

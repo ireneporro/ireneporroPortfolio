@@ -60,7 +60,7 @@
 
   const css = getComputedStyle(hero);
   const rgb = (v, fb) => { const h = (css.getPropertyValue(v).trim() || fb).replace("#", ""); const n = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
-  const palette = [["uBg", "--sky-bg", "#0b0a10"], ["uC1", "--sky-1", "#1f1233"], ["uC2", "--sky-2", "#b8a6ff"], ["uC3", "--sky-3", "#5a2d68"], ["uC4", "--sky-4", "#dfff5d"]];
+  const palette = [["uBg", "--sky-bg", "#0b0b0c"], ["uC1", "--sky-1", "#171718"], ["uC2", "--sky-2", "#b3b0aa"], ["uC3", "--sky-3", "#3b3b3c"], ["uC4", "--sky-4", "#f0ede7"]];
 
   let U = {}, W = 0, H = 0;
   const SCALE = 0.7; // soft noise: fewer pixels buy speed, not detail

@@ -9,9 +9,9 @@
 .nc-back svg { width: 20px; height: 20px; flex: none; transform: rotate(-90deg); }
 .nc-back circle { fill: none; stroke-width: 2; }
 .nc-back .nc-back__track { stroke: rgba(20, 20, 22, .12); }
-.nc-back .nc-back__fill { stroke: #7029bd; stroke-linecap: round; stroke-dasharray: 50.27; stroke-dashoffset: calc(50.27 * (1 - var(--p))); }
+.nc-back .nc-back__fill { stroke: #434344; stroke-linecap: round; stroke-dasharray: 50.27; stroke-dashoffset: calc(50.27 * (1 - var(--p))); }
 .nc-back.is-go .nc-back__fill { stroke: #141416; }
-.nc-back.is-go { box-shadow: 0 0 0 1px rgba(112, 41, 189, .35), 0 14px 34px -14px rgba(37, 30, 23, .35); }
+.nc-back.is-go { box-shadow: 0 0 0 1px rgba(67, 67, 68, .35), 0 14px 34px -14px rgba(37, 30, 23, .35); }
 @media (max-width: 820px) { .nc-back { top: calc(env(safe-area-inset-top, 0px) + 84px); } }
 
 /* Arrival from the home's footer dive (class set on pagereveal in cv.html): no second intro on the top. */

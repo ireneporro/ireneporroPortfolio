@@ -278,6 +278,8 @@
     while (i < act.length - 1 && Y >= act[i].leave) i++;
     const S = act[i];
     let alive = false, pose = null, rot = null, lift = 0;
+    // Home for good (About): the portrait takes its colour (next-b.css), it travels in black and white.
+    flyer.classList.toggle("is-home", S.name === "dock-1" && Y >= S.arrive - vh * 0.2);
 
     if (i === 0 || Y >= S.arrive) {
       if (!S.sticky) {                                       // sitting in the layout: the real copy shows

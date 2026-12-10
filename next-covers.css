@@ -72,6 +72,22 @@
   .mcv--meralisweb::after { background: linear-gradient(0deg, color-mix(in srgb, var(--base) 94%, transparent) 0, color-mix(in srgb, var(--base) 55%, transparent) 20%, transparent 40%); }
 }
 
+/* ── Relay website: same idea as the Meralis website cover (the long page in perspective + the phone), in Relay's blues ── */
+.mcv--relayweb { --tint: #0a5f9c; --base: #06111c; --chip-bg: #9fdcff; }
+.mcv--relayweb .mcv-tilt__page { background: #0a1533; }
+.mcv--relayweb .mcv-phone { right: 6cqw; top: 13cqh; height: 74cqh; rotate: -4deg; }
+:is(.mw-card, .nb-cg__tile):hover .mcv--relayweb .mcv-phone { translate: 0 -2.4cqh; rotate: -2deg; }
+:is(.mw-card, .nb-cg__tile):hover .mcv--relayweb .mcv-tilt { translate: -1cqw -1.5cqh; }
+@container mcv (min-aspect-ratio: 2/1) {
+  .mcv--relayweb .mcv-tilt { left: 42cqw; width: 37cqw; }
+  .mcv--relayweb .mcv-phone { right: 7cqw; top: 12cqh; height: 76cqh; }
+}
+@container mcv (max-aspect-ratio: 1/1) {
+  .mcv--relayweb .mcv-tilt { left: 2cqw; top: -20cqh; width: 64cqw; height: 92cqh; }
+  .mcv--relayweb .mcv-phone { right: 8cqw; top: 9cqh; height: 56cqh; }
+  .mcv--relayweb::after { background: linear-gradient(0deg, color-mix(in srgb, var(--base) 94%, transparent) 0, color-mix(in srgb, var(--base) 55%, transparent) 20%, transparent 40%); }
+}
+
 /* ── Honeybee Health: the real landing page and plans page, complete, on a honeycomb ── */
 .mcv--honey { --base: #f4e2b2; --chip-bg: #0f5d52;
   background:

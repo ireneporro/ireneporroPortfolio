@@ -48,8 +48,30 @@
     cg.style.setProperty("--tw", `${BASE}px`); cg.style.setProperty("--th", `${Math.round(BASE / 1.55)}px`);
     world.textContent = "";
     tiles = [];
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      const k = (r * 5 + c * 3) % N;                                 // neighbours never repeat
+    // Pick each tile's cover so copies of the same one sit as far apart as possible on screen. Distances are
+    // measured in pixels on the wrapping grid (rows are shorter than columns are wide, and the seams count),
+    // then a few passes move any tile whose copies are still close.
+    const slots = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) slots.push({ r, c, k: -1, x: c * GX + (r % 2) * GX * 0.5, y: r * GY });
+    const D = slots.map((t) => slots.map((o) => {
+      let dx = Math.abs(t.x - o.x) % WX, dy = Math.abs(t.y - o.y) % WY;
+      return Math.hypot(Math.min(dx, WX - dx), Math.min(dy, WY - dy)) / GX;
+    }));
+    // Light covers stand out on the dark field, so their copies are kept twice as far apart.
+    const spread = src.map((t) => (t.cover.classList.contains("mcv--light") ? 2 : 1));
+    const crowd = (i, k) => { let p = 0; slots.forEach((o, j) => { if (j !== i && o.k === k) { const d = D[i][j] / spread[k]; if (d < 4) p += 1 / d ** 4; } }); return p; };
+    const used = new Array(N).fill(0);
+    slots.forEach((t, i) => {
+      let best = 0, bs = Infinity;
+      for (let k = 0; k < N; k++) { const sc = crowd(i, k) + 1e-6 * used[k]; if (sc < bs) { bs = sc; best = k; } }
+      t.k = best; used[best]++;
+    });
+    for (let pass = 0; pass < 6; pass++) slots.forEach((t, i) => {
+      let best = t.k, bs = crowd(i, t.k);
+      for (let k = 0; k < N; k++) { const sc = crowd(i, k); if (sc < bs - 1e-12) { bs = sc; best = k; } }
+      t.k = best;
+    });
+    for (const { r, c, k } of slots) {
       const a = document.createElement("a");
       a.className = "nb-cg__tile"; a.href = src[k].href; a.tabIndex = -1; a.draggable = false;
       const m = document.createElement("span"); m.className = "nb-cg__media";
@@ -311,7 +333,8 @@
     if (!going && !tween && target >= 0.985 && armed && shown > 0.95) openPage();
     loop();
   }
-  const active = () => near || tween || shown > 0.001;
+  // Runs only while the hole has something to show: nothing is drawn before the scroll reaches the outro.
+  const active = () => tween || shown > 0.001 || target > 0.001;
   const loop = () => { if (!raf && active() && !document.hidden) raf = requestAnimationFrame(frame); };
   function wake() { if (!raf) last = performance.now(); loop(); }
 

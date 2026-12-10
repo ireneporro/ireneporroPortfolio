@@ -352,8 +352,8 @@ function start(THREE) {
     uHeight: { value: 600 },
     uPointer: { value: new THREE.Vector3(99, 99, 0) },
     uPointerForce: { value: 0 },
-    uLilac: { value: new THREE.Color("#c9c3ff") },
-    uAcid: { value: new THREE.Color("#dfff5d") },
+    uLilac: { value: new THREE.Color("#ccc9c3") },
+    uAcid: { value: new THREE.Color("#ec5a8f") },
   };
   const material = new THREE.ShaderMaterial({
     vertexShader: VERTEX, fragmentShader: FRAGMENT, uniforms,
@@ -600,7 +600,7 @@ function runIntro() {
     const uniforms = {
       uProgress: { value: 0 }, uTime: { value: 0 }, uSize: { value: small ? 0.07 : 0.056 }, uHeight: { value: 600 },
       uPointer: { value: new THREE.Vector3(99, 99, 0) }, uPointerForce: { value: 0 },
-      uLilac: { value: new THREE.Color("#c9c3ff") }, uAcid: { value: new THREE.Color("#dfff5d") },
+      uLilac: { value: new THREE.Color("#ccc9c3") }, uAcid: { value: new THREE.Color("#ec5a8f") },
     };
     const material = new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: FRAGMENT, uniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
     const group = new THREE.Group();

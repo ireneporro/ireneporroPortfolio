@@ -162,12 +162,12 @@ function init() {
     return { ...pack(list), stat: `<b>ai</b> · ${N} glyphs · 10 symbols · always counting` };
   }
 
-  /* ---------- Shaders (dark stage: lilac strokes, violet cubes, acid glyphs) ---------- */
+  /* ---------- Shaders (dark stage: pink strokes, deep-pink cubes, pink glyphs, the counting ones in acid) ---------- */
   const VERT = /* glsl */ `
   attribute vec3 aP0; attribute vec3 aP1; attribute vec4 aQ0; attribute vec4 aQ1;
   attribute vec3 aS0; attribute vec3 aS1; attribute vec3 aW0; attribute vec3 aW1; attribute vec3 aSeed;
   uniform float uProgress; uniform float uTime; uniform float uMotion;
-  varying vec3 vN; varying vec3 vLocal; varying vec2 vUv; varying vec3 vW; varying float vFade; varying float vDigit; varying float vCrest;
+  varying vec3 vN; varying vec3 vLocal; varying vec2 vUv; varying vec3 vW; varying float vFade; varying float vDigit; varying float vCrest; varying float vTone;
   vec3 qrot(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
   void main() {
     float p = smoothstep(aSeed.y, aSeed.y + 0.42, uProgress);
@@ -187,7 +187,7 @@ function init() {
     vCrest = w.y * smoothstep(0.6, 1.0, wave) * uMotion;
     vec3 world = c + qrot(q, position * s);
     vN = normalize(normalMatrix * qrot(q, normal));
-    vLocal = position; vUv = uv; vW = w;
+    vLocal = position; vUv = uv; vW = w; vTone = step(0.78, aSeed.x);
     vDigit = mod(aSeed.z + floor(uTime * 2.5 + aSeed.x * 40.0) * step(0.78, aSeed.x) * uMotion, 10.0);
     vec4 mv = modelViewMatrix * vec4(world, 1.0);
     float centreZ = (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0)).z;
@@ -195,8 +195,8 @@ function init() {
     gl_Position = projectionMatrix * mv;
   }`;
   const FRAG = /* glsl */ `
-  uniform sampler2D uAtlas; uniform vec3 uInk; uniform vec3 uFace; uniform vec3 uGlyph; uniform vec3 uBg;
-  varying vec3 vN; varying vec3 vLocal; varying vec2 vUv; varying vec3 vW; varying float vFade; varying float vDigit; varying float vCrest;
+  uniform sampler2D uAtlas; uniform vec3 uInk; uniform vec3 uFace; uniform vec3 uGlyph; uniform vec3 uGlyph2; uniform vec3 uGlyph3; uniform vec3 uGlyph4; uniform vec3 uGlyph5; uniform vec3 uBg;
+  varying vec3 vN; varying vec3 vLocal; varying vec2 vUv; varying vec3 vW; varying float vFade; varying float vDigit; varying float vCrest; varying float vTone;
   void main() {
     float glyph = texture2D(uAtlas, vec2((floor(vDigit + 0.5) + vUv.x) / 10.0, vUv.y)).a;
     if (mix(1.0, glyph, vW.z) < 0.5) discard;
@@ -206,7 +206,9 @@ function init() {
     float mid = e.x + e.y + e.z - max(e.x, max(e.y, e.z)) - min(e.x, min(e.y, e.z));
     cube = mix(cube, uBg * 0.5 + uFace * 0.2, smoothstep(0.84, 0.94, mid) * 0.8);
     cube = mix(cube, uInk, vCrest * 0.45);
-    vec3 col = uInk * vW.x + cube * vW.y + uGlyph * vW.z;
+    // Glyphs are pink; the ones that keep counting (about 1 in 5) are acid, so the live digits spark.
+    vec3 g = mix(uGlyph3, uGlyph, vTone);
+    vec3 col = uInk * vW.x + cube * vW.y + g * vW.z;
     col = mix(col, uBg, vFade * (vW.x * 0.78 + vW.z * 0.7 + vW.y * 0.25));
     gl_FragColor = vec4(col, 1.0);
   }`;
@@ -246,7 +248,7 @@ function init() {
     const col = (hex) => new THREE.Color().setStyle(hex, THREE.LinearSRGBColorSpace);
     const uniforms = {
       uProgress: { value: 1 }, uTime: { value: 0 }, uMotion: { value: reduced ? 0 : 1 }, uAtlas: { value: atlasTex },
-      uInk: { value: col("#d8d4ff") }, uFace: { value: col("#7c5ce0") }, uGlyph: { value: col("#dfff5d") }, uBg: { value: col("#0b0a10") },
+      uInk: { value: col("#ec5a8f") }, uFace: { value: col("#b0245c") }, uGlyph: { value: col("#dfff5d") }, uGlyph2: { value: col("#f3ffa8") }, uGlyph3: { value: col("#ec5a8f") }, uGlyph4: { value: col("#d3296b") }, uGlyph5: { value: col("#ffa8c8") }, uBg: { value: col("#0b0b0c") },
     };
     const material = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms });
     const mesh = new THREE.InstancedMesh(geo, material, N);

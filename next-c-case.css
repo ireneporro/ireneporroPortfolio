@@ -8,7 +8,7 @@
    next-c-case.js eases the bar toward the scroll position (≈ 0.14 per frame), so a fast scroll or a jump
    never makes it snap. Hidden with reduced motion. */
 .nc-progress { position: fixed; inset: 0 0 auto; z-index: 80; height: 3px; pointer-events: none; display: none;
-  background: linear-gradient(90deg, #7029bd, #b99cff 55%, #dfff5d); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
+  background: linear-gradient(90deg, #434344, #aca9a3 55%, #f0ede7); transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
 .nc-motion .nc-progress { display: block; }
 .nc-motion .reading-progress { display: none !important; }
 

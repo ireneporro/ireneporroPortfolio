@@ -180,11 +180,13 @@
       const n = parseInt(h.slice(0, 6), 16);
       return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
     };
-    theme.land = rgb("--land", "#cbbdf5");
-    theme.ocean = rgb("--ocean", "#141020");
-    theme.accent = rgb("--accent", "#9b84e6");
-    theme.acid = rgb("--accent-2", "#dfff5d");
-    theme.lilac = [201, 182, 255];
+    theme.land = rgb("--land", "#c7c4be");
+    theme.ocean = rgb("--ocean", "#121213");
+    theme.accent = rgb("--accent", "#909091");
+    theme.acid = rgb("--accent-2", "#f0ede7");
+    theme.lilac = [220, 217, 211];
+    // The legend's colours: home = pink (--accent-2), teams = acid (--accent-3), worked from = white.
+    theme.team = rgb("--accent-3", "#dfff5d");
     theme.ink = rgb("--ink", "#f4f1ea");
     const sprite = (c) => {
       const g = document.createElement("canvas"); g.width = g.height = 64;
@@ -195,8 +197,9 @@
     };
     theme.glowAcid = sprite(theme.acid);
     theme.glowLilac = sprite(theme.lilac);
+    theme.glowTeam = sprite(theme.team);
   }
-  const pinColor = (c) => (c.kind === "home" ? theme.acid : c.kind === "team" ? theme.lilac : [255, 255, 255]);
+  const pinColor = (c) => (c.kind === "home" ? theme.acid : c.kind === "team" ? theme.team : [255, 255, 255]);
 
   /* ---------- Cards ---------- */
   const SIDES = { tr: [0.55, -1], tl: [-0.55, -1], br: [0.55, 1], bl: [-0.55, 1] };
@@ -375,7 +378,7 @@
     return rotate((arc.a[0] * k1 + arc.b[0] * k2) * h, (arc.a[1] * k1 + arc.b[1] * k2) * h, (arc.a[2] * k1 + arc.b[2] * k2) * h, ap);
   }
   function drawArc(arc, tail, head) {
-    const STEPS = 30, col = arc.kind === "team" ? theme.acid : theme.lilac, strong = arc.kind === "team";
+    const STEPS = 30, strong = arc.kind === "team", col = strong ? theme.team : theme.lilac;
     let px = 0, py = 0, prevOk = false;
     for (let i = 0; i <= STEPS; i++) {
       const s = tail + ((head - tail) * i) / STEPS;
@@ -391,7 +394,7 @@
       px = x; py = y; prevOk = ok;
     }
     if (prevOk && head < 1 && !reduced) {
-      ctx.drawImage(strong ? theme.glowAcid : theme.glowLilac, px - 9, py - 9, 18, 18);
+      ctx.drawImage(strong ? theme.glowTeam : theme.glowLilac, px - 9, py - 9, 18, 18);
       ctx.beginPath(); ctx.arc(px, py, 1.6, 0, TAU); ctx.fillStyle = "#fff"; ctx.fill();
     }
   }

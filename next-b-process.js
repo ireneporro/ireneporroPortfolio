@@ -38,7 +38,7 @@
     gl.uniform2f(U("uCenter"), cv.width / 2, cv.height / 2); gl.uniform1f(U("uScale"), S);
     gl.uniform2f(U("uLook"), 0.05, 0.02); gl.uniform1f(U("uPupil"), 0.1); gl.uniform1f(U("uOpen"), 1); gl.uniform1f(U("uZoom"), 1);
     gl.uniform1f(U("uWindow"), 0); gl.uniform1f(U("uHighlight"), 1); gl.uniform1f(U("uTime"), 2); gl.uniform2f(U("uLight"), 0.3, 0.2);
-    [["uIris", "--ov-iris", "#2c2c31"], ["uIris2", "--ov-iris-2", "#b9b9be"], ["uSclera", "--ov-sclera", "#c9c9cc"], ["uSkin", "--ov-skin", "#0d0c11"], ["uGlint", "--ov-glint", "#a891f2"], ["uLime", "--ov-lime", "#d4f53c"]]
+    [["uIris", "--ov-iris", "#2c2c2d"], ["uIris2", "--ov-iris-2", "#bcb9b3"], ["uSclera", "--ov-sclera", "#c9c9cc"], ["uSkin", "--ov-skin", "#0d0d0e"], ["uGlint", "--ov-glint", "#a09d97"], ["uLime", "--ov-lime", "#e4e1db"]]
       .forEach(([u, t, f]) => gl.uniform3fv(U(u), rgb(token(t, f))));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     const img = new Image(w, h);
@@ -161,10 +161,10 @@ void main() {
   // A darker limbal ring where the iris meets the white.
   iris *= mix(1.0, 0.12, smoothstep(0.76, 1.0, rL));
   iris += uGlint * 0.1 * smoothstep(0.62, 0.86, rn) * (1.0 - smoothstep(0.88, 0.98, rn));
-  // The one touch of acid lime: a thin ring around the pupil and a few flecks catching the light (iris only).
+  // The one touch of pink: a few flecks in the iris catching the light (no ring around the pupil).
   float limeRing = exp(-pow((rn - pn * 1.55) / 0.035, 2.0));
-  float flecks = smoothstep(0.78, 0.93, noise(vec3(a * 34.0, rn * 9.0 + 5.0))) * smoothstep(pn * 1.4, pn * 2.2, rn) * (1.0 - smoothstep(0.62, 0.8, rn));
-  iris += uLime * (limeRing * 0.32 + flecks * 0.42) * (0.55 + 0.45 * fib) * (0.35 + 0.65 * uHighlight);   // quieter up close
+  float flecks = smoothstep(0.72, 0.9, noise(vec3(a * 34.0, rn * 9.0 + 5.0))) * smoothstep(pn * 1.4, pn * 2.2, rn) * (1.0 - smoothstep(0.62, 0.8, rn));
+  iris = mix(iris, uLime, clamp(flecks * 1.25, 0.0, 0.85) * (0.5 + 0.5 * uHighlight)) + uLime * flecks * 0.35;   // quieter up close
   iris *= mix(1.0, 0.5, smoothstep(pn * 1.4, pn, rL));
   float pe = mix(px / R, 0.45 * pn, uWindow);                 // the opening edge softens as the pupil opens
   float pupil = 1.0 - smoothstep(pn - pe, pn + pe * 0.25, rL);
@@ -219,7 +219,7 @@ void main() {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.92;
 
-    const bg = new THREE.Color(token("--nb-bg", "#0d0c11"));
+    const bg = new THREE.Color(token("--nb-bg", "#0d0d0e"));
     const scene = new THREE.Scene();
     scene.background = bg;
     scene.fog = new THREE.Fog(bg, 9, 22);
@@ -227,7 +227,7 @@ void main() {
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0x000000, 0.2));
     // The one colour in the room: a faint violet rim from behind, left.
-    const rim = new THREE.DirectionalLight(token("--ov-glint", "#a891f2"), 0.3);
+    const rim = new THREE.DirectionalLight(token("--ov-glint", "#a09d97"), 0.3);
     rim.position.set(-5, 4, -6);
     scene.add(rim);
     // A soft white key keeps the room readable wherever the pointer's spot is.
@@ -248,8 +248,8 @@ void main() {
     const gridCanvas = document.createElement("canvas");
     gridCanvas.width = gridCanvas.height = 128;
     const g = gridCanvas.getContext("2d");
-    g.fillStyle = "#8a8a8e"; g.fillRect(0, 0, 128, 128);
-    g.fillStyle = "#b4b4b8"; g.fillRect(0, 0, 128, 2); g.fillRect(0, 0, 2, 128);
+    g.fillStyle = "#8a8a8b"; g.fillRect(0, 0, 128, 128);
+    g.fillStyle = "#b7b4ae"; g.fillRect(0, 0, 128, 2); g.fillRect(0, 0, 2, 128);
     const gridTex = new THREE.CanvasTexture(gridCanvas);
     gridTex.colorSpace = THREE.SRGBColorSpace;
     gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping;
@@ -306,7 +306,7 @@ void main() {
     const spin = base.map(() => (r() - 0.5) * 2.4);
     const delay = base.map(() => r());
     // Cube colours: white and greys, a rare violet one.
-    const violet = new THREE.Color(token("--ov-glint", "#a891f2")), grey = new THREE.Color("#8e8e94"), paper = new THREE.Color("#f2f2f3");
+    const violet = new THREE.Color(token("--ov-glint", "#a09d97")), grey = new THREE.Color("#8e8e8f"), paper = new THREE.Color("#f2f2f3");
     violet.lerp(paper, 0.3);
     const tone = base.map(() => { const t = r(); return t < 0.035 ? violet : t < 0.24 ? grey : paper; });
     const shade = base.map(() => 0.74 + r() * 0.2);
@@ -324,7 +324,7 @@ void main() {
     const tile = document.createElement("canvas");
     tile.width = tile.height = 128;
     const t = tile.getContext("2d");
-    t.fillStyle = "#9a9a9f"; t.fillRect(0, 0, 128, 128);
+    t.fillStyle = "#9d9a94"; t.fillRect(0, 0, 128, 128);
     t.fillStyle = "#f4f4f4"; t.fillRect(5, 5, 118, 118);
     const tg = t.getImageData(0, 0, 128, 128), tr = rng(19);
     for (let i = 0; i < tg.data.length; i += 4) {
@@ -375,12 +375,12 @@ void main() {
     const eyeU = {
       uCenter: { value: new THREE.Vector2() }, uScale: { value: 300 }, uLook: { value: new THREE.Vector2() },
       uPupil: { value: 0.1 }, uOpen: { value: 1 }, uZoom: { value: 1 }, uWindow: { value: 0.3 }, uHighlight: { value: 1 }, uTime: { value: 0 }, uLight: { value: new THREE.Vector2() },
-      uIris: { value: new THREE.Vector3(...rgb(token("--ov-iris", "#2c2c31"))) },
-      uIris2: { value: new THREE.Vector3(...rgb(token("--ov-iris-2", "#b9b9be"))) },
+      uIris: { value: new THREE.Vector3(...rgb(token("--ov-iris", "#2c2c2d"))) },
+      uIris2: { value: new THREE.Vector3(...rgb(token("--ov-iris-2", "#bcb9b3"))) },
       uSclera: { value: new THREE.Vector3(...rgb(token("--ov-sclera", "#c9c9cc"))) },
-      uSkin: { value: new THREE.Vector3(...rgb(token("--ov-skin", "#0d0c11"))) },
-      uGlint: { value: new THREE.Vector3(...rgb(token("--ov-glint", "#a891f2"))) },
-      uLime: { value: new THREE.Vector3(...rgb(token("--ov-lime", "#d4f53c"))) },
+      uSkin: { value: new THREE.Vector3(...rgb(token("--ov-skin", "#0d0d0e"))) },
+      uGlint: { value: new THREE.Vector3(...rgb(token("--ov-glint", "#a09d97"))) },
+      uLime: { value: new THREE.Vector3(...rgb(token("--ov-lime", "#e4e1db"))) },
     };
     const eyeScene = new THREE.Scene();
     const eyeCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -424,7 +424,7 @@ void main() {
     const pU = {
       uT: { value: 0 }, uK: { value: 0 }, uH: { value: 0 }, uAlpha: { value: 0 }, uDpr: { value: 1 }, uSize: { value: 1 },
       uClip: { value: new THREE.Vector3(0, 0, 0) }, uFocus: { value: 4.6 },
-      uViolet: { value: new THREE.Vector3(...rgb(token("--ov-glint", "#a891f2"))) }, uLime: { value: new THREE.Vector3(...rgb(token("--ov-lime", "#d4f53c"))) },
+      uViolet: { value: new THREE.Vector3(...rgb(token("--ov-glint", "#a09d97"))) }, uLime: { value: new THREE.Vector3(...rgb("#ffbe62")) },
     };
     const P_VERT = `
       attribute vec4 aSeed, aStream; attribute float aMinor;
@@ -793,7 +793,7 @@ void main() {
   if (!els.length) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hs = document.querySelector("[data-hs]");
-  const INK = [244, 241, 234], GREY = [150, 146, 160], VIOLET = [168, 145, 242], LIME = [212, 245, 60];
+  const INK = [244, 241, 234], GREY = [150, 150, 151], VIOLET = [255, 149, 72], LIME = [236, 90, 143];
   const col = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const io = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -919,7 +919,7 @@ void main() {
       if (k <= 0) return;
       const [x, y] = pos(n), lit = q > 0.02 && s.path.includes(i) && s.path.indexOf(i) / (s.path.length - 1) <= q + 0.001;
       const r = U * 0.05 * k;
-      c.fillStyle = "#16141c"; c.strokeStyle = lit ? col(VIOLET, 1) : col(INK, 0.8 * k); c.lineWidth = lw * 1.2;
+      c.fillStyle = "#151516"; c.strokeStyle = lit ? col(VIOLET, 1) : col(INK, 0.8 * k); c.lineWidth = lw * 1.2;
       c.beginPath();
       if (n.sq) c.roundRect(x - r, y - r, r * 2, r * 2, r * 0.3); else c.arc(x, y, r, 0, 6.283);
       c.fill(); c.stroke();
@@ -954,7 +954,7 @@ void main() {
         c.fillStyle = col(GREY, 0.4); c.beginPath(); c.roundRect(w * 0.18, -h * 0.12, w * 0.2, h * 0.24, h * 0.12); c.fill();
       } else if (tl.kind === "btn") { c.fillStyle = col(VIOLET, 0.95); c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, h / 2); c.fill(); }
       else if (tl.kind === "toggle") {
-        c.fillStyle = tog > 0 ? `rgba(${Math.round(lerp(60, LIME[0], tog))},${Math.round(lerp(56, LIME[1], tog))},${Math.round(lerp(70, LIME[2], tog))},1)` : "rgb(60,56,70)";
+        c.fillStyle = tog > 0 ? `rgba(${Math.round(lerp(60, LIME[0], tog))},${Math.round(lerp(56, LIME[1], tog))},${Math.round(lerp(70, LIME[2], tog))},1)` : "rgb(58,58,59)";
         c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, h / 2); c.fill();
         const kx = lerp(-w / 2 + h / 2, w / 2 - h / 2, tog);
         c.fillStyle = tog > 0.5 ? "#141416" : col(INK, 0.95); c.beginPath(); c.arc(kx, 0, h * 0.36, 0, 6.283); c.fill();
