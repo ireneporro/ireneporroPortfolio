@@ -18,6 +18,10 @@
   const CITIES = [
     { id: "spain", name: "Spain", lat: 38.35, lon: -0.48, tz: "Europe/Madrid", kind: "home" },
     { id: "valencia", name: "Valencia", lat: 39.47, lon: -0.38, tz: "Europe/Madrid", kind: "road" },
+    { id: "madrid", name: "Madrid", lat: 40.42, lon: -3.70, tz: "Europe/Madrid", kind: "road" },
+    { id: "barcelona", name: "Barcelona", lat: 41.39, lon: 2.17, tz: "Europe/Madrid", kind: "road" },
+    { id: "lyon", name: "Lyon", lat: 45.76, lon: 4.84, tz: "Europe/Paris", kind: "road" },
+    { id: "brussels", name: "Brussels", lat: 50.85, lon: 4.35, tz: "Europe/Brussels", kind: "road" },
     { id: "milan", name: "Milan", lat: 45.46, lon: 9.19, tz: "Europe/Rome", kind: "road" },
     { id: "como", name: "Lake Como", lat: 45.99, lon: 9.26, tz: "Europe/Rome", kind: "road" },
     { id: "turin", name: "Turin", lat: 45.07, lon: 7.69, tz: "Europe/Rome", kind: "road" },
@@ -29,9 +33,9 @@
     { id: "santiago", name: "Santiago", lat: -33.45, lon: -70.67, tz: "America/Santiago", kind: "team" },
   ];
   const ARCS = [["spain", "boston", "team"], ["spain", "miami", "team"], ["spain", "los-angeles", "team"], ["spain", "santiago", "team"],
-    ["spain", "milan", "road"], ["spain", "krakow", "road"], ["spain", "rome", "road"]];
+    ["spain", "milan", "road"], ["spain", "krakow", "road"], ["spain", "rome", "road"], ["spain", "brussels", "road"], ["spain", "lyon", "road"]];
   // The tour: Europe first (home, then the road), then across to the teams, and back home.
-  const TOUR = ["spain", "valencia", "turin", "milan", "como", "rome", "krakow", "spain", "boston", "miami", "los-angeles", "santiago"];
+  const TOUR = ["spain", "valencia", "madrid", "barcelona", "lyon", "turin", "milan", "como", "rome", "krakow", "brussels", "spain", "boston", "miami", "los-angeles", "santiago"];
   const TOUR_MS = 4200;
   const BASE_TILT = 0.36;
   const DOT_SPACING = 1.9;
