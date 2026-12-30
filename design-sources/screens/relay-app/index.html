@@ -265,10 +265,11 @@ td b { color:var(--ink); font-weight:650; } td small { display:block; color:var(
 .days i.off { background:#fff; color:var(--muted); border:1px solid var(--line); }
 .tl p { position:relative; margin:0 0 10px; padding-left:16px; font-size:12.5px; color:var(--ink); }
 .tl p::before { content:""; position:absolute; left:0; top:6px; width:7px; height:7px; border-radius:50%; background:var(--b500); }
+.tl.fill-rows p { margin:0; }
 .tl p small { display:block; color:var(--muted); font-size:11px; }
 /* Account */
 .acols { display:grid; grid-template-columns:290px 1fr; gap:16px; margin-top:16px; }
-.site { margin:0 12px 10px; padding:11px 13px; border:1px solid var(--line); border-radius:12px; }
+.site { margin:0 12px 8px; padding:10px 13px; border:1px solid var(--line); border-radius:12px; }
 .site b { display:block; font-size:13px; } .site small { color:var(--muted); font-size:11.5px; }
 .site.on { border-color:#9fd6f5; background:var(--b50); box-shadow:inset 3px 0 0 var(--b700); }
 .reg { display:flex; align-items:center; gap:8px; padding:12px 16px 8px; font-size:13px; font-weight:700; }
@@ -288,6 +289,9 @@ td b { color:var(--ink); font-weight:650; } td small { display:block; color:var(
 .band span.on { background:var(--ok-bg); color:var(--ok); font-weight:650; }
 .trend { padding:16px 22px 18px; }
 .trend svg { width:100%; height:120px; }
+.trend.grow-chart { flex:1; display:flex; flex-direction:column; min-height:0; padding-top:10px; }
+.trend.grow-chart svg { flex:1; height:auto; min-height:0; }
+.trend .months { display:flex; justify-content:space-between; margin-top:8px; color:var(--muted); font-size:11.5px; }
 /* Calls & texts */
 .ct { padding:18px 20px; }
 .ct-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:15px; font-weight:700; }
@@ -322,6 +326,15 @@ td b { color:var(--ink); font-weight:650; } td small { display:block; color:var(
 .hero.mini .hero-top { padding:16px 22px; align-items:center; }
 .hero.mini .ph { width:46px; height:46px; font-size:15px; }
 .hero.mini h2 { font-size:21px; }
+
+/* Fit: columns end 20px above the bottom, like the top */
+.screen.fit .page { display:flex; flex-direction:column; padding-bottom:20px; }
+.screen.fit .fitgrid { flex:1; min-height:0; }
+.side.sidefill { display:flex; flex-direction:column; }
+.fill-rows { flex:1; display:flex; flex-direction:column; min-height:0; }
+.fill-rows > * { flex:1; }
+.colf { display:flex; flex-direction:column; gap:14px; min-height:0; }
+.growc { flex:1; display:flex; flex-direction:column; min-height:0; }
 </style>
 </head>
 <body>
@@ -584,7 +597,7 @@ td b { color:var(--ink); font-weight:650; } td small { display:block; color:var(
 </section>
 
 <!-- 7. Candidate profile, one component for every role -->
-<section class="screen" id="candidate" data-top="cands">
+<section class="screen fit" id="candidate" data-top="cands">
   <div class="page" style="padding-top:20px">
     <div class="hero">
       <div class="hero-top">
@@ -600,30 +613,28 @@ td b { color:var(--ink); font-weight:650; } td small { display:block; color:var(
       <div class="kpis" style="grid-template-columns:1.3fr 1fr 1fr"><div><small>Assignment</small><b>Picker / Packer</b><em class="mu">Harbor Logistics · Active</em></div><div><small>Pay rate</small><b>$18.25</b></div><div><small>Bill rate</small><b>$25.60</b></div></div>
     </div>
     <div style="margin:14px 0"><div class="secbar"><span class="chip on"><svg class="ico"><use href="#i-grid"/></svg>Overview</span><span class="chip"><svg class="ico"><use href="#i-phone"/></svg>Calls &amp; texts</span><span class="chip"><svg class="ico"><use href="#i-user"/></svg>Profile</span><span class="chip"><svg class="ico"><use href="#i-tool"/></svg>Skills</span><span class="chip"><svg class="ico"><use href="#i-msg"/></svg>Interview</span><span class="chip"><svg class="ico"><use href="#i-act"/></svg>Activity</span><span class="chip"><svg class="ico"><use href="#i-time"/></svg>Events</span><span class="chip"><svg class="ico"><use href="#i-brief"/></svg>Assignments</span><span class="chip"><svg class="ico"><use href="#i-file"/></svg>Agreements</span><span class="all"><svg class="ico"><use href="#i-grid"/></svg>All sections<svg class="ico"><use href="#i-down"/></svg></span></div></div>
-    <div class="pcols">
-      <div class="side">
+    <div class="pcols fitgrid">
+      <div class="side sidefill">
         <div class="focus"><small>Candidate in focus</small><div class="fr"><span class="av">LB</span><div><b>Leah Brooks</b><span>Riverside, CA · Warehouse<br>(951) 555-0148</span></div></div><div class="fb"><span class="call"><svg class="ico"><use href="#i-phone"/></svg>Call</span><span class="txt"><svg class="ico"><use href="#i-msg"/></svg>Text</span></div></div>
+        <div class="fill-rows">
         <div class="lrow on"><span class="av g">LB</span><div><b>Leah Brooks</b><small>Riverside, CA</small></div></div>
         <div class="lrow"><span class="av t">MT</span><div><b>Marcus Tran</b><small>Fresno, CA · Already assigned</small></div></div>
         <div class="lrow"><span class="av p">KS</span><div><b>Kim Sato</b><small>Stockton, CA</small></div></div>
         <div class="lrow"><span class="av o">DO</span><div><b>Diego Ortiz</b><small>Riverside, CA · Already assigned</small></div></div>
-        <div class="lrow"><span class="av g">AR</span><div><b>Amara Reyes</b><small>Corona, CA</small></div></div>
-        <div class="lrow"><span class="av t">PJ</span><div><b>Priya Joshi</b><small>Ontario, CA</small></div></div>
-        <div class="lrow"><span class="av p">NE</span><div><b>Noah Ellis</b><small>Fresno, CA · Already assigned</small></div></div>
+        </div>
       </div>
-      <div class="ov">
-        <div class="oc2"><div class="h">Contact information<a>Profile →</a></div><div class="b"><div><small>Cell phone</small><b>(951) 555-0148</b></div><div><small>Email</small><b>leah.brooks@mail.example</b></div><div style="grid-column:1/-1"><small>Location</small><b>2140 Mission Blvd, Riverside, CA 92501</b></div></div></div>
-        <div class="oc2"><div class="h">Screening settings<a>Profile →</a></div><div class="b"><div><small>Background check</small><span class="pill ok" style="margin-top:4px">Passed</span><small style="margin-top:4px">on 02/11/2026</small></div><div><small>Drug screening</small><span class="pill ok" style="margin-top:4px">Passed</span><small style="margin-top:4px">on 02/13/2026</small></div></div></div>
+      <div class="ov" style="grid-template-rows:auto 1fr">
+        <div class="oc2"><div class="h">Contact information<a>Profile →</a></div><div class="b" style="grid-template-columns:1fr"><div><small>Cell phone</small><b>(951) 555-0148</b></div><div><small>Email</small><b>leah.brooks@mail.example</b></div><div><small>Location</small><b>2140 Mission Blvd, Riverside, CA 92501</b></div></div></div>
         <div class="oc2"><div class="h">Assignments<a>Assignments →</a></div><div class="b"><div><small>Assignment</small><b>Picker / Packer</b></div><div><small>Status</small><span class="pill ok" style="margin-top:3px">Active</span></div><div><small>Company</small><b>Harbor Logistics</b></div><div><small>Site</small><b>Riverside DC</b></div><div><small>Order</small><b class="mono">JO-3812</b></div><div><small>Dates</small><b>03/18/2026 – open</b></div></div></div>
-        <div class="oc2"><div class="h">Availability<a>Profile →</a></div><div class="b" style="display:block"><span class="pill ok">Available</span><div class="days"><i>Su</i><i>Mo</i><i>Tu</i><i>We</i><i class="off">Th</i><i class="off">Fr</i><i>Sa</i></div></div></div>
-        <div class="oc2" style="grid-column:1/-1"><div class="h">Activity history<a>Activity →</a></div><div class="b tl" style="display:block"><p>Submitted to SO-38 · Picker / Packer<small>Riverside branch · Mar 12, 9:14 AM</small></p><p>Accepted by Harbor Logistics<small>Client review · Mar 12, 2:40 PM</small></p></div></div>
+        <div class="oc2 growc"><div class="h">Screening settings<a>Profile →</a></div><div class="b" style="grid-template-columns:repeat(3,1fr);gap:12px 18px;align-content:space-between"><div><small>Background check</small><span class="pill ok" style="margin-top:1px">Passed</span><small style="margin-top:1px">on 02/11/2026</small></div><div><small>Drug screening</small><span class="pill ok" style="margin-top:1px">Passed</span><small style="margin-top:1px">on 02/13/2026</small></div><div><small>E-Verify</small><span class="pill ok" style="margin-top:1px">Employment authorized</span><small style="margin-top:1px">Updated 02/14/2026</small></div><div><small>I-9</small><span class="pill ok" style="margin-top:1px">Verified</span><small style="margin-top:1px">on 03/10/2026</small></div><div><small>Forklift certification</small><span class="pill ok" style="margin-top:1px">Valid</span><small style="margin-top:1px">until 08/31/2027</small></div><div><small>Safety orientation</small><span class="pill ok" style="margin-top:1px">Completed</span><small style="margin-top:1px">on 03/16/2026</small></div></div></div>
+        <div class="oc2 growc"><div class="h">Activity history<a>Activity →</a></div><div class="b tl fill-rows" style="display:flex"><p>Submitted to SO-38 · Picker / Packer<small>Riverside branch · Mar 12, 9:14 AM</small></p><p>Accepted by Harbor Logistics<small>Client review · Mar 12, 2:40 PM</small></p><p>Assignment started<small>Riverside DC · Mar 18, 6:00 AM</small></p></div></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 8. Company account profile -->
-<section class="screen" id="account" data-top="companies">
+<section class="screen fit" id="account" data-top="companies">
   <div class="page" style="padding-top:20px">
     <p class="crumb" style="margin-bottom:10px">‹ Manage companies</p>
     <div class="hero">
@@ -639,46 +650,49 @@ td b { color:var(--ink); font-weight:650; } td small { display:block; color:var(
       </div>
       <div class="kpis" style="grid-template-columns:repeat(5,1fr)"><div><small>Total spend · MTD</small><b>$84,120</b><em>↗ +6.2% vs last month</em></div><div><small>Fill rate</small><b>93.6%</b><em>↗ +2.1 pts</em></div><div><small>No-show rate</small><b>2.9%</b><em>↘ −0.5 pts</em></div><div><small>Active workers</small><b>184</b><em>↗ +11 this month</em></div><div><small>Open orders</small><b>5</b><em class="am">2 need branches today</em></div></div>
     </div>
-    <div class="acols">
+    <div class="acols fitgrid">
       <div class="side">
-        <div style="padding:16px 16px 10px"><b style="font-size:15px">Regions and sites</b><small style="display:block;color:var(--muted);font-size:12px">2 regions · 4 sites</small></div>
-        <div class="site on" style="margin-top:4px"><b>Harbor Logistics</b><small>Company</small></div>
+        <div style="padding:14px 16px 6px"><b style="font-size:15px">Regions and sites</b><small style="display:block;color:var(--muted);font-size:12px">2 regions · 4 sites</small></div>
+        <div class="site on"><b>Harbor Logistics</b><small>Company</small></div>
         <div class="reg"><svg class="ico"><use href="#i-pin"/></svg>Inland Empire <small>2 sites</small></div>
         <div class="site"><b>Riverside DC</b><small>4100 Market St, Riverside, CA</small></div>
         <div class="site"><b>Ontario Cross-dock</b><small>870 Airport Dr, Ontario, CA</small></div>
         <div class="reg"><svg class="ico"><use href="#i-pin"/></svg>Central Valley <small>2 sites</small></div>
         <div class="site"><b>Fresno Cold Storage</b><small>3300 Golden State Blvd, Fresno, CA</small></div>
+        <div class="site"><b>Stockton Fulfillment</b><small>2150 Arch Rd, Stockton, CA</small></div>
       </div>
-      <div style="display:grid;gap:14px;align-content:start">
+      <div class="colf">
         <div class="secbar"><span class="chip on"><svg class="ico"><use href="#i-grid"/></svg>Overview</span><span class="chip"><svg class="ico"><use href="#i-user"/></svg>Profile</span><span class="chip"><svg class="ico"><use href="#i-file"/></svg>Bill codes</span><span class="chip"><svg class="ico"><use href="#i-brief"/></svg>Positions</span><span class="chip"><svg class="ico"><use href="#i-file"/></svg>Orders</span><span class="chip"><svg class="ico"><use href="#i-users"/></svg>Assignments</span><span class="chip"><svg class="ico"><use href="#i-lock"/></svg>Users &amp; roles</span><span class="all"><svg class="ico"><use href="#i-grid"/></svg>All sections<svg class="ico"><use href="#i-down"/></svg></span></div>
         <div class="card" style="overflow:hidden">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:16px 22px;border-bottom:1px solid var(--line2)"><div><b style="font-size:16px">Account health</b><small style="display:block;color:var(--muted);font-size:12px;margin-top:2px">Fill rate, no-show rate and spend trend</small></div><span class="pill ok">Healthy</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:16px 22px;border-bottom:1px solid var(--line2)"><div><b style="font-size:16px">Account health</b><small style="display:block;color:var(--muted);font-size:12px;margin-top:2px">Up 4 points since last month, led by the Riverside branch’s faster fills.</small></div><span class="pill ok">Healthy</span></div>
           <div class="health">
             <div class="ring"><svg viewBox="0 0 130 130"><circle class="t" cx="65" cy="65" r="56"/><circle class="v" cx="65" cy="65" r="56" stroke-dasharray="302 352"/></svg><b>86<small>of 100</small></b></div>
             <div><div class="mrow"><div><span>Fill rate</span><b>93.6%</b></div><div class="bar" style="height:8px"><i style="width:93.6%"></i></div></div><div class="mrow"><div><span>No-show rate</span><b>2.9% · lower is better</b></div><div class="bar" style="height:8px"><i style="width:88%"></i></div></div><div class="mrow"><div><span>Spend trend</span><b>+9.4% vs last year</b></div><div class="bar" style="height:8px"><i style="width:72%"></i></div></div></div>
           </div>
-          <p style="margin:0;padding:12px 22px 16px;border-top:1px solid var(--line2);color:var(--muted);font-size:13px">Up 4 points since last month, led by the Riverside branch’s faster fills.</p>
         </div>
-        <div class="card"><div style="display:flex;justify-content:space-between;padding:16px 22px 0"><div><b style="font-size:15px">Fill rate trend</b><small style="display:block;color:var(--muted);font-size:12px">Last 6 months</small></div><small style="color:var(--muted);font-size:12px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--b500);margin-right:6px"></span>Fill rate</small></div><div class="trend" style="padding-top:6px"><svg viewBox="0 0 900 110" preserveAspectRatio="none"><g stroke="#eef1f5"><path d="M0 20H900M0 55H900M0 90H900"/></g><path d="M0 70 L180 62 L360 66 L540 44 L720 36 L900 26" fill="none" stroke="#03a9fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 70 L180 62 L360 66 L540 44 L720 36 L900 26 L900 110 L0 110Z" fill="#03a9fc" opacity=".08"/></svg></div></div>
+        <div class="card growc"><div style="display:flex;justify-content:space-between;padding:16px 22px 0"><div><b style="font-size:15px">Fill rate trend</b><small style="display:block;color:var(--muted);font-size:12px">Last 6 months</small></div><small style="color:var(--muted);font-size:12px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--b500);margin-right:6px"></span>Fill rate</small></div><div class="trend grow-chart"><svg viewBox="0 0 900 110" preserveAspectRatio="none"><g stroke="#eef1f5" vector-effect="non-scaling-stroke"><path d="M0 1H900M0 55H900M0 109H900" vector-effect="non-scaling-stroke"/></g><path d="M0 92 L180 78 L360 84 L540 46 L720 32 L900 14" fill="none" stroke="#03a9fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M0 92 L180 78 L360 84 L540 46 L720 32 L900 14 L900 110 L0 110Z" fill="#03a9fc" opacity=".08"/></svg><div class="months"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 9. Calls and texts on the candidate -->
-<section class="screen" id="calls" data-top="cands" style="position:relative">
+<section class="screen fit" id="calls" data-top="cands" style="position:relative">
   <div class="page" style="padding-top:20px">
     <div style="margin-bottom:14px"><div class="secbar"><span class="who"><span class="av g">LB</span>Leah Brooks</span><span class="chip"><svg class="ico"><use href="#i-grid"/></svg>Overview</span><span class="chip on"><svg class="ico"><use href="#i-phone"/></svg>Calls &amp; texts</span><span class="chip"><svg class="ico"><use href="#i-user"/></svg>Profile</span><span class="chip"><svg class="ico"><use href="#i-tool"/></svg>Skills</span><span class="chip"><svg class="ico"><use href="#i-msg"/></svg>Interview</span><span class="chip"><svg class="ico"><use href="#i-act"/></svg>Activity</span><span class="chip"><svg class="ico"><use href="#i-time"/></svg>Events</span><span class="chip"><svg class="ico"><use href="#i-brief"/></svg>Assignments</span><span class="chip"><svg class="ico"><use href="#i-file"/></svg>Agreements</span><span class="all"><svg class="ico"><use href="#i-grid"/></svg>All sections<svg class="ico"><use href="#i-down"/></svg></span></div></div>
-    <div class="pcols">
-      <div class="side">
+    <div class="pcols fitgrid">
+      <div class="side sidefill">
         <div class="focus"><small>Candidate in focus</small><div class="fr"><span class="av">LB</span><div><b>Leah Brooks</b><span>Riverside, CA · Warehouse<br>(951) 555-0148</span></div></div><div class="fb"><span class="call"><svg class="ico"><use href="#i-phone"/></svg>Call</span><span class="txt"><svg class="ico"><use href="#i-msg"/></svg>Text</span></div></div>
+        <div class="fill-rows">
         <div class="lrow on"><span class="av g">LB</span><div><b>Leah Brooks</b><small>Riverside, CA</small></div></div>
         <div class="lrow"><span class="av t">MT</span><div><b>Marcus Tran</b><small>Fresno, CA · Already assigned</small></div></div>
         <div class="lrow"><span class="av p">KS</span><div><b>Kim Sato</b><small>Stockton, CA</small></div></div>
         <div class="lrow"><span class="av o">DO</span><div><b>Diego Ortiz</b><small>Riverside, CA · Already assigned</small></div></div>
-        <div class="lrow"><span class="av g">AR</span><div><b>Amara Reyes</b><small>Corona, CA</small></div></div>
-        <div class="lrow"><span class="av t">PJ</span><div><b>Priya Joshi</b><small>Ontario, CA</small></div></div>
-        <div class="lrow"><span class="av p">NE</span><div><b>Noah Ellis</b><small>Fresno, CA · Already assigned</small></div></div>
+         <div class="lrow"><span class="av g">AR</span><div><b>Amara Reyes</b><small>Corona, CA</small></div></div>
+         <div class="lrow"><span class="av t">PJ</span><div><b>Priya Joshi</b><small>Ontario, CA</small></div></div>
+         <div class="lrow"><span class="av p">NE</span><div><b>Noah Ellis</b><small>Fresno, CA · Already assigned</small></div></div>
+         <div class="lrow"><span class="av o">SV</span><div><b>Sam Vega</b><small>Perris, CA</small></div></div>
+        </div>
       </div>
       <div class="card ct">
         <div class="ct-h">Calls &amp; texts <span class="pill ok flat">SMS consent</span><span class="btn sm" style="margin-left:4px"><svg class="ico" style="width:14px"><use href="#i-phone"/></svg>On call</span></div>

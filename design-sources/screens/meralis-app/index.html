@@ -96,7 +96,7 @@ td b { color:var(--ink); font-weight:650; } td small { display:block; color:var(
 .foot { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-top:1px solid var(--line); background:#faf9fc; border-radius:0 0 16px 16px; }
 .tl { position:relative; padding-left:18px; }
 .tl::before { content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--line); }
-.tl div { position:relative; margin-bottom:14px; font-size:12px; }
+.tl div { position:relative; margin-bottom:14px; font-size:12px; } .tl div:last-child { margin-bottom:0; }
 .tl div::before { content:""; position:absolute; left:-17px; top:3px; width:10px; height:10px; border-radius:50%; background:#fff; border:2px solid var(--p600); }
 .tl div.d::before { background:var(--p600); } .tl div.n::before { background:var(--warn); border-color:var(--warn); box-shadow:0 0 0 4px var(--warn-bg); }
 .tl b { display:block; font-size:12.5px; } .tl small { color:var(--muted); }
@@ -140,6 +140,76 @@ body { background:#efeaf6; }
 .main { background:transparent; }
 .top { margin:12px 12px 0; border:1px solid #e6dff1; border-radius:18px; }
 .content { padding:22px 26px; }
+
+/* Address change review */
+.adr { display:grid; grid-template-columns:1fr 360px; gap:16px; }
+.adr .acct .line b { font-family:Inter; font-weight:650; }
+.diff.st { background:var(--warn-bg); color:#87510b; }
+.wbox { margin:0 20px 16px; padding:13px 16px; border:1px solid #f0d3a4; border-radius:12px; background:var(--warn-bg); color:#7a4a0c; font-size:12.5px; }
+.wbox b { display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:13px; color:#6b3f08; }
+.wbox ul { margin:0; padding-left:18px; } .wbox li { margin:3px 0; }
+.applies { padding:0 20px 18px; font-size:12.5px; color:var(--body); } .applies b { display:block; color:var(--ink); font-size:13.5px; margin-bottom:2px; }
+.optl { display:flex; justify-content:space-between; align-items:center; }
+.match { display:grid; gap:5px; padding:12px 14px; border:1px solid #bfe3c9; border-radius:12px; background:var(--ok-bg); color:#24683a; font-size:12px; }
+.match b { font-size:13.5px; color:#1d5a30; margin-bottom:2px; } .match span { display:flex; gap:7px; align-items:center; } .match .ico { width:14px; height:14px; }
+.match em { display:flex; justify-content:space-between; margin-top:6px; font-style:normal; color:var(--ink); } .match u { text-decoration:none; color:var(--p700); font-weight:650; }
+.empty-doc { display:flex; gap:10px; align-items:center; margin-top:10px; padding:12px; border:1.5px dashed #d8d3e2; border-radius:12px; color:var(--muted); font-size:12.5px; }
+.hist { margin-top:12px; } .hist div { display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--line2); font-size:12px; color:var(--body); } .hist div b { flex:none; min-width:46px; color:var(--ink); white-space:nowrap; }
+/* Ended assignment */
+.side.emp .scope { background:linear-gradient(135deg,#5b5469,#3f3a4b); }
+.ended-alert { display:flex; gap:10px; align-items:center; padding:12px 16px; margin-bottom:18px; border:1px solid #c9d9f6; border-radius:12px; background:var(--info-bg); color:#1f4d9e; font-size:13px; }
+.folder { display:grid; grid-template-columns:1fr 330px; gap:16px; align-items:start; }
+.fh { display:flex; align-items:center; gap:12px; padding:18px 20px; border-bottom:1px solid var(--line2); }
+.fh .fi { display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:var(--p50); color:var(--p700); border:1px solid var(--p100); }
+.fh b { display:block; font-size:16px; } .fh small { color:var(--muted); font-size:12px; }
+.fh .pill { margin-left:auto; }
+.frow { display:flex; align-items:center; gap:12px; padding:13px 20px; border-top:1px solid var(--line2); font-size:13px; }
+.frow:first-of-type { border-top:0; }
+.frow .pdf { display:grid; place-items:center; width:34px; height:40px; border-radius:6px; background:#fdeceb; color:var(--err); font:700 9px Inter; }
+.frow b { display:block; } .frow small { color:var(--muted); font-size:11.5px; }
+.frow .btn { margin-left:auto; }
+.access div { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--line2); font-size:12.5px; color:var(--body); }
+.access div:first-of-type { border-top:0; }
+.access .y { color:var(--ok); } .access .n { color:#b2adbd; }
+/* Celebrations */
+.home { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.fest { padding:16px 20px; border-radius:16px 16px 0 0; background:linear-gradient(110deg,#fbe7f3 0%,#f1e8fc 55%,#e6efff 100%); display:flex; align-items:center; gap:12px; }
+.fest .pop { display:grid; place-items:center; width:36px; height:36px; border-radius:11px; background:linear-gradient(135deg,#e22ccb,#7029bd); color:#fff; font-size:17px; }
+.fest b { display:block; font-size:15px; } .fest small { color:var(--body); font-size:12px; }
+.fest .btn { margin-left:auto; }
+.remind { display:flex; gap:10px; align-items:center; margin:12px 16px 4px; padding:9px 12px; border-radius:9px; background:#fbe7f3; color:#8a1f6a; font-size:12.5px; }
+.remind b { color:#6d1554; }
+.crow { display:flex; align-items:center; gap:12px; padding:11px 20px; border-top:1px solid var(--line2); font-size:13px; }
+.crow:first-of-type { border-top:0; }
+.crow .avw { position:relative; } .crow .avw i { position:absolute; right:-4px; bottom:-4px; display:grid; place-items:center; width:17px; height:17px; border-radius:50%; background:#fff; box-shadow:0 0 0 1px var(--line); font-style:normal; font-size:9px; }
+.crow b { display:block; } .crow small { color:var(--muted); font-size:11.5px; }
+.crow .d { margin-left:auto; color:var(--body); font-size:12px; }
+.crow.today { background:var(--p50); }
+.rq { display:flex; align-items:center; gap:12px; padding:11px 20px; border-top:1px solid var(--line2); font-size:13px; }
+.rq b { display:block; } .rq small { color:var(--muted); font-size:11.5px; } .rq .pill { margin-left:auto; }
+.bellpop { position:absolute; top:70px; right:24px; width:380px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 26px 60px rgba(59,20,102,.2); overflow:hidden; }
+.bellpop .bt { display:flex; gap:18px; padding:14px 18px 0; border-bottom:1px solid var(--line); }
+.bellpop .bt span { display:flex; align-items:center; gap:7px; padding-bottom:11px; color:var(--muted); font-size:13px; font-weight:600; }
+.bellpop .bt span.on { color:var(--p800); box-shadow:inset 0 -2px 0 var(--p700); }
+.bellpop .bt em { padding:0 7px; border-radius:10px; background:#fff; box-shadow:0 0 0 1px var(--line); color:var(--muted); font-size:10.5px; font-style:normal; }
+.bellpop .bt span.on em { background:var(--p50); color:var(--p700); box-shadow:0 0 0 1px var(--p100); }
+.brow { display:flex; gap:12px; padding:13px 18px; border-top:1px solid var(--line2); font-size:12.5px; color:var(--body); }
+.brow:first-of-type { border-top:0; }
+.brow .bi { display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; font-size:14px; }
+.brow b { display:block; color:var(--ink); font-size:13px; }
+.bellfoot { padding:11px 18px; border-top:1px solid var(--line); background:#faf9fc; color:var(--p700); font-size:12.5px; font-weight:650; text-align:center; }
+.badge-n { position:absolute; top:-6px; right:-6px; display:grid; place-items:center; min-width:19px; height:19px; padding:0 5px; border-radius:10px; background:var(--err); color:#fff; font-size:10.5px; font-weight:700; border:2px solid #fff; }
+
+/* Fit: content ends on the sidebar's bottom line (888 = 900 - 12) */
+.screen.fit .content { display:flex; flex-direction:column; padding-bottom:12px; }
+.screen.fit .fitgrid { flex:1; min-height:0; align-items:stretch; }
+.col { display:flex; flex-direction:column; gap:14px; min-height:0; }
+.grow { flex:1; display:flex; flex-direction:column; min-height:0; }
+.grow > .rows { flex:1; display:flex; flex-direction:column; }
+.grow > .rows > * { flex:1; }
+.grow > table { flex:1; }
+.sig .frow { padding:8px 20px; } .dh .rq { padding:10px 20px; } .sig .frow .pdf { width:30px; height:36px; }
+.grow table tr:last-child td { border-bottom:0; }
 </style>
 </head>
 <body>
@@ -163,6 +233,10 @@ body { background:#efeaf6; }
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 </svg>
 <template id="shell">
   <aside class="side">
@@ -189,7 +263,7 @@ body { background:#efeaf6; }
 </template>
 
 <!-- 1. Dashboard -->
-<section class="screen" id="dashboard" data-nav="dash"><div class="main"><div class="content">
+<section class="screen fit" id="dashboard" data-nav="dash"><div class="main"><div class="content">
   <div class="head"><div><p class="crumb">Pay period Aug 11 – 17</p><h1>HR overview</h1></div><div class="btns"><span class="btn"><svg class="ico"><use href="#i-users"/></svg>Add employee</span><span class="btn pri"><svg class="ico"><use href="#i-cash"/></svg>Open payroll batch</span></div></div>
   <div class="kpis">
     <div class="card kpi"><div class="r"><span class="ic"><svg class="ico"><use href="#i-users"/></svg></span><span class="t">12 sites</span></div><p>Active employees</p><strong>1,284</strong></div>
@@ -197,8 +271,8 @@ body { background:#efeaf6; }
     <div class="card kpi"><div class="r"><span class="ic"><svg class="ico"><use href="#i-cash"/></svg></span><span class="t">3 batches</span></div><p>Gross this cycle</p><strong class="mono" style="font-size:24px">$286,420</strong></div>
     <div class="card kpi"><div class="r"><span class="ic"><svg class="ico"><use href="#i-pen"/></svg></span><span class="t">Due Fri</span></div><p>Signatures outstanding</p><strong>37</strong></div>
   </div>
-  <div class="grid2">
-    <div class="card" style="overflow:hidden">
+  <div class="grid2 fitgrid">
+    <div class="col"><div class="card" style="overflow:hidden">
       <div class="card-h" style="padding-bottom:12px"><h3>Payroll batches · this cycle</h3><small>Cutoff Thu 5:00 PM</small></div>
       <table>
         <tr><th>Client / batch</th><th>Employees</th><th>Hours</th><th class="r">Gross</th><th>Status</th></tr>
@@ -208,23 +282,34 @@ body { background:#efeaf6; }
       </table>
       <div style="padding:14px 20px 18px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px"><span>Cycle progress</span><span>2 of 3 batches ready</span></div><div class="bar"><i style="width:66%"></i></div></div>
     </div>
-    <div class="card" style="overflow:hidden">
+    <div class="card grow sig" style="overflow:hidden"><div class="card-h" style="padding-bottom:10px"><h3>Signatures outstanding</h3><small>37 unsigned · eSign</small></div>
+      <div class="rows">
+        <div class="frow"><span class="pdf">PDF</span><div><b>Site safety agreement</b><small>Northstar Retail · 24 of 51 unsigned</small></div><span class="pill warn flat" style="margin-left:auto">Due Fri</span></div>
+        <div class="frow"><span class="pdf">PDF</span><div><b>Meal break waiver</b><small>Caldera Foods · 9 of 38 unsigned</small></div><span class="pill warn flat" style="margin-left:auto">Due Fri</span></div>
+        <div class="frow"><span class="pdf">PDF</span><div><b>Handbook acknowledgment 2026</b><small>Harbor Clinics · 4 of 20 unsigned</small></div><span class="pill neu flat" style="margin-left:auto">Due Mon</span></div>
+      </div>
+    </div></div>
+    <div class="card grow" style="overflow:hidden">
       <div class="card-h" style="padding-bottom:10px"><h3>Waiting on you</h3><small>Oldest first</small></div>
       <table>
         <tr><td><div class="who"><span class="av o">AM</span><div><b>Alex Morgan</b><small>Direct deposit · split account</small></div></div></td><td class="r"><span class="pill warn">2 days</span></td></tr>
+        <tr><td><div class="who"><span class="av ">DK</span><div><b>Dana Kowalski</b><small>Time off · Aug 28 · 8 h personal</small></div></div></td><td class="r"><span class="pill neu">1 day</span></td></tr>
+        <tr><td><div class="who"><span class="av b">RH</span><div><b>Ravi Hassan</b><small>Compensation · overtime status</small></div></div></td><td class="r"><span class="pill neu">1 day</span></td></tr>
         <tr><td><div class="who"><span class="av b">JP</span><div><b>Jamal Price</b><small>Compensation · $18.50 → $20.00</small></div></div></td><td class="r"><span class="pill neu">Today</span></td></tr>
         <tr><td><div class="who"><span class="av g">SL</span><div><b>Sofia Lam</b><small>Time off · Aug 21 – 23</small></div></div></td><td class="r"><span class="pill neu">Today</span></td></tr>
-        <tr><td style="border:0"><div class="who"><span class="av">TN</span><div><b>Tomás Navarro</b><small>Time off · Sep 2</small></div></div></td><td style="border:0" class="r"><span class="pill neu">Today</span></td></tr>
+        <tr><td><div class="who"><span class="av">TN</span><div><b>Tomás Navarro</b><small>Time off · Sep 2</small></div></div></td><td class="r"><span class="pill neu">Today</span></td></tr>
+        <tr><td><div class="who"><span class="av g">LB</span><div><b>Lena Brandt</b><small>Time off · Sep 5 · 8 h vacation</small></div></div></td><td class="r"><span class="pill neu">Today</span></td></tr>
+        <tr><td><div class="who"><span class="av ">MO</span><div><b>Marta Osei</b><small>Compensation · $18.50 → $19.25</small></div></div></td><td class="r"><span class="pill neu">Today</span></td></tr>
       </table>
     </div>
   </div>
 </div></div></section>
 
 <!-- 2. Requests hub -->
-<section class="screen" id="requests" data-nav="req"><div class="main"><div class="content">
+<section class="screen fit" id="requests" data-nav="req"><div class="main"><div class="content">
   <div class="head"><div><p class="crumb">Requests</p><h1>Requests</h1></div><div class="tabs"><span class="on">Pending</span><span>History</span></div></div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div class="tabs"><span class="on">All <em>14</em></span><span>Time off <em>8</em></span><span>Compensation <em>4</em></span><span>Direct deposit <em>2</em></span></div><span class="switch">Site <b>All sites</b><svg class="ico" style="width:14px"><use href="#i-chev"/></svg></span></div>
-  <div class="card" style="overflow:hidden">
+  <div class="card grow" style="overflow:hidden">
     <table>
       <tr><th>Employee</th><th>Type</th><th>Request</th><th>Site · department</th><th>Submitted</th><th>Reviewer</th><th></th></tr>
       <tr><td><div class="who"><span class="av o">AM</span><div><b>Alex Morgan</b><small>Cashier</small></div></div></td><td><span class="pill pur flat">Direct deposit</span></td><td>Add 2nd account · 70 / 30 split</td><td>Northstar Retail · Store 6</td><td>Aug 13</td><td>HR Admin, HR Rep</td><td><span class="btn sm">Review</span></td></tr>
@@ -232,17 +317,20 @@ body { background:#efeaf6; }
       <tr><td><div class="who"><span class="av g">SL</span><div><b>Sofia Lam</b><small>Nurse assistant</small></div></div></td><td><span class="pill ok flat">Time off</span></td><td>Aug 21 – 23 · 24 h vacation</td><td>Harbor Clinics · East</td><td>Aug 15</td><td>Department Manager</td><td><span class="btn sm">Review</span></td></tr>
       <tr><td><div class="who"><span class="av">DK</span><div><b>Dana Kowalski</b><small>Department manager</small></div></div></td><td><span class="pill ok flat">Time off</span></td><td>Aug 28 · 8 h personal</td><td>Northstar Retail · Store 2</td><td>Aug 14</td><td>Site Manager</td><td><span class="btn sm">Review</span></td></tr>
       <tr><td><div class="who"><span class="av b">RH</span><div><b>Ravi Hassan</b><small>Stocker</small></div></div></td><td><span class="pill info flat">Compensation</span></td><td class="mono">Overtime status → eligible</td><td>Northstar Retail · Store 6</td><td>Aug 14</td><td>HR Rep</td><td><span class="btn sm">Review</span></td></tr>
-      <tr><td style="border:0"><div class="who"><span class="av n">TN</span><div><b>Tomás Navarro</b><small>Prep cook</small></div></div></td><td style="border:0"><span class="pill ok flat">Time off</span></td><td style="border:0">Sep 2 · 8 h sick</td><td style="border:0">Caldera Foods · Kitchen</td><td style="border:0">Aug 15</td><td style="border:0">Department Manager</td><td style="border:0"><span class="btn sm">Review</span></td></tr>
+      <tr><td><div class="who"><span class="av n">TN</span><div><b>Tomás Navarro</b><small>Prep cook</small></div></div></td><td><span class="pill ok flat">Time off</span></td><td>Sep 2 · 8 h sick</td><td>Caldera Foods · Kitchen</td><td>Aug 15</td><td>Department Manager</td><td><span class="btn sm">Review</span></td></tr>
+      <tr><td><div class="who"><span class="av g">LB</span><div><b>Lena Brandt</b><small>Shift lead</small></div></div></td><td><span class="pill ok flat">Time off</span></td><td>Sep 5 · 8 h vacation</td><td>Northstar Retail · Store 2</td><td>Aug 15</td><td>Site Manager</td><td><span class="btn sm">Review</span></td></tr>
+      <tr><td><div class="who"><span class="av ">MO</span><div><b>Marta Osei</b><small>Cashier</small></div></div></td><td><span class="pill info flat">Compensation</span></td><td class="mono">$18.50 → $19.25 /h · from Aug 25</td><td>Northstar Retail · Store 9</td><td>Aug 16</td><td>HR Rep</td><td><span class="btn sm">Review</span></td></tr>
+      <tr><td><div class="who"><span class="av o">OH</span><div><b>Omar Haddad</b><small>Prep cook</small></div></div></td><td><span class="pill ok flat">Time off</span></td><td>Aug 29 · 4 h personal</td><td>Caldera Foods · Kitchen</td><td>Aug 16</td><td>Department Manager</td><td><span class="btn sm">Review</span></td></tr>
     </table>
   </div>
   <div class="note info" style="margin-top:14px"><svg class="ico"><use href="#i-info"/></svg><span>One queue for three request types. A tab you can see but is empty means “nothing waiting”; a tab you can’t see means “not yours to review”.</span></div>
 </div></div></section>
 
 <!-- 3. Direct deposit review -->
-<section class="screen" id="deposit" data-nav="req"><div class="main"><div class="content">
+<section class="screen fit" id="deposit" data-nav="req"><div class="main"><div class="content">
   <div class="head"><div><p class="crumb">Requests / Direct deposit / RR-4421</p><h1>Alex Morgan · direct deposit change</h1></div><span class="pill warn">Pending review · submitted Aug 13</span></div>
-  <div class="dd">
-    <div class="card">
+  <div class="dd fitgrid">
+    <div class="col"><div class="card">
       <div class="cmp">
         <div class="acct"><small>Current · active</small><div class="line" style="margin-top:8px"><span>Bank</span><b>Chase</b></div><div class="line"><span>Routing</span><b>•••• 0021</b></div><div class="line"><span>Account</span><b>•••• 4408</b></div><div class="line"><span>Allocation</span><b>100%</b></div></div>
         <div class="acct req"><small>Requested</small><div class="line" style="margin-top:8px"><span>Chase · •••• 4408</span><b><span class="diff">70%</span></b></div><div class="line"><span>Wells Fargo · •••• 9132</span><b><span class="diff">30%</span></b></div><div class="line"><span>Change</span><b style="font-family:Inter">Added 2nd account</b></div><div class="line"><span>Applies</span><b style="font-family:Inter">Next open cycle</b></div></div>
@@ -250,19 +338,29 @@ body { background:#efeaf6; }
       <div class="proof"><div class="doc"></div><div style="flex:1"><b style="display:block">bank-letter-wells-fargo.pdf</b><small style="color:var(--muted)">Proof document · visible to reviewers only</small><div class="note pur" style="margin-top:10px;padding:8px 10px"><span>Name and routing number match the requested account · <b>92% confidence</b>. The decision stays with you.</span></div></div></div>
       <div class="foot"><span style="color:var(--muted);font-size:12px"><svg class="ico" style="width:14px;display:inline;vertical-align:-3px"><use href="#i-lock"/></svg> Bank details stay unchanged until you approve</span><span class="btns"><span class="btn red">Reject with reason</span><span class="btn pri">Approve for next cycle</span></span></div>
     </div>
-    <div style="display:grid;gap:14px;align-content:start">
+    <div class="card grow dh"><div class="card-h" style="padding-bottom:10px"><h3>Deposit history</h3><small>Newest first</small></div>
+      <div class="rows">
+        <div class="rq"><span class="av o">AM</span><div><b>Alex requested a second account</b><small>Aug 13 · Wells Fargo •••• 9132 · 30%</small></div><span class="pill warn flat">Pending</span></div>
+        <div class="rq"><span class="av b">HR</span><div><b>Chase account verified by HR Rep</b><small>Mar 4, 2025 · bank letter matched</small></div><span class="pill ok flat">Verified</span></div>
+        <div class="rq"><span class="av o">AM</span><div><b>Account added at hire</b><small>Mar 3, 2025 · Chase •••• 4408 · 100%</small></div><span class="pill neu flat">Onboarding</span></div>
+      </div>
+    </div></div>
+    <div class="col">
       <div class="card" style="padding:18px"><b style="display:block;margin-bottom:14px">Progress</b><div class="tl"><div class="d"><b>Submitted by employee</b><small>Aug 13 · 3:42 PM</small></div><div class="n"><b>HR review</b><small>HR Admin or HR Rep · now</small></div><div><b>Live on payroll</b><small>From the next open cycle</small></div></div></div>
       <div class="rule"><b>One request at a time.</b>A second change is refused while this one is pending, so the review can’t be rewritten underneath you.</div>
       <div class="rule"><b>Paychecks keep flowing.</b>The current account stays active during review. Payroll never pays into an unverified account.</div>
+      <div class="card grow" style="overflow:hidden"><div class="card-h" style="padding-bottom:10px"><h3>Recent paychecks</h3><small>Still on Chase</small></div>
+        <div class="rows"><div class="frow" style="padding:8px 18px"><div><b>Aug 14, 2026</b><small>Net pay · Chase •••• 4408</small></div><b class="mono" style="margin-left:auto">$864.88</b></div><div class="frow" style="padding:8px 18px"><div><b>Aug 7, 2026</b><small>Net pay · Chase •••• 4408</small></div><b class="mono" style="margin-left:auto">$812.40</b></div><div class="frow" style="padding:8px 18px"><div><b>Jul 31, 2026</b><small>Net pay · Chase •••• 4408</small></div><b class="mono" style="margin-left:auto">$798.10</b></div><div class="frow" style="padding:8px 18px"><div><b>Jul 24, 2026</b><small>Net pay · Chase •••• 4408</small></div><b class="mono" style="margin-left:auto">$805.25</b></div></div>
+      </div>
     </div>
   </div>
 </div></div></section>
 
 <!-- 4. eSign send -->
-<section class="screen" id="esign" data-nav="esign"><div class="main"><div class="content">
+<section class="screen fit" id="esign" data-nav="esign"><div class="main"><div class="content">
   <div class="head"><div><p class="crumb">eSign / Send document</p><h1>Send “Site safety agreement”</h1></div><div class="btns"><span class="btn">Preview document</span><span class="btn pri">Send 51 documents</span></div></div>
-  <div class="es">
-    <div class="card" style="overflow:hidden">
+  <div class="es fitgrid">
+    <div class="card grow" style="overflow:hidden">
       <div class="mode"><div class="off"><b>Everyone</b>Not available: this document uses assignment details</div><div><b>By group</b>Site, department, title, role or manager</div><div class="on"><b>Specific people</b>Choose people and their assignments</div></div>
       <div style="padding:14px 20px 6px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">46 people · one document per selected assignment</div>
       <table>
@@ -270,21 +368,28 @@ body { background:#efeaf6; }
         <tr><td><span class="chk on">✓</span></td><td><div class="who"><span class="av b">JP</span><div><b>Jamal Price</b><small>1 assignment</small></div></div></td><td><div class="asg"><span class="on">✓ Line lead · Kitchen</span></div></td><td class="r"><b class="mono">1</b></td></tr>
         <tr><td><span class="chk on">✓</span></td><td><div class="who"><span class="av g">SL</span><div><b>Sofia Lam</b><small>2 assignments</small></div></div></td><td><div class="asg"><span class="on">✓ Nurse assistant · East</span><span>Front desk · West</span></div></td><td class="r"><b class="mono">1</b></td></tr>
         <tr><td><span class="chk on">✓</span></td><td><div class="who"><span class="av">DK</span><div><b>Dana Kowalski</b><small>3 assignments</small></div></div></td><td><div class="asg"><span class="on">✓ Dept manager · Store 2</span><span class="on">✓ Trainer · Store 6</span><span class="on">✓ Cashier · Store 9</span></div></td><td class="r"><b class="mono">3</b></td></tr>
-        <tr><td style="border:0"><span class="chk"></span></td><td style="border:0"><div class="who"><span class="av n">EV</span><div><b>Elena Vidal</b><small>No active assignment</small></div></div></td><td style="border:0"><span class="pill neu flat">Excluded · no matching assignment</span></td><td style="border:0" class="r"><b class="mono" style="color:var(--muted)">0</b></td></tr>
+        <tr><td><span class="chk on">✓</span></td><td><div class="who"><span class="av b">RH</span><div><b>Ravi Hassan</b><small>1 assignment</small></div></div></td><td><div class="asg"><span class="on">✓ Stocker · Store 6</span></div></td><td class="r"><b class="mono">1</b></td></tr>
+        <tr><td><span class="chk on">✓</span></td><td><div class="who"><span class="av ">MO</span><div><b>Marta Osei</b><small>2 assignments</small></div></div></td><td><div class="asg"><span class="on">✓ Cashier · Store 9</span><span>Stocker · Store 4</span></div></td><td class="r"><b class="mono">1</b></td></tr>
+        <tr><td><span class="chk on">✓</span></td><td><div class="who"><span class="av g">LB</span><div><b>Lena Brandt</b><small>1 assignment</small></div></div></td><td><div class="asg"><span class="on">✓ Shift lead · Store 2</span></div></td><td class="r"><b class="mono">1</b></td></tr>
+        <tr><td><span class="chk on">✓</span></td><td><div class="who"><span class="av b">BO</span><div><b>Ben Osei</b><small>1 assignment</small></div></div></td><td><div class="asg"><span class="on">✓ Stocker · Store 4</span></div></td><td class="r"><b class="mono">1</b></td></tr>
+        <tr><td><span class="chk"></span></td><td><div class="who"><span class="av n">EV</span><div><b>Elena Vidal</b><small>No active assignment</small></div></div></td><td><span class="pill neu flat">Excluded · no matching assignment</span></td><td class="r"><b class="mono" style="color:var(--muted)">0</b></td></tr>
       </table>
     </div>
-    <div style="display:grid;gap:14px;align-content:start">
+    <div class="col">
       <div class="card sum"><b>Before you send</b><div class="big"><div><b>46</b><small>People</small></div><div><b>51</b><small>Documents</small></div></div><p style="margin:0;color:var(--body);font-size:12.5px">5 people work more than one assignment. Each assignment gets its own document with its own job title, site and hire date.</p></div>
       <div class="note warn"><svg class="ico"><use href="#i-alert"/></svg><span><b>7 people excluded.</b> They have no active assignment at the selected sites.</span></div>
       <div class="rule"><b>What was sent stays sent.</b>Each document freezes its fields and assignment details. Editing the template later never changes signed documents.</div>
+      <div class="card grow" style="overflow:hidden"><div class="card-h" style="padding-bottom:10px"><h3>Filled per assignment</h3><small>Alex Morgan</small></div>
+        <div class="rows"><div class="crow"><span style="width:76px;color:var(--muted);font-size:12px">Job title</span><b style="flex:1">Cashier</b><b style="flex:1">Stocker</b></div><div class="crow"><span style="width:76px;color:var(--muted);font-size:12px">Site</span><b style="flex:1">Store 6</b><b style="flex:1">Store 2</b></div><div class="crow"><span style="width:76px;color:var(--muted);font-size:12px">Hire date</span><b style="flex:1">03/02/2025</b><b style="flex:1">06/16/2025</b></div><div class="crow"><span style="width:76px;color:var(--muted);font-size:12px">Manager</span><b style="flex:1">Grace Kim</b><b style="flex:1">Paul Novak</b></div><div class="crow"><span style="width:76px;color:var(--muted);font-size:12px">Pay rate</span><b style="flex:1" class="mono">$18.50 /h</b><b style="flex:1" class="mono">$17.00 /h</b></div></div>
+      </div>
     </div>
   </div>
 </div></div></section>
 
 <!-- 5. Roles & scope -->
-<section class="screen" id="roles" data-nav="roles"><div class="main"><div class="content">
+<section class="screen fit" id="roles" data-nav="roles"><div class="main"><div class="content">
   <div class="head"><div><p class="crumb">Company / Roles &amp; access</p><h1>Who can review what</h1></div><div class="btns"><span class="btn">Audit log</span><span class="btn pri">Assign role</span></div></div>
-  <div class="card" style="overflow:hidden">
+  <div class="card grow" style="overflow:hidden">
     <table class="mx">
       <tr><th style="width:24%">Request</th><th>HR<br>Admin</th><th>Payroll<br>Manager</th><th>HR Rep</th><th>Safety<br>Coordinator</th><th>HR<br>Proxy</th><th>Site<br>Manager</th><th>Department<br>Manager</th><th>Employee</th></tr>
       <tr class="grp"><td colspan="9">Time off</td></tr>
@@ -295,7 +400,11 @@ body { background:#efeaf6; }
       <tr><td><b>Approve</b></td><td><span class="perm y">Auto</span></td><td><span class="perm y">Auto</span></td><td><span class="perm y">✓</span></td><td><span class="perm y">✓</span></td><td><span class="perm y">✓</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td></tr>
       <tr class="grp"><td colspan="9">Direct deposit</td></tr>
       <tr><td><b>See bank details</b></td><td><span class="perm y">All sites</span></td><td><span class="perm n">–</span></td><td><span class="perm s">Their sites</span></td><td><span class="perm s">Their sites</span></td><td><span class="perm n">–</span></td><td><span class="perm n">Never</span></td><td><span class="perm n">Never</span></td><td><span class="perm n">Own</span></td></tr>
-      <tr><td style="border:0"><b>Approve</b></td><td style="border:0"><span class="perm y">✓</span></td><td style="border:0"><span class="perm n">–</span></td><td style="border:0"><span class="perm y">✓</span></td><td style="border:0"><span class="perm y">✓</span></td><td style="border:0"><span class="perm n">–</span></td><td style="border:0"><span class="perm n">–</span></td><td style="border:0"><span class="perm n">–</span></td><td style="border:0"><span class="perm n">–</span></td></tr>
+      <tr><td><b>Approve</b></td><td><span class="perm y">✓</span></td><td><span class="perm n">–</span></td><td><span class="perm y">✓</span></td><td><span class="perm y">✓</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td></tr>
+          <tr class="grp"><td colspan="9">Profile change</td></tr>
+      <tr><td><b>See requests</b></td><td><span class="perm y">All sites</span></td><td><span class="perm n">–</span></td><td><span class="perm s">Their sites</span></td><td><span class="perm s">Their sites</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td><td><span class="perm n">Own</span></td></tr>
+      <tr><td><b>See proof document</b></td><td><span class="perm y">All sites</span></td><td><span class="perm n">–</span></td><td><span class="perm s">Their sites</span></td><td><span class="perm s">Their sites</span></td><td><span class="perm n">–</span></td><td><span class="perm n">Never</span></td><td><span class="perm n">Never</span></td><td><span class="perm n">Own</span></td></tr>
+      <tr><td><b>Approve</b></td><td><span class="perm y">✓</span></td><td><span class="perm n">–</span></td><td><span class="perm y">✓</span></td><td><span class="perm y">✓</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td><td><span class="perm n">–</span></td></tr>
     </table>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px">
@@ -306,7 +415,7 @@ body { background:#efeaf6; }
 </div></div></section>
 
 <!-- 6. Payroll batch -->
-<section class="screen" id="payroll" data-nav="pay"><div class="main"><div class="content">
+<section class="screen fit" id="payroll" data-nav="pay"><div class="main"><div class="content">
   <div class="head"><div><p class="crumb">Payroll / Northstar Retail / Batch #248</p><h1>Batch #248 · Aug 11 – 17</h1></div><div class="btns"><span class="btn"><svg class="ico"><use href="#i-down"/></svg>Export</span><span class="btn pri">Approve batch</span></div></div>
   <div class="kpis">
     <div class="card kpi"><p style="margin-top:0">Employees</p><strong>126</strong></div>
@@ -314,7 +423,7 @@ body { background:#efeaf6; }
     <div class="card kpi"><p style="margin-top:0">Gross pay</p><strong class="mono" style="font-size:22px">$192,830.40</strong></div>
     <div class="card kpi"><p style="margin-top:0">Checks</p><strong style="font-size:22px">2 to resolve</strong></div>
   </div>
-  <div class="card" style="overflow:hidden">
+  <div class="card grow" style="overflow:hidden">
     <table>
       <tr><th>Employee</th><th>Bill code</th><th class="r">Reg h</th><th class="r">OT h</th><th class="r">Rate</th><th class="r">OT rate</th><th class="r">Gross</th><th>Deposit</th><th>Status</th></tr>
       <tr><td><b>Alex Morgan</b><small>Cashier · Store 6</small></td><td class="mono">#8810</td><td class="r mono">40.0</td><td class="r mono">4.5</td><td class="r mono">$18.50</td><td class="r mono">$27.75</td><td class="r mono"><b>$864.88</b></td><td>Chase · 100%</td><td><span class="pill info">Change pending</span></td></tr>
@@ -322,19 +431,164 @@ body { background:#efeaf6; }
       <tr><td><b>Ravi Hassan</b><small>Stocker · Store 6</small></td><td class="mono">#8810</td><td class="r mono">38.5</td><td class="r mono">0.0</td><td class="r mono">$17.00</td><td class="r mono">$25.50</td><td class="r mono"><b>$654.50</b></td><td>Wells · 100%</td><td><span class="pill ok">Ready</span></td></tr>
       <tr><td><b>Dana Kowalski</b><small>Dept manager · Store 2</small></td><td class="mono">#9014</td><td class="r mono">40.0</td><td class="r mono">2.0</td><td class="r mono">$24.00</td><td class="r mono">$36.00</td><td class="r mono"><b>$1,032.00</b></td><td>Chase · 100%</td><td><span class="pill ok">Ready</span></td></tr>
       <tr><td><b>Marta Osei</b><small>Cashier · Store 9</small></td><td class="mono">#8810</td><td class="r mono">—</td><td class="r mono">—</td><td class="r mono">$18.50</td><td class="r mono">$27.75</td><td class="r mono" style="color:var(--muted)">—</td><td>Paper check</td><td><span class="pill warn">Timecard missing</span></td></tr>
-      <tr><td style="border:0"><b>Lena Brandt</b><small>Shift lead · Store 2</small></td><td style="border:0" class="mono">#9014</td><td style="border:0" class="r mono">40.0</td><td style="border:0" class="r mono">8.0</td><td style="border:0" class="r mono">$21.00</td><td style="border:0" class="r mono">$31.50</td><td style="border:0" class="r mono"><b>$1,092.00</b></td><td style="border:0">Chase · 100%</td><td style="border:0"><span class="pill warn">OT over cap</span></td></tr>
+      <tr><td><b>Lena Brandt</b><small>Shift lead · Store 2</small></td><td class="mono">#9014</td><td class="r mono">40.0</td><td class="r mono">8.0</td><td class="r mono">$21.00</td><td class="r mono">$31.50</td><td class="r mono"><b>$1,092.00</b></td><td>Chase · 100%</td><td><span class="pill warn">OT over cap</span></td></tr>
+      <tr><td><b>Kira Matsuda</b><small>Cashier · Store 6</small></td><td class="mono">#8810</td><td class="r mono">32.0</td><td class="r mono">0.0</td><td class="r mono">$18.50</td><td class="r mono">$27.75</td><td class="r mono"><b>$592.00</b></td><td>Chase · 100%</td><td><span class="pill ok">Ready</span></td></tr>
+      <tr><td><b>Ben Osei</b><small>Stocker · Store 4</small></td><td class="mono">#8810</td><td class="r mono">40.0</td><td class="r mono">3.0</td><td class="r mono">$17.00</td><td class="r mono">$25.50</td><td class="r mono"><b>$756.50</b></td><td>Split · 2</td><td><span class="pill ok">Ready</span></td></tr>
     </table>
   </div>
   <div class="note pur" style="margin-top:14px"><svg class="ico"><use href="#i-info"/></svg><span>Alex Morgan’s deposit change is still in review, so this batch pays into the current verified account.</span></div>
 </div></div></section>
 
+<!-- 7. Address change review (profile change request) -->
+<section class="screen fit" id="address" data-nav="req"><div class="main"><div class="content">
+  <div class="head"><div><p class="crumb">Requests / Profile change / PC-2207 · Stocker, Store 6, Portland, Oregon</p><h1>Diego Ramos · home address</h1></div><span class="btns"><span class="pill pur flat">Profile change</span><span class="pill warn">Pending review · submitted Oct 10</span></span></div>
+  <div class="adr fitgrid">
+    <div class="col">
+    <div class="card">
+      <div class="cmp">
+        <div class="acct"><small>Current address · on file</small><div class="line" style="margin-top:8px"><span>Street</span><b>632 Alder St</b></div><div class="line"><span>City</span><b>Portland</b></div><div class="line"><span>State</span><b>Oregon</b></div><div class="line"><span>ZIP</span><b>97205</b></div></div>
+        <div class="acct req"><small>Requested change</small><div class="line" style="margin-top:8px"><span>Street</span><b><span class="diff">2210 Columbia Way</span></b></div><div class="line"><span>City</span><b><span class="diff">Vancouver</span></b></div><div class="line"><span>State</span><b><span class="diff st">Washington</span></b></div><div class="line"><span>ZIP</span><b><span class="diff">98660</span></b></div></div>
+      </div>
+      <div class="wbox"><b><svg class="ico" style="width:16px"><use href="#i-alert"/></svg>Different state from work site</b><ul><li>The requested address is in <strong>Washington</strong>; Diego works at Store 6, <strong>Oregon</strong>.</li><li>Employees are expected to live in the state where they work. Check with Diego before approving.</li><li>If approved, state tax setup must be reviewed.</li></ul></div>
+      <div class="applies"><b>When it applies</b>The address updates as soon as the request is approved. Payroll taxes use the home address for remote workers.</div>
+      <div class="foot"><span style="color:var(--muted);font-size:12px"><svg class="ico" style="width:14px;display:inline;vertical-align:-3px"><use href="#i-lock"/></svg> The current address stays on file while this is pending</span><span class="btns"><span class="btn red">Reject with reason</span><span class="btn pri">Approve</span></span></div>
+    </div>
+    <div class="card grow"><div class="card-h" style="padding-bottom:10px"><h3>Profile change history</h3><small>Newest first</small></div>
+      <div class="rows">
+        <div class="rq"><span class="av b">DR</span><div><b>Diego requested a new home address</b><small>Oct 10 · 632 Alder St → 2210 Columbia Way</small></div><span class="pill warn flat">Pending</span></div>
+        <div class="rq"><span class="av">RL</span><div><b>Edited by Rosa Lindqvist (HR Admin)</b><small>Mar 2 · apartment number added · old value kept</small></div><span class="pill neu flat">Direct edit</span></div>
+      </div>
+    </div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:18px"><div class="optl"><b>Proof of address</b><span class="pill neu flat">Optional</span></div><p style="margin:6px 0 10px;color:var(--body);font-size:12.5px">The AI compares the document with the requested address and returns a match score.</p>
+        <div class="match"><b>96% match · Strong match</b><span><svg class="ico"><use href="#i-check"/></svg>Name matches the document.</span><span><svg class="ico"><use href="#i-check"/></svg>Street matches the document.</span><span><svg class="ico"><use href="#i-check"/></svg>City, state and ZIP match the document.</span><em>utility-bill-oct-2026.pdf <u>Download</u></em></div>
+        <p style="margin:8px 0 0;color:var(--muted);font-size:11.5px">The score informs the reviewer. Approval stays manual.</p>
+      </div>
+      <div class="rule"><b>A warning, never a block.</b>Diego could still send the request. HR decides, with the reason in view.<b style="margin-top:10px">HR can still edit directly.</b>Every direct edit is logged with the name, the date and the old value.</div>
+      <div class="card grow"><div class="card-h" style="padding-bottom:10px"><h3>Who reviews</h3><small>Same as direct deposit</small></div>
+        <div class="rows">
+          <div class="rq"><span class="av">HA</span><div><b>HR Admin</b><small>All sites</small></div></div>
+          <div class="rq"><span class="av b">HR</span><div><b>HR Rep</b><small>Their sites</small></div></div>
+          <div class="rq"><span class="av g">SC</span><div><b>Safety Coordinator</b><small>Their sites</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- 8. After an assignment ends: view-only access, W-2 folder -->
+<section class="screen fit" id="ended" data-nav="docs" data-own="1">
+  <aside class="side emp">
+    <div class="brand"><i>M</i>Meralis</div>
+    <div class="scope"><small>Viewing as</small><b>Employee <span class="pill pur flat">Ended</span></b></div>
+    <nav class="nav">
+      <a><svg class="ico"><use href="#i-user"/></svg>My info</a>
+      <a class="on"><svg class="ico"><use href="#i-doc"/></svg>Documents</a>
+      <a><svg class="ico"><use href="#i-cash"/></svg>Paychecks</a>
+    </nav>
+    <div class="me"><span class="av g">JP</span><div><b>Jonas Pereira</b><small>Employee · Caldera Foods</small></div></div>
+  </aside>
+  <div class="main"><div class="content">
+    <div class="ended-alert"><svg class="ico"><use href="#i-info"/></svg>Your assignment ended on 06/26/2026. You can still view your info, W-2s and paychecks.</div>
+    <div class="head"><div><p class="crumb">Documents</p><h1>W-2 Forms</h1></div></div>
+    <div class="folder fitgrid">
+      <div class="col">
+        <div class="card grow" style="overflow:hidden">
+          <div class="fh"><span class="fi"><svg class="ico"><use href="#i-folder"/></svg></span><div><b>W-2 Forms</b><small>One W-2 per year, for each employer of record</small></div><span class="pill neu flat"><svg class="ico" style="width:13px"><use href="#i-lock"/></svg>Read-only</span></div>
+          <div class="note info" style="margin:16px 20px 6px"><svg class="ico" style="width:16px"><use href="#i-info"/></svg><span>W-2s are added here automatically by January 15. Nobody uploads or deletes them, HR included.</span></div>
+          <div class="rows" style="padding:6px 0 4px">
+          <div class="frow"><span class="pdf">PDF</span><div><b>W-2 2026 · Caldera Foods LLC</b><small>Added Jan 12, 2027</small></div><span class="btn sm"><svg class="ico" style="width:14px"><use href="#i-down"/></svg>Download</span></div>
+          <div class="frow"><span class="pdf">PDF</span><div><b>W-2 2025 · Caldera Foods LLC</b><small>Added Jan 14, 2026</small></div><span class="btn sm"><svg class="ico" style="width:14px"><use href="#i-down"/></svg>Download</span></div>
+          <div class="frow"><span class="pdf">PDF</span><div><b>W-2 2024 · Northstar Retail LLC</b><small>Added Jan 13, 2025</small></div><span class="btn sm"><svg class="ico" style="width:14px"><use href="#i-down"/></svg>Download</span></div>
+          <div class="frow"><span class="pdf">PDF</span><div><b>W-2 2023 · Northstar Retail LLC</b><small>Added Jan 12, 2024</small></div><span class="btn sm"><svg class="ico" style="width:14px"><use href="#i-down"/></svg>Download</span></div>
+          <div class="frow"><span class="pdf">PDF</span><div><b>W-2 2022 · Northstar Retail LLC</b><small>Added Jan 13, 2023</small></div><span class="btn sm"><svg class="ico" style="width:14px"><use href="#i-down"/></svg>Download</span></div>
+          <div class="frow"><span class="pdf">PDF</span><div><b>W-2 2021 · Northstar Retail LLC</b><small>Added Jan 12, 2022</small></div><span class="btn sm"><svg class="ico" style="width:14px"><use href="#i-down"/></svg>Download</span></div>
+          <div class="frow"><span class="pdf">PDF</span><div><b>W-2 2020 · Northstar Retail LLC</b><small>Added Jan 14, 2021</small></div><span class="btn sm"><svg class="ico" style="width:14px"><use href="#i-down"/></svg>Download</span></div>
+          </div>
+        </div>
+        <div class="rule"><b>Rehired, fully back.</b>Reactivating the assignment restores full access. HR sees “Ended · Limited access” in People until then.</div>
+      </div>
+      <div class="col">
+        <div class="card access" style="padding:16px 18px"><b style="display:block;margin-bottom:6px">After an assignment ends</b>
+          <div><svg class="ico y" style="width:16px"><use href="#i-check"/></svg><span>Sign in with no time limit</span></div>
+          <div><svg class="ico y" style="width:16px"><use href="#i-check"/></svg><span>View profile, W-2s and paychecks</span></div>
+          <div><svg class="ico y" style="width:16px"><use href="#i-check"/></svg><span>Download any paycheck or W-2</span></div>
+          <div><svg class="ico n" style="width:16px"><use href="#i-x"/></svg><span>Edits, uploads and requests</span></div>
+          <div><svg class="ico n" style="width:16px"><use href="#i-x"/></svg><span>Every other page opens My info</span></div>
+        </div>
+        <div class="card grow" style="overflow:hidden"><div class="card-h" style="padding-bottom:10px"><h3>Recent paychecks</h3><small>Paychecks</small></div>
+          <div class="rows">
+          <div class="frow" style="padding:11px 18px"><div><b>Jun 26, 2026</b><small>Net pay</small></div><b class="mono" style="margin-left:auto">$812.40</b></div>
+          <div class="frow" style="padding:11px 18px"><div><b>Jun 19, 2026</b><small>Net pay</small></div><b class="mono" style="margin-left:auto">$796.15</b></div>
+          <div class="frow" style="padding:11px 18px"><div><b>Jun 12, 2026</b><small>Net pay</small></div><b class="mono" style="margin-left:auto">$804.90</b></div>
+          <div class="frow" style="padding:11px 18px"><div><b>Jun 5, 2026</b><small>Net pay</small></div><b class="mono" style="margin-left:auto">$788.65</b></div>
+          <div class="frow" style="padding:11px 18px"><div><b>May 29, 2026</b><small>Net pay</small></div><b class="mono" style="margin-left:auto">$809.30</b></div>
+          <div class="frow" style="padding:11px 18px"><div><b>May 22, 2026</b><small>Net pay</small></div><b class="mono" style="margin-left:auto">$801.75</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 9. Celebrations on Home, kept out of the work list -->
+<section class="screen fit" id="celebrate" data-nav="dash" data-bell="3" style="position:relative"><div class="main"><div class="content">
+  <div class="head"><div><p class="crumb">Thursday, December 10 · Northstar Group</p><h1>Good morning, Rosa</h1></div></div>
+  <div class="home fitgrid">
+    <div class="col">
+      <div class="card grow" style="overflow:hidden"><div class="card-h" style="padding-bottom:12px"><h3>Requests</h3><span class="pill warn flat">14 pending</span></div>
+        <div class="rows">
+        <div class="rq"><span class="av b">AM</span><div><b>Alex Morgan</b><small>Direct deposit · 2nd account</small></div><span class="pill pur flat">Review</span></div>
+        <div class="rq"><span class="av o">DR</span><div><b>Diego Ramos</b><small>Profile change · home address</small></div><span class="pill pur flat">Review</span></div>
+        <div class="rq"><span class="av g">TN</span><div><b>Tomás Navarro</b><small>Time off · Dec 21 – 23</small></div><span class="pill pur flat">Review</span></div>
+        <div class="rq"><span class="av o">RH</span><div><b>Ravi Hassan</b><small>Compensation · overtime status</small></div><span class="pill pur flat">Review</span></div>
+        <div class="rq"><span class="av">DK</span><div><b>Dana Kowalski</b><small>Time off · Dec 28 · 8 h personal</small></div><span class="pill pur flat">Review</span></div>
+        <div class="rq"><span class="av b">JP</span><div><b>Jamal Price</b><small>Compensation · $18.50 → $20.00 /h</small></div><span class="pill pur flat">Review</span></div>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <div class="fest"><span class="pop">✦</span><div><b>Celebrations</b><small>Birthdays and work anniversaries</small></div><span class="btn sm">View all</span></div>
+        <div class="remind"><span>🎂</span><span><b>Today is Sofía Lam’s birthday.</b> Wish Sofía a happy birthday.</span></div>
+        <div style="padding-top:6px">
+          <div class="crow today"><span class="avw"><span class="av g">SL</span><i>🎂</i></span><div><b>Sofía Lam</b><small>Birthday</small></div><span class="pill pur flat" style="margin-left:auto;background:var(--p700);color:#fff">Today</span></div>
+          <div class="crow"><span class="avw"><span class="av b">JP</span><i>🏅</i></span><div><b>Jamal Price</b><small>4 years at Northstar Retail</small></div><span class="d">Mon, Dec 14</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:18px 20px"><b style="display:block;margin-bottom:12px">Payroll cycle</b><div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--body);margin-bottom:8px"><span>Dec 7 – 13 · closes Monday</span><b style="color:var(--ink)">68%</b></div><div class="bar"><i style="width:68%"></i></div></div>
+      <div class="card grow" style="overflow:hidden"><div class="card-h" style="padding-bottom:12px"><h3>Out of office</h3><small>Dec 7 – 13</small></div>
+        <div class="rows">
+        <div class="rq"><span class="av o">KM</span><div><b>Kira Matsuda</b><small>Vacation · back Monday</small></div><span class="pill neu flat">All week</span></div>
+        <div class="rq"><span class="av n">BO</span><div><b>Ben Osei</b><small>Personal · Thursday</small></div><span class="pill neu flat">Today</span></div>
+        <div class="rq"><span class="av b">LV</span><div><b>Lucía Vega</b><small>Sick · Friday</small></div><span class="pill neu flat">Fri</span></div>
+        <div class="rq"><span class="av g">MO</span><div><b>Mateo Ortiz</b><small>Vacation · Monday to Wednesday</small></div><span class="pill neu flat">Mon</span></div>
+        <div class="rq"><span class="av">AN</span><div><b>Ana Nunes</b><small>Personal · Tuesday morning</small></div><span class="pill neu flat">Tue</span></div>
+        <div class="rq"><span class="av b">CW</span><div><b>Chris Walker</b><small>Vacation · Dec 21 – Jan 2</small></div><span class="pill neu flat">Next week</span></div>
+        </div>
+      </div>
+      <div class="card" style="padding:18px 20px"><b style="display:block;margin-bottom:10px">Company links</b><div style="display:grid;gap:8px;font-size:13px;color:var(--p700);font-weight:600"><span>Employee handbook</span><span>Download W-2 Form</span><span>Benefits portal</span></div></div>
+    </div>
+  </div>
+  <div class="bellpop">
+    <div class="bt"><span>Notifications <em>3</em></span><span class="on">Celebrations <em>2</em></span></div>
+    <div class="brow"><span class="bi" style="background:#fbe7f3">🎉</span><div><b>Today is Sofía Lam’s birthday</b>HR team · Northstar Group</div></div>
+    <div class="brow"><span class="bi" style="background:var(--p100)">📅</span><div><b>Coming up this week</b>1 work anniversary</div></div>
+    <div class="bellfoot">View all celebrations</div>
+  </div>
+</div></div></section>
+
 <script>
   const id = new URLSearchParams(location.search).get('s') || 'dashboard';
   const s = document.getElementById(id);
-  const side = document.getElementById('shell').content.cloneNode(true);
-  side.querySelector(`[data-k="${s.dataset.nav}"]`)?.classList.add('on');
-  s.prepend(side);
-  s.querySelector('.main').prepend(document.getElementById('topbar').content.cloneNode(true));
+  if (!s.dataset.own) {
+    const side = document.getElementById('shell').content.cloneNode(true);
+    side.querySelector(`[data-k="${s.dataset.nav}"]`)?.classList.add('on');
+    s.prepend(side);
+  }
+  if (!s.dataset.own) s.querySelector('.main').prepend(document.getElementById('topbar').content.cloneNode(true));
+  if (s.dataset.bell) { const b = s.querySelector('.ib'); b.querySelector('.dot')?.remove(); b.insertAdjacentHTML('beforeend', `<i class="badge-n">${s.dataset.bell}</i>`); b.style.borderColor = 'var(--p300)'; b.style.background = 'var(--p50)'; }
   s.classList.add('on');
 </script>
 </body>
