@@ -1,0 +1,17 @@
+/* HRLat: Meralis case layout in the product's own Melanzane plum, with Alabaster surfaces. */
+body.hrlat { --brand:#37102b; --soft:#f7eef4; --line:#ece3e9; --cp-bg:radial-gradient(60% 70% at 50% 20%,#f1dbe8,transparent 70%),#f8f2f6; --cp-shadow:rgba(55,16,43,.35); }
+.hrlat .hrlat-brand b { width:36px; height:36px; border-radius:11px; background:#37102b; color:#fff; font-size:17px; }
+.hrlat h1 em, .hrlat .decisions-heading h2 em { color:#7a2a62; }
+.hrlat .primary-link { background:#37102b; }
+.hrlat .hero-showcase { background:radial-gradient(ellipse at 75% 0,#ecd3e2,transparent 64%),#f8f2f6; }
+.hrlat .hero-showcase .device-figure { background:transparent; }
+.hrlat .screen-stage { background:#faf6f9; }
+
+/* What the hub holds: four small cards. */
+.hl-pillars { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:-20px auto 40px; }
+.hl-pillars article { padding:22px; border:1px solid var(--line); border-radius:22px; background:#fff; }
+.hl-pillars i { display:grid; place-items:center; width:42px; height:42px; margin-bottom:14px; border-radius:50%; background:#f7eef4; font-size:20px; font-style:normal; }
+.hl-pillars h3 { margin:0 0 6px; font-size:16px; }
+.hl-pillars p { margin:0; color:var(--body); font-size:13px; line-height:1.6; }
+@media (max-width:900px) { .hl-pillars { grid-template-columns:1fr 1fr; margin-top:0; } }
+@media (max-width:560px) { .hl-pillars { grid-template-columns:1fr; } }

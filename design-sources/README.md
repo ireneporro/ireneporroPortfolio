@@ -16,7 +16,7 @@ Each folder renders one app; pass `?s=<screen-id>` to show a screen
 | ds1-app | Design System 1.0 | colors, type, buttons, forms, feedback, nav, data |
 | brand-app | Brand & visual work | identity, system |
 
-TalentHub (`assets/talenthub/`) has no recreation here: its screens are captured from the original coded prototype, with every name swapped for an invented one at capture time. The capture script stays outside this repo on purpose, because its swap list names the real products.
+TalentHub (`assets/talenthub/`) and HRLat (`assets/hrlat/`) have no recreation here: their screens are captured from the real coded products (HRLat from its demo mode), with every real name swapped for an invented one at capture time. The capture scripts stay outside this repo on purpose, because their swap lists name the real products and companies.
 
 `tools/` has the Puppeteer scripts that capture the screens at 2x as WebP
 (`npm install puppeteer-core`, uses the local Chrome). Paths inside them point to
