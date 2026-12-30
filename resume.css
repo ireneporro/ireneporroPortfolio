@@ -23,6 +23,19 @@
 .rs-download i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #d3296b; color: #fff; transition: transform .5s var(--ease); }
 .rs-download i svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rs-download:hover i { transform: translateY(3px); }
+/* Two downloads side by side: resume (the one pink action) and portfolio (quieter outline). */
+.rs-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rs-downloads .rs-download { gap: 10px; padding: 16px 14px 16px 18px; }
+.rs-downloads .rs-download b { font-size: 16px; }
+.rs-downloads .rs-download small { white-space: nowrap; }
+.rs-downloads .rs-download i { flex: none; width: 38px; height: 38px; }
+.rs-downloads .rs-download i svg { width: 18px; height: 18px; }
+.rs-download--alt { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); }
+.rs-download--alt::before { display: none; }
+.rs-download--alt small { color: var(--soft); }
+.rs-download--alt i { background: var(--ink); }
+.rs-download--alt:hover { box-shadow: inset 0 0 0 1px rgba(20,20,22,.28); }
+@media (max-width: 520px) { .rs-downloads { grid-template-columns: 1fr; } }
 .rs-contact { margin: 6px 0 0; padding: 0 12px; list-style: none; }
 .rs-contact li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--hair); font-size: 14px; }
 .rs-contact li:last-child { border-bottom: 0; }
