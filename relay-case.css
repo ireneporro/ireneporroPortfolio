@@ -9,3 +9,4 @@ body.relay { --brand:#0277b6; --soft:#e8f6fe; --line:#e2e7ee; }
 .relay .model-after { background:var(--soft); }
 .relay .delivery { background:#f1f8fd; border-color:#ddeefa; }
 .relay .disclosure a { color:var(--brand); text-decoration:underline; }
+.relay .model-after p { color:#01568a; }
