@@ -552,6 +552,84 @@ th.r, td.r { text-align:right; }
 .k-foot .r { margin-left:auto; display:flex; align-items:center; gap:8px; }
 .cd { display:flex; align-items:center; gap:8px; }
 .cd svg { width:22px; height:22px; }
+
+/* ---------- 2.0 screens: employees, clock settings, my day ---------- */
+.pp td { height:55.6px; }
+.pp td.job b { display:block; font-size:12.5px; font-weight:600; white-space:nowrap; }
+.pp td.job small { display:block; font-size:11px; color:var(--muted); white-space:nowrap; }
+.pp .more { display:inline-flex; align-items:center; gap:5px; height:24px; padding:0 9px; border-radius:99px; background:var(--tide-50); color:var(--tide-700); font-size:11.5px; font-weight:600; white-space:nowrap; }
+.pp .more svg { width:13px; height:13px; }
+.pp .more.open svg { transform:rotate(180deg); }
+.pp tr.open td { background:#F6FBFC; border-bottom-color:var(--tide-100); }
+.pp tr.sub td { height:44px; background:#FBFDFD; }
+.pp tr.sub td.job { padding-left:12px; box-shadow:inset 3px 0 0 var(--tide-200); }
+.pp tr.sub.end td.job b { color:var(--muted); }
+.pp .acts { display:flex; gap:4px; justify-content:flex-end; }
+.pp .acts .ib { width:30px; height:30px; color:var(--muted); }
+.toggle { position:relative; width:36px; height:20px; flex:none; border-radius:99px; background:var(--control); }
+.toggle::after { content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(14,34,45,.25); }
+.toggle.on { background:var(--tide-700); } .toggle.on::after { left:18px; }
+.setg { display:grid; grid-template-columns:1fr 392px; gap:16px; flex:1; min-height:0; }
+.setg > div { display:flex; flex-direction:column; gap:16px; min-height:0; }
+.srow { display:flex; align-items:flex-start; gap:14px; padding:16px 18px; border-top:1px solid var(--line-2); }
+.srow:first-child { border-top:0; }
+.srow .tx { flex:1; }
+.srow .tx b { display:block; font-size:13px; font-weight:600; }
+.srow .tx p { margin:3px 0 0; font-size:12px; color:var(--muted); line-height:1.45; }
+.srow .ctl { display:flex; align-items:center; gap:10px; flex:none; font-size:12px; color:var(--text-2); font-weight:600; }
+.stepper { display:flex; align-items:center; height:36px; border:1px solid var(--control); border-radius:8px; background:#fff; }
+.stepper span { display:grid; place-items:center; width:34px; height:100%; color:var(--muted); font-weight:600; }
+.stepper b { min-width:56px; text-align:center; font-family:var(--mono); font-size:13px; border-left:1px solid var(--line-2); border-right:1px solid var(--line-2); line-height:34px; }
+.ladder { display:flex; flex-direction:column; padding:8px 18px 14px; }
+.ladder .lv { display:flex; align-items:center; gap:12px; padding:9px 0; position:relative; }
+.ladder .lv::before { content:""; position:absolute; left:13px; top:-9px; height:18px; width:2px; background:var(--line); }
+.ladder .lv:first-child::before { display:none; }
+.ladder .n { display:grid; place-items:center; width:28px; height:28px; flex:none; border-radius:50%; background:var(--line-2); color:var(--muted); font-size:11px; font-weight:700; position:relative; z-index:1; }
+.ladder .lv.win .n { background:var(--tide-700); color:#fff; box-shadow:0 0 0 4px var(--tide-50); }
+.ladder .lv b { display:block; font-size:12.5px; font-weight:600; }
+.ladder .lv small { display:block; font-size:11px; color:var(--muted); }
+.ladder .lv .val { margin-left:auto; }
+.ovr { display:flex; align-items:center; gap:10px; min-height:48px; padding:0 18px; border-top:1px solid var(--line-2); }
+.ovr:first-child { border-top:0; }
+.ovr b { display:block; font-size:12.5px; font-weight:600; } .ovr small { display:block; font-size:11px; color:var(--muted); }
+.ovr .val { margin-left:auto; display:flex; align-items:center; gap:10px; }
+.ovr .lnk { color:var(--tide-700); font-size:11.5px; font-weight:600; white-space:nowrap; }
+.rows-f { flex:1; display:flex; flex-direction:column; min-height:0; }
+.rows-f > * { flex:1; }
+.md { display:grid; grid-template-columns:1fr 360px; gap:16px; flex:1; min-height:0; }
+.md > div { display:flex; flex-direction:column; gap:16px; min-height:0; }
+.clockc { padding:22px 24px; }
+.clockc .top2 { display:flex; align-items:flex-start; gap:18px; }
+.clockc .now { font-size:40px; font-weight:700; letter-spacing:-.04em; line-height:1; }
+.clockc .now span { font-size:16px; font-weight:600; color:var(--muted); margin-left:4px; letter-spacing:0; }
+.clockc .stat { margin-left:auto; text-align:right; }
+.clockc .stat small { display:block; font-size:11.5px; color:var(--muted); margin-top:5px; }
+.clockc .jobsel { display:flex; align-items:center; gap:10px; margin-top:18px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--subtle); font-size:12.5px; }
+.clockc .jobsel b { font-weight:600; }
+.clockc .jobsel .r { margin-left:auto; }
+.pbtns { display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:10px; margin-top:16px; }
+.pbtn { display:flex; flex-direction:column; gap:3px; padding:14px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.pbtn svg { width:20px; height:20px; color:var(--tide-700); margin-bottom:6px; }
+.pbtn b { font-size:13.5px; font-weight:650; }
+.pbtn small { font-size:11px; color:var(--muted); }
+.pbtn.main { background:var(--tide-700); border-color:var(--tide-700); color:#fff; }
+.pbtn.main svg, .pbtn.main small { color:#CFE9F0; }
+.locl { display:flex; align-items:center; gap:8px; margin-top:14px; font-size:12px; color:var(--text-2); }
+.locl svg { width:15px; height:15px; color:var(--pos-dot); }
+.locl em { font-style:normal; color:var(--muted); }
+.punch { display:flex; align-items:center; gap:12px; padding:0 18px; border-top:1px solid var(--line-2); font-size:12.5px; }
+.punch:first-child { border-top:0; }
+.punch .t { width:72px; font-family:var(--mono); font-size:12px; }
+.punch b { font-weight:600; } .punch small { display:block; font-size:11px; color:var(--muted); }
+.punch .r { margin-left:auto; }
+.wkb { display:flex; align-items:stretch; gap:18px; padding:16px 24px 8px; flex:1; min-height:0; }
+.wkb div { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; }
+.wkb div::before { content:""; flex:1; }
+.wkb .b { width:100%; max-width:56px; max-height:calc(100% - 40px); border-radius:5px 5px 2px 2px; background:var(--tide-100); }
+.wkb .b.t { background:linear-gradient(180deg,var(--lagoon),var(--tide-600)); }
+.wkb .b.plan { background:repeating-linear-gradient(135deg,#F2F7F8 0 4px,#E6EFF1 4px 8px); box-shadow:inset 0 0 0 1.5px var(--tide-200); }
+.wkb small { font-size:11px; color:var(--muted); font-weight:600; }
+.wkb em { font-style:normal; font-size:10.5px; font-family:var(--mono); color:var(--text-2); }
 </style>
 </head>
 <body>
@@ -635,6 +713,9 @@ th.r, td.r { text-align:right; }
 <section class="screen" id="export"></section>
 <section class="screen" id="scheduler"></section>
 <section class="screen" id="kiosk"></section>
+<section class="screen" id="people"></section>
+<section class="screen" id="settings"></section>
+<section class="screen" id="myday"></section>
 
 <script>
 const I = (n, cls = '') => `<svg class="i ${cls}"><use href="#i-${n}"/></svg>`;
@@ -1109,7 +1190,7 @@ function kiosk() {
       <div class="k-meta"><span class="on">Accepting punches</span><span>${I('cloudoff')}Works offline</span></div>
     </div>
     <div class="k-r">
-      <div class="k-steps"><span class="done"><i>${I('check')}</i>Badge scanned</span><em></em><span class="done"><i>${I('check')}</i>Photo taken</span><em></em><span class="now"><i></i>Choose punch</span><span class="later">${I('timer')}Resets in 12 s</span></div>
+      <div class="k-steps"><span class="done"><i>${I('check')}</i>PIN entered</span><em></em><span class="done"><i>${I('check')}</i>Photo taken</span><em></em><span class="now"><i></i>Choose punch</span><span class="later">${I('timer')}Resets in 12 s</span></div>
       <div class="k-who">
         <div class="cam">${face}<span class="scanl"></span><span class="cr a"></span><span class="cr b"></span><span class="cr c"></span><span class="cr d"></span><span class="ok">${I('check')}Photo saved</span></div>
         <div>
@@ -1130,13 +1211,170 @@ function kiosk() {
         <div><small>This week so far</small><b class="num">8.0 h <em>of 40 h planned</em></b><span class="bar" style="margin-top:6px"><i style="width:20%"></i></span></div>
         <div><small>Rest break</small><b>10 min by 11:00 am</b><span>Paid · one per 4 h worked</span></div>
       </div>
-      <div class="k-foot"><span class="btn">${I('scan')}Not you? Scan again</span><span class="btn">${I('hash')}Use PIN instead</span><div class="r">${I('shield')}Punches are tied to this registered clock</div></div>
+      <div class="k-foot"><span class="btn">${I('hash')}Not you? Enter your PIN again</span><div class="r">${I('shield')}Punches are tied to this registered clock</div></div>
     </div>
   </div></div>`;
 }
 
+
+/* ===================== 7. Employees: people with several jobs ===================== */
+function people() {
+  const P = [
+    ['Priya Raman','KR-20377','r',[['Banquet Captain','Seaport Tower · Banquets','Hourly','pos','Active'],['Event Server','Bayview Annex · Banquets','Hourly','pos','Active'],['Front Desk Agent','Seaport Tower · Front desk','Hourly','neu','Ended Oct 2']],1],
+    ['Jonah Whitaker','KR-20502','a',[['Banquet Server','Seaport Tower · Banquets','Hourly','pos','Active'],['Steward','Seaport Tower · Kitchen','Hourly','pos','Active']]],
+    ['Lucía Paredes','KR-20418','l',[['Room Attendant','Seaport Tower · Housekeeping','Hourly','pos','Active'],['Laundry Attendant','Bayview Annex · Laundry','Hourly','pos','Active']]],
+    ['Amara Nwosu','KR-20457','s',[['Room Attendant','Seaport Tower · Housekeeping','Hourly','pos','Active']]],
+    ['Dmitri Volkov','KR-20433','t',[['Houseman','Seaport Tower · Housekeeping','Hourly','pos','Active']]],
+    ['Hana Sato','KR-20461','l',[['Front Desk Agent','Seaport Tower · Front desk','Hourly','pos','Active'],['Night Auditor','Seaport Tower · Front desk','Hourly','neu','Ended Sep 18']]],
+    ['Grace Abernathy','KR-20488','a',[['Housekeeping Supervisor','Seaport Tower · Housekeeping','Salaried','pos','Active']]],
+    ['Mateo Ibarra','KR-20549','g',[['Steward','Bayview Annex · Kitchen','Hourly','pos','Active']]],
+    ['Tomás Reyes','KR-20311','g',[['Banquet Server','Bayview Annex · Banquets','Hourly','neu','Ended Nov 6']]],
+  ];
+  const ini = n => n.split(' ').map(w => w[0]).join('');
+  const rows = P.map(([n, id, av, jobs, open]) => {
+    const [j] = jobs, ended = jobs.filter(x => x[4].startsWith('Ended')).length, extra = jobs.length - 1;
+    const more = extra ? `<span class="more ${open ? 'open' : ''}">+${extra} job${extra > 1 ? 's' : ''}${ended && jobs.length > 2 ? ` · ${ended} ended` : ''}${I('down')}</span>` : '<span style="color:var(--faint);font-size:12px">—</span>';
+    const main = `<tr class="${open ? 'open' : ''}"><td style="padding-left:16px"><div class="emp-c"><span class="av ${av}">${ini(n)}</span><div><b>${n}</b><small><span class="mono">${id}</span></small></div></div></td>
+      <td class="job"><b>${j[0]}</b><small>${j[1]}</small></td><td>${j[2]}</td><td>${more}</td><td><span class="st ${j[3]}">${j[4]}</span></td>
+      <td><div class="acts"><span class="ib">${I('sliders')}</span><span class="ib">${I('shield')}</span></div></td></tr>`;
+    const subs = open ? jobs.slice(1).map(x => `<tr class="sub ${x[4].startsWith('Ended') ? 'end' : ''}"><td></td><td class="job"><b>${x[0]}</b><small>${x[1]}</small></td><td>${x[2]}</td><td></td><td><span class="st ${x[3]}">${x[4]}</span></td><td></td></tr>`).join('') : '';
+    return main + subs;
+  }).join('');
+  const body = `
+  <div class="phd">
+    <div><p class="eyebrow">Harborline Hospitality · 2 sites · 64 people</p><h1>People</h1></div>
+    <div class="r"><span class="btn">${I('download')}Export</span><span class="btn p">${I('plus')}Add employee</span></div>
+  </div>
+  <div class="card wk">
+    <div class="wk-tools">
+      <div class="seg"><span class="on">Everyone <em>64</em></span><span>Several jobs <em>9</em></span><span>Ended <em>4</em></span></div>
+      <span class="field ph" style="width:240px">${I('search')}Name, ID or job</span>
+      <div class="r"><span class="field" style="width:168px">${I('building')}All sites<span class="cv">${I('down')}</span></span></div>
+    </div>
+    <table class="pp"><thead><tr><th style="width:250px;padding-left:16px">Employee</th><th>Job · site · department</th><th style="width:120px">Pay type</th><th style="width:170px">Other jobs</th><th style="width:150px">Status</th><th style="width:84px"></th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="wk-foot"><span>One row per person · each job keeps its own pay type and status · ended jobs go last</span><div class="r">1–9 of 64 <span class="ib b" style="width:28px;height:28px">${I('left')}</span><span class="ib b" style="width:28px;height:28px">${I('right')}</span></div></div>
+  </div>`;
+  return shell('people', `<span>Workforce</span>${I('right')}<b>People</b>`, scope('Harborline Hospitality', 'Nov 23 – 29, 2026'), body);
+}
+
+/* ===================== 8. Clock settings: one switch, inherited ===================== */
+function settings() {
+  const body = `
+  <div class="phd">
+    <div><p class="eyebrow">Harborline Hospitality · Settings</p><h1>Clock settings</h1></div>
+    <div class="r"><div class="seg"><span>Company</span><span class="on">Clock settings</span><span>Pay rules</span></div></div>
+  </div>
+  <div class="setg">
+    <div>
+      <div class="card">
+        <div class="card-h"><span class="chip">${I('tablet')}</span><div><h3>Where people clock in</h3><span class="sub">For every site of this client, unless a site or a person changes it</span></div><div class="r"><span class="btn sm">${I('pencil')}Edit</span></div></div>
+        <div class="srow"><div class="tx"><b>Site clock with PIN</b><p>The registered clock at each site. People type their PIN and a photo is saved with the punch.</p></div><div class="ctl"><span class="tag pos">Always on</span></div></div>
+        <div class="srow"><div class="tx"><b>Web and phone clock-in</b><p>Adds Clock in, lunch, break and Clock out to the person’s My day page. Off unless you turn it on here, on a site or for one person.</p></div><div class="ctl">Off<span class="toggle"></span></div></div>
+        <div class="srow"><div class="tx"><b>Location on web punches</b><p>Saved when the person allows it in the browser. If not, the punch is still saved, without one.</p></div><div class="ctl"><span class="tag neu">${I('pin')}When allowed</span></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span class="chip amber">${I('timer')}</span><div><h3>Shift rules</h3><span class="sub">Used on the site clock and on My day</span></div></div>
+        <div class="srow"><div class="tx"><b>Hours one shift can last</b><p>If someone clocks in while a shift from an earlier day is still open within this limit, Kairo asks: “Clock out or start a new shift?”</p></div><div class="ctl"><div class="stepper"><span>−</span><b>16 h</b><span>+</span></div></div></div>
+        <div class="srow"><div class="tx"><b>Approve and lock</b><p>Per site. With All sites picked, Approve and Lock ask for the site first.</p></div><div class="ctl"><span class="tag tide">Per site</span></div></div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <div class="card-h"><h3>Changes</h3><span class="sub">Newest first</span></div>
+        <div class="rows-f">
+          <div class="ovr"><span class="av n">MO</span><div><b>Web and phone clock-in turned on for Lucía Paredes</b><small>Maya Okafor · Nov 30, 4:12 pm · works two sites</small></div><div class="val"><span class="tag neu">Person</span></div></div>
+          <div class="ovr"><span class="av n">MO</span><div><b>Bayview Annex turned web and phone clock-in on</b><small>Maya Okafor · Nov 18, 9:40 am · no wall clock yet</small></div><div class="val"><span class="tag neu">Site</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-h"><div><h3>How Kairo decides</h3><span class="sub">The closest level that has its own value wins</span></div></div>
+        <div class="ladder">
+          <div class="lv"><span class="n">1</span><div><b>Job</b><small>Room Attendant · Seaport Tower</small></div><span class="val tag neu">No value</span></div>
+          <div class="lv win"><span class="n">2</span><div><b>Person</b><small>Lucía Paredes</small></div><span class="val tag pos">On</span></div>
+          <div class="lv"><span class="n">3</span><div><b>Site</b><small>Seaport Tower</small></div><span class="val tag neu">Follows client</span></div>
+          <div class="lv"><span class="n">4</span><div><b>Client</b><small>Harborline Hospitality</small></div><span class="val tag neu">Off</span></div>
+          <div class="lv"><span class="n">5</span><div><b>Kairo default</b><small>For every client</small></div><span class="val tag neu">Off</span></div>
+        </div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <div class="card-h"><div><h3>Not following the client</h3><span class="sub">Web and phone clock-in</span></div></div>
+        <div class="rows-f">
+          <div class="ovr"><span class="chip neu">${I('building')}</span><div><b>Bayview Annex</b><small>Site · On</small></div><div class="val"><span class="lnk">Use client setting</span></div></div>
+          <div class="ovr"><span class="av l">LP</span><div><b>Lucía Paredes</b><small>Person · On</small></div><div class="val"><span class="lnk">Use site setting</span></div></div>
+          <div class="ovr"><span class="av a">JW</span><div><b>Jonah Whitaker</b><small>Person · Off at Bayview Annex</small></div><div class="val"><span class="lnk">Use site setting</span></div></div>
+          <div class="ovr"><span class="av a">GA</span><div><b>Grace Abernathy</b><small>Person · On · supervises both sites</small></div><div class="val"><span class="lnk">Use site setting</span></div></div>
+          <div class="ovr"><span class="av t">KM</span><div><b>Kofi Mensah</b><small>Person · On · works events off site</small></div><div class="val"><span class="lnk">Use site setting</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  return shell('clients', `<span>Workforce</span>${I('right')}<span>Clients</span>${I('right')}<b>Harborline Hospitality</b>`, scope('Harborline Hospitality', 'Nov 23 – 29, 2026'), body);
+}
+
+/* ===================== 9. My day: the web clock ===================== */
+function myday() {
+  const nav = (k, ic, label, act) => `<a class="${k === act ? 'on' : ''}">${I(ic)}${label}</a>`;
+  const side = `<aside class="side">
+    <div class="brand">${MARK(30)}<b>kairo</b></div>
+    <div class="tenant-sw"><i>HH</i><div><b>Harborline Hospitality</b><small>2 jobs · 2 sites</small></div>${I('updown')}</div>
+    <div class="nav-g">Me</div>
+    <nav class="nav">${nav('day','clock','My day','day')}${nav('hours','clip','My hours','day')}${nav('sched','calclock','My schedule','day')}${nav('off','cal','Time off','day')}${nav('profile','users','Profile','day')}</nav>
+    <div class="grow"></div>
+    <div class="me"><span class="av l">LP</span><div><b>Lucía Paredes</b><small>Room Attendant</small></div>${I('sliders')}</div>
+  </aside>`;
+  const days = [['Mon',8.0],['Tue',4.7,1,8],['Wed',0,0,8],['Thu',0,0,8],['Fri',0],['Sat',0,0,8],['Sun',0]];
+  const body = `
+  <div class="phd">
+    <div><p class="eyebrow">Tuesday, December 1 · Week of Nov 30</p><h1>My day</h1></div>
+    <div class="r"><span class="tag pos">${I('check')}Web and phone clock-in on for you</span></div>
+  </div>
+  <div class="md">
+    <div>
+      <div class="card clockc">
+        <div class="top2">
+          <div><p class="eyebrow" style="margin-bottom:8px">Right now</p><div class="now num">11:42<span>am</span></div></div>
+          <div class="stat"><span class="st pos" style="font-size:13px">Working · 4 h 44 min</span><small>Clocked in 6:58 am on the Seaport Tower clock, with your PIN</small></div>
+        </div>
+        <div class="jobsel">${I('clip')}<span>Clocked in for <b>Room Attendant · Seaport Tower</b></span><span class="r" style="color:var(--muted);font-size:12px">Job 1 of 2</span></div>
+        <div class="pbtns">
+          <div class="pbtn main">${I('utensils')}<b>Start lunch</b><small>Due by 11:58 am</small></div>
+          <div class="pbtn">${I('coffee')}<b>Start break</b><small>10 min, paid</small></div>
+          <div class="pbtn">${I('swap')}<b>Change job</b><small>To Laundry Attendant</small></div>
+          <div class="pbtn">${I('logout')}<b>Clock out</b><small>Shift ends 3:30 pm</small></div>
+        </div>
+        <div class="locl">${I('pin')}<span>Your location is saved with each punch from here <em>· you allowed it in this browser</em></span></div>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <div class="card-h"><h3>This week</h3><span class="sub">12.7 of 40 h planned</span><div class="r"><div class="legend"><span style="--c:var(--tide-100)">Worked</span><span style="--c:var(--lagoon)">Today</span><span style="--c:#DCE8EB">Planned</span></div><span class="pill out">My hours${I('arrow')}</span></div></div>
+        <div class="wkb">${days.map(d => `<div><em>${d[1] ? fmt(d[1]) + ' h' : d[3] ? '8.0 h plan' : 'Off'}</em><span class="b ${d[2] ? 't' : ''} ${!d[1] && d[3] ? 'plan' : ''}" style="height:${d[1] || d[3] ? (d[1] || d[3]) / 8 * 100 : 3}%${d[2] ? `;box-shadow:inset 0 0 0 1.5px var(--tide-200);background:linear-gradient(180deg,transparent ${(1 - d[1] / d[3]) * 100}%,var(--lagoon) ${(1 - d[1] / d[3]) * 100}%,var(--tide-600))` : ''}"></span><small>${d[0]}${d[0] === 'Sat' ? ' · Laundry' : ''}</small></div>`).join('')}</div>
+        <div style="padding:4px 18px 16px"><div class="kv"><span>Worked · 5 shifts planned</span><b class="num">12.7 / 40.0 h</b></div><div class="bar" style="margin-top:8px"><i style="width:31.75%"></i></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column">
+        <div class="card-h"><h3>Today</h3><span class="sub">Seaport Tower · Housekeeping</span></div>
+        <div class="rows-f">
+          <div class="punch"><span class="t">6:58 am</span><div><b>Clock in</b><small>Lobby clock 2 · PIN · photo</small></div><span class="r tag neu">Site clock</span></div>
+          <div class="punch"><span class="t">9:30 am</span><div><b>Start break</b><small>Lobby clock 2 · PIN</small></div><span class="r tag neu">Site clock</span></div>
+          <div class="punch"><span class="t">9:40 am</span><div><b>End break</b><small>Floor 9 · My day</small></div><span class="r tag tide">${I('pin')}Web</span></div>
+          <div class="punch" style="background:var(--tide-50)"><span class="t" style="color:var(--tide-700);font-weight:600">11:42 am</span><div><b>Now</b><small>Working · 4 h 44 min</small></div><span class="r st pos">Working</span></div>
+          <div class="punch"><span class="t" style="color:var(--faint)">11:58 am</span><div><b style="color:var(--muted)">Lunch due</b><small>By the end of hour 5</small></div><span class="r st pend">Reminder</span></div>
+          <div class="punch"><span class="t" style="color:var(--faint)">3:30 pm</span><div><b style="color:var(--muted)">Shift ends</b><small>Here or on the site clock</small></div><span class="r st neu">Planned</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Your jobs</h3><span class="sub">Each with its own pay</span></div>
+        <div class="ovr" style="min-height:58px"><span class="chip">${I('building')}</span><div><b>Room Attendant</b><small>Seaport Tower · Housekeeping</small></div><div class="val"><span class="tag pos">Now</span></div></div>
+        <div class="ovr" style="min-height:58px"><span class="chip neu">${I('building')}</span><div><b>Laundry Attendant</b><small>Bayview Annex · Laundry</small></div><div class="val"><span class="tag neu">Sat</span></div></div>
+      </div>
+      <div class="card" style="padding:14px 18px;display:flex;gap:10px;font-size:12px;color:var(--text-2)">${I('info')}<span>To fix a punch or ask for one, open the day in <b>My hours</b>. Your manager reviews it.</span></div>
+    </div>
+  </div>`;
+  return side + `<div class="main"><header class="top"><div class="crumbs"><b>My day</b></div><div class="sp"></div><span class="ib">${I('help')}</span><span class="ib">${I('bell')}</span></header><div class="page">${body}</div></div>`;
+}
+
 const id = new URLSearchParams(location.search).get('s') || 'dashboard';
-const R = { dashboard, week, timecard, export: exportScreen, scheduler, kiosk };
+const R = { dashboard, week, timecard, export: exportScreen, scheduler, kiosk, people, settings, myday };
 const el = document.getElementById(id) || document.getElementById('dashboard');
 el.innerHTML = (R[el.id] || dashboard)();
 el.classList.add('on');

@@ -9,6 +9,7 @@ Each folder renders one app; pass `?s=<screen-id>` to show a screen
 | certa-app | Certa Admin | dashboard, applications, detail, templates, visits, roles, platform, client, supervisor, login, states |
 | relay-app | Relay | manage, status, detail, company, system, training, candidate, account, calls |
 | meralis-app | Meralis | dashboard, requests, deposit, esign, roles, payroll, address, ended, celebrate |
+| kairo-app | Kairo | dashboard, week, timecard, export, scheduler, kiosk (1180×820), people, settings, myday |
 | spark-app | Spark | teacher, explore, messages, opps, trials, onboard |
 | haven-app | Haven | agent, member, listing, onboard, admin, brand |
 | ds-app | Foundry | themes, tokens, scales, contrast, rules, process |
