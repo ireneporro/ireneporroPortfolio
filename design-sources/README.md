@@ -16,6 +16,8 @@ Each folder renders one app; pass `?s=<screen-id>` to show a screen
 | ds1-app | Design System 1.0 | colors, type, buttons, forms, feedback, nav, data |
 | brand-app | Brand & visual work | identity, system |
 
+TalentHub (`assets/talenthub/`) has no recreation here: its screens are captured from the original coded prototype, with every name swapped for an invented one at capture time. The capture script stays outside this repo on purpose, because its swap list names the real products.
+
 `tools/` has the Puppeteer scripts that capture the screens at 2x as WebP
 (`npm install puppeteer-core`, uses the local Chrome). Paths inside them point to
 the original working folder and may need adjusting.
