@@ -22,4 +22,16 @@ TalentHub (`assets/talenthub/`) and HRLat (`assets/hrlat/`) have no recreation h
 (`npm install puppeteer-core`, uses the local Chrome). Paths inside them point to
 the original working folder and may need adjusting.
 
+## Portfolio PDF
+
+`pdf/portfolio.html` is the print source for the curated portfolio PDF (16 pages, 1440 × 900). Open it in a
+browser through a local server to preview. Build it with:
+
+    python3 design-sources/tools/build_portfolio_pdf.py
+
+It shrinks the images into a temporary folder and prints the page with headless Chrome into
+`assets/Irene_Porro_Portfolio.pdf` (needs Pillow and Google Chrome). Copy comes from the case pages; keep the
+same rule as the site: portfolio names and invented data only. The resume PDF is printed the same way from
+`cv/resume-print.html`.
+
 This folder is excluded from the Vercel deploy via `.vercelignore`.

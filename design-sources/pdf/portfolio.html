@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Irene Porro — Portfolio</title>
+<!-- Print source for the portfolio PDF. Open it in a browser to preview, build it with:
+     python3 design-sources/tools/build_portfolio_pdf.py
+     Pages are 1440 × 900 (16:10). Copy comes from the case pages; product names and data are the portfolio's invented ones. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1440px 900px; margin: 0; }
+  :root {
+    --paper: #f6f4f0; --card: #fff; --line: #e4e0d8; --ink: #15171c; --body: #3d414b; --muted: #6a6f7b;
+    --pad-x: 64px; --pad-top: 56px; --pad-bottom: 76px; --gap: 24px; --radius: 14px;
+    --shadow: 0 1px 2px rgba(21, 23, 28, .05), 0 8px 24px -12px rgba(21, 23, 28, .18);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #d9d6cf; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  p, h1, h2, h3, h4, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+
+  .page { position: relative; width: 1440px; height: 900px; overflow: hidden; margin: 0 auto 24px; padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    display: flex; flex-direction: column; background: var(--paper); break-after: page; }
+  .page:last-child { break-after: auto; }
+  @media print { html, body { background: none; } .page { margin: 0; } }
+  .foot { position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: 30px; display: flex; justify-content: space-between; align-items: center;
+    color: var(--muted); font-size: 11.5px; letter-spacing: .01em; }
+  .foot b { color: var(--ink); font-weight: 600; }
+  .foot .num { font-variant-numeric: tabular-nums; }
+
+  .eyebrow { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--a); color: #fff; font-size: 16px; font-weight: 700; }
+  .brand b { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  
+  .chip { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--body); font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .chip.live { color: var(--a); box-shadow: inset 0 0 0 1px currentColor; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .shot { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow), 0 0 0 1px var(--line); }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+  .shot.board { background: #f4f5f7; }
+  .shot.board img { object-fit: contain; object-position: center; }
+
+  h1.tag { font-size: 44px; line-height: 1.06; font-weight: 700; letter-spacing: -.035em; }
+  .lead { color: var(--body); font-size: 16px; line-height: 1.6; }
+  .label { margin-bottom: 8px; color: var(--a, var(--ink)); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .card { padding: 22px 24px; border-radius: var(--radius); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .card p { color: var(--body); font-size: 14px; line-height: 1.55; }
+  .link { color: var(--a, var(--ink)); font-size: 13.5px; font-weight: 600; }
+
+  /* ---------- cover ---------- */
+  .cover { display: grid; grid-template-columns: 548px 1fr; gap: 48px; height: 100%; }
+  .cover-copy { display: flex; flex-direction: column; }
+  .cover-copy .who { margin-top: 20px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .cover-copy .who span { display: block; margin-top: 4px; color: var(--muted); font-size: 15px; font-weight: 500; }
+  .cover-copy h1 { margin-top: 56px; font-size: 58px; line-height: 1.03; font-weight: 700; letter-spacing: -.045em; }
+  .cover-copy .lead { margin-top: 24px; max-width: 500px; }
+  .cover-copy .contact { margin-top: auto; display: grid; gap: 6px; font-size: 14px; color: var(--body); }
+  .cover-copy .contact b { color: var(--ink); font-weight: 600; }
+  .mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 16px; }
+  .mosaic .shot { border-radius: 12px; }
+  .mosaic figure { position: relative; margin: 0; }
+  .mosaic figure .shot { height: 100%; }
+  .mosaic figcaption { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px 0 6px; border-radius: 99px;
+    background: rgba(255, 255, 255, .94); box-shadow: 0 0 0 1px var(--line); font-size: 12px; font-weight: 600; }
+  .mosaic figcaption i { width: 14px; height: 14px; border-radius: 4px; background: var(--a); }
+
+  /* ---------- about ---------- */
+  .about { display: grid; grid-template-columns: 1fr 470px; grid-template-rows: 1fr auto; gap: var(--gap) 56px; height: 100%; }
+  .about-copy h2 { margin-top: 14px; font-size: 40px; line-height: 1.08; font-weight: 700; letter-spacing: -.035em; }
+  .about-copy .lead { margin-top: 18px; }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+  .ways .card { padding: 18px 20px; }
+  .ways h3 { margin-bottom: 6px; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .ways p { font-size: 13.5px; }
+  .about-copy { display: flex; flex-direction: column; }
+  .exp { margin-top: auto; }
+  .exp ul { margin-top: 12px; border-top: 1px solid var(--line); }
+  .exp li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .exp li span { color: var(--muted); font-variant-numeric: tabular-nums; } .exp li b { font-weight: 600; } .exp li em { color: var(--body); font-style: normal; }
+  .toc { display: flex; flex-direction: column; }
+  .toc ol { flex: 1; display: flex; flex-direction: column; margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .toc li { flex: 1; display: flex; } .toc li a { flex: 1; }
+  .toc li a { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .toc li span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .toc li b { font-size: 15px; font-weight: 600; } .toc li b small { margin-left: 8px; color: var(--muted); font-size: 13.5px; font-weight: 400; }
+  .toc .note { margin-top: 16px; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+  .nums { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); border-radius: var(--radius); background: var(--ink); color: #fff; }
+  .nums div { padding: 20px 24px; } .nums div + div { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .12); }
+  .nums b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.03em; }
+  .nums span { display: block; margin-top: 4px; color: rgba(255, 255, 255, .72); font-size: 13px; line-height: 1.4; }
+
+  /* ---------- case intro ---------- */
+  .intro { display: grid; grid-template-columns: 436px 1fr; grid-template-rows: auto 1fr; gap: var(--gap) 40px; height: 100%; }
+  .intro-copy { display: flex; flex-direction: column; }
+  .intro-copy .eyebrow { margin-bottom: 18px; }
+  .intro-copy h1 { margin-top: 26px; }
+  .intro-copy .lead { margin-top: 18px; }
+  .intro-copy .bottom { margin-top: auto; display: grid; gap: 14px; }
+  .intro .shot { aspect-ratio: 16 / 10; }
+  .band .card p { font-size: 15px; }
+  .band { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+
+  /* ---------- decisions ---------- */
+  .dhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 28px; }
+  .dhead h2 { margin-top: 10px; max-width: 860px; font-size: 36px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; }
+  .decs { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); min-height: 0; }
+  .dec { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .dec .shot { aspect-ratio: 16 / 10; flex: none; border-radius: 0; box-shadow: 0 1px 0 var(--line); }
+  .dec .txt { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 20px 24px 22px; }
+  .dec h3 { font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+  .dec p { color: var(--body); font-size: 14.5px; line-height: 1.55; }
+  .dec p.last { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+  .dec p.why { color: var(--muted); }
+  .dec p b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- single-page case ---------- */
+  .solo { display: grid; grid-template-columns: 400px 1fr; grid-template-rows: auto 1fr; gap: var(--gap) 40px; height: 100%; }
+  .solo-copy { grid-row: 1 / -1; display: flex; flex-direction: column; }
+  .solo-copy .eyebrow { margin-bottom: 18px; }
+  .solo-copy h1 { margin-top: 24px; font-size: 40px; }
+  .solo-copy .lead { margin-top: 16px; font-size: 15px; }
+  .solo-copy dl { margin: 24px 0 0; display: grid; gap: 14px; }
+  .solo-copy .bottom { margin-top: auto; display: grid; gap: 14px; }
+  .solo-copy dt { color: var(--a); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .solo-copy dd { margin: 4px 0 0; color: var(--body); font-size: 13.5px; line-height: 1.55; }
+  .solo .shot { aspect-ratio: 16 / 10; }
+  .minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .minis .card { padding: 20px 22px; }
+  .minis h3 { margin-bottom: 6px; font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+  .minis p { font-size: 14px; }
+
+  /* ---------- more work ---------- */
+  .tiles { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: var(--gap); }
+  .tile { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .tile .shot { aspect-ratio: 16 / 10; flex: none; border-radius: 0; box-shadow: 0 1px 0 var(--line); }
+  .tile .shot.phone { background: #eef0f4; }
+  .tile .shot.phone img { position: absolute; inset: 14px 0; width: 100%; height: calc(100% - 28px); object-fit: contain; object-position: center; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .22)); }
+  .tile .txt { padding: 16px 18px 18px; }
+  .tile h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
+  .tile p { margin-top: 6px; color: var(--body); font-size: 13px; line-height: 1.5; }
+
+  /* ---------- contact ---------- */
+  .contact-page { display: grid; grid-template-columns: 1fr 600px; gap: 56px; height: 100%; }
+  .contact-page .left { display: flex; flex-direction: column; }
+  .contact-page h1 { margin-top: 18px; font-size: 96px; line-height: .98; font-weight: 700; letter-spacing: -.05em; }
+  .contact-page .lead { margin-top: 24px; max-width: 560px; font-size: 18px; }
+  .rows { margin-top: auto; border-top: 1px solid var(--line); }
+  .rows a { display: grid; grid-template-columns: 120px 1fr; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .rows span { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .rows b { font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding: 0 40px; border-radius: var(--radius); background: #ebe7e0; }
+  .phones figure { margin: 0; }
+  .phones img { display: block; width: 100%; border-radius: 26px; box-shadow: 0 0 0 1px rgba(21, 23, 28, .08), 0 18px 40px -18px rgba(21, 23, 28, .45); }
+  .phones figcaption { margin-top: 14px; color: var(--muted); font-size: 12.5px; font-weight: 500; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- 01 cover -->
+<section class="page">
+  <div class="cover">
+    <div class="cover-copy">
+      <p class="eyebrow">Portfolio · 2026</p>
+      <p class="who">Irene Porro<span>Senior Design Engineer &amp; Product Designer</span></p>
+      <h1>I design complex B2B products and build them in code.</h1>
+      <p class="lead">5+ years in B2B SaaS: products with many roles, dense workflows and requirements that keep moving. I untangle the logic, craft the interface down to the motion and build it in code, so teams can test real behavior, not just screens.</p>
+      <div class="contact">
+        <a href="mailto:ireneporro6@gmail.com"><b>ireneporro6@gmail.com</b></a>
+        <a href="https://www.ireneporro.com">ireneporro.com · Spain, EU</a>
+      </div>
+    </div>
+    <div class="mosaic">
+      <figure style="--a:#8549D8"><div class="shot"><img src="../../assets/meralis/v2/dashboard.webp" alt="" /></div><figcaption><i></i>Meralis</figcaption></figure>
+      <figure style="--a:#0277B6"><div class="shot"><img src="../../assets/relay/detail.webp" alt="" /></div><figcaption><i></i>Relay</figcaption></figure>
+      <figure style="--a:#0B5E73"><div class="shot"><img src="../../assets/kairo/week.png" alt="" /></div><figcaption><i></i>Kairo</figcaption></figure>
+      <figure style="--a:#15171c"><div class="shot board"><img src="../../assets/foundry/themes4.png" alt="" /></div><figcaption><i></i>Foundry</figcaption></figure>
+      <figure style="--a:#3f6e2e"><div class="shot"><img src="../../assets/certa/applications.webp" alt="" /></div><figcaption><i></i>Certa</figcaption></figure>
+      <figure style="--a:#2d6a4f"><div class="shot"><img src="../../assets/talenthub/search.webp" alt="" /></div><figcaption><i></i>TalentHub</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02 about + contents -->
+<section class="page">
+  <div class="about">
+    <div class="about-copy">
+      <p class="eyebrow">About</p>
+      <h2>Hi, I’m Irene. I make complicated products feel simple.</h2>
+      <p class="lead">Senior design engineer and product designer. I have shipped four enterprise products, two of them after years stuck in development, built a shared design system that now serves four connected products, and written functional UI code that engineering teams integrate. I care about UI and motion as much as UX, and I check my own work in the browser, at every size.</p>
+      <div class="ways">
+        <div class="card"><h3>Rules before screens</h3><p>Who owns it, how it ends and who can see what, written down and approved before the first screen.</p></div>
+        <div class="card"><h3>Prototypes in code</h3><p>Clickable prototypes with real states, so the team decides in the product, not in a document.</p></div>
+        <div class="card"><h3>One shared system</h3><p>Tokens, components and written rules that developers and AI coding tools follow the same way I do.</p></div>
+      </div>
+      <div class="exp">
+        <p class="eyebrow">Experience</p>
+        <ul>
+          <li><span>2024 – now</span><p><b>Senior Design Engineer &amp; Product Designer</b> <em>· B2B SaaS, four products</em></p></li>
+          <li><span>2023 – now</span><p><b>Independent Product Designer</b> <em>· SaaS, web and mobile projects</em></p></li>
+          <li><span>2023 – 2026</span><p><b>UX/UI Design Mentor</b> <em>· 300+ students across 5 cohorts</em></p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="toc">
+      <p class="eyebrow">Inside</p>
+      <ol>
+        <li><a href="https://www.ireneporro.com/case-meralis.html"><span>01</span><b>Meralis<small>HR &amp; payroll</small></b><span>p. 3</span></a></li>
+        <li><a href="https://www.ireneporro.com/case-relay.html"><span>02</span><b>Relay<small>Staffing marketplace</small></b><span>p. 5</span></a></li>
+        <li><a href="https://www.ireneporro.com/case-kairo.html"><span>03</span><b>Kairo<small>Time &amp; attendance</small></b><span>p. 7</span></a></li>
+        <li><a href="https://www.ireneporro.com/case-foundry.html"><span>04</span><b>Foundry<small>Design system</small></b><span>p. 9</span></a></li>
+        <li><a href="https://www.ireneporro.com/case-certa.html"><span>05</span><b>Certa<small>Certification platform</small></b><span>p. 11</span></a></li>
+        <li><a href="https://www.ireneporro.com/case-talenthub.html"><span>06</span><b>TalentHub<small>Job board</small></b><span>p. 13</span></a></li>
+        <li><a href="https://www.ireneporro.com/case-hrlat.html"><span>07</span><b>HRLat<small>My own people hub</small></b><span>p. 14</span></a></li>
+        <li><a href="https://www.ireneporro.com/more-work.html"><span>08</span><b>More work<small>Websites, brand, concepts</small></b><span>p. 15</span></a></li>
+      </ol>
+      <p class="note">Product names are portfolio names for real products. Screens are reconstructions or captures with invented companies, people and data. Full case studies and live prototypes are on ireneporro.com.</p>
+    </div>
+    <div class="nums">
+      <div><b>5+</b><span>years in B2B SaaS</span></div>
+      <div><b>4</b><span>enterprise products shipped</span></div>
+      <div><b>54</b><span>components in the shared design system</span></div>
+      <div><b>200–300</b><span>people using the live products</span></div>
+      <div><b>300+</b><span>UX/UI students mentored</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Meralis -->
+<section class="page" style="--a:#8549D8">
+  <div class="intro">
+    <div class="intro-copy">
+      <p class="eyebrow">01 · Enterprise SaaS · HR &amp; payroll</p>
+      <div class="brand"><span class="mark">M</span><b>Meralis</b></div>
+      <h1 class="tag">HR and payroll for nine roles that share one employee record.</h1>
+      <p class="lead">Meralis runs HR for people who are already hired: their records, requests, documents and pay. I designed the product logic and interfaces so every role has a clear scope and every approval has a visible consequence.</p>
+      <div class="bottom">
+        <div class="chips"><span class="chip live">Live product</span><span class="chip">Product strategy</span><span class="chip">Interaction design</span><span class="chip">Design systems</span></div>
+        <a class="link" href="https://www.ireneporro.com/case-meralis.html">Full case: ireneporro.com/case-meralis ↗</a>
+      </div>
+    </div>
+    <div class="shot"><img src="../../assets/meralis/v2/dashboard.webp" alt="Meralis HR dashboard" /></div>
+    <div class="band">
+      <div class="card"><p class="label">Problem</p><p>HR and payroll software for nine roles, with access, approvals and documents scattered across separate screens.</p></div>
+      <div class="card"><p class="label">My role</p><p>Only designer and design lead: I define the product model and flows, take them to leadership for approval, and hand off the interface, the design system and the code.</p></div>
+      <div class="card"><p class="label">Result</p><p>Launched after four years stuck in development. Used by around 200–300 people across 10+ client companies, and weekly trainings are no longer needed (an estimated ~80% gain in workflow efficiency).</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" style="--a:#8549D8">
+  <div class="dhead"><div><p class="eyebrow">Meralis · Key decisions</p><h2>Designing what happens when the stakes are higher.</h2></div></div>
+  <div class="decs">
+    <article class="dec"><div class="shot"><img src="../../assets/meralis/v2/requests.webp" alt="Requests hub" /></div><div class="txt">
+      <p class="label">01 · Requests hub</p><h3>Three approval queues, brought together.</h3>
+      <p class="why">Time off, compensation and direct deposit each had their own approval screen, and managers saw empty lists where they had work to do.</p>
+      <p><b>Decision:</b> one hub with a tab per request type, oldest first, with the reviewer on every row. A missing tab means “not yours to review”.</p>
+      <p class="last"><b>Why it matters:</b> scope comes from the person’s assignments, so the dashboard card and the hub always agree.</p></div></article>
+    <article class="dec"><div class="shot"><img src="../../assets/meralis/v2/deposit.webp" alt="Direct deposit review" /></div><div class="txt">
+      <p class="label">02 · Banking approvals</p><h3>Keep payroll moving while a change is reviewed.</h3>
+      <p class="why">A bank change needs a review screen that explains what is active, what is requested and what to check.</p>
+      <p><b>Decision:</b> current and requested accounts side by side. The verified method stays active during review, and a rejection needs a reason.</p>
+      <p class="last"><b>Trade-off:</b> OCR and match confidence help the reviewer check the proof, but approval stays a human decision.</p></div></article>
+    <article class="dec"><div class="shot"><img src="../../assets/meralis/v2/esign.webp" alt="Assignment-aware eSign" /></div><div class="txt">
+      <p class="label">03 · Assignment-aware eSign</p><h3>The right document for the right assignment.</h3>
+      <p class="why">One employee can work across several sites, and a signature tied only to the person loses its work context.</p>
+      <p><b>Decision:</b> templates can be assignment-aware, and “Everyone” is blocked when a template needs one.</p>
+      <p class="last"><b>Why it matters:</b> people and requests are counted apart, so 46 employees producing 51 requests reads as expected.</p></div></article>
+  </div>
+</section>
+
+<!-- 05 Relay -->
+<section class="page" style="--a:#0277B6">
+  <div class="intro">
+    <div class="intro-copy">
+      <p class="eyebrow">02 · B2B SaaS · Staffing marketplace</p>
+      <div class="brand"><span class="mark">R</span><b>Relay</b></div>
+      <h1 class="tag">How a staffing order moves between companies, MSPs and agencies.</h1>
+      <p class="lead">Relay connects companies that need workers with the MSPs and agency branches that find them. I design how an order moves through that chain: who owns it, how urgency shows, how it ends, and what each side is allowed to see.</p>
+      <div class="bottom">
+        <div class="chips"><span class="chip live">Live product</span><span class="chip">Workflow rules</span><span class="chip">Design system</span><span class="chip">Onboarding</span></div>
+        <a class="link" href="https://www.ireneporro.com/case-relay.html">Full case: ireneporro.com/case-relay ↗</a>
+      </div>
+    </div>
+    <div class="shot"><img src="../../assets/relay/detail.webp" alt="Relay job order detail" /></div>
+    <div class="band">
+      <div class="card"><p class="label">Problem</p><p>A staffing order passes through companies, MSPs and agency branches, and nobody was sure who owned it or how it ended.</p></div>
+      <div class="card"><p class="label">My role</p><p>Only designer and design lead for the whole product: order rules, interface, design system, prototypes, QA audits and user training, across 150+ routes and five role types.</p></div>
+      <div class="card"><p class="label">Result</p><p>Launched after about five years in development. Used by around 200–300 people, who learned it through the training site I designed and built.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" style="--a:#0277B6">
+  <div class="dhead"><div><p class="eyebrow">Relay · Key decisions</p><h2>Decisions about the order, from request to fill.</h2></div></div>
+  <div class="decs">
+    <article class="dec"><div class="shot"><img src="../../assets/relay/manage.webp" alt="Open orders" /></div><div class="txt">
+      <p class="label">01 · Urgency</p><h3>Urgency without a wall of red cards.</h3>
+      <p class="why">Orders auto-close at their start date. Recruiters need to see risk early, but a grid full of red stops meaning anything.</p>
+      <p><b>Decision:</b> three calm steps: amber under 48 hours, a note under 24, red only in the last 12, always with the next action. Only unfilled orders escalate.</p>
+      <p class="last"><b>Why it matters:</b> orders closing soon are grouped and sorted first, so the most urgent work is always on top.</p></div></article>
+    <article class="dec"><div class="shot"><img src="../../assets/relay/status.webp" alt="Closed orders" /></div><div class="txt">
+      <p class="label">02 · Outcomes</p><h3>Real outcomes instead of “Deleted”.</h3>
+      <p class="why">The old “Deleted” tab mixed failed orders, cancellations and mistakes, and implied the history was gone.</p>
+      <p><b>Decision:</b> Pending, Open, Closed and Voided. A closed order shows what happened apart from how it closed. Nothing is deleted; voiding needs a reason.</p>
+      <p class="last"><b>Why it matters:</b> reports can now tell a hard-to-fill order apart from a data-entry mistake.</p></div></article>
+    <article class="dec"><div class="shot"><img src="../../assets/relay/candidate.webp" alt="Candidate profile" /></div><div class="txt">
+      <p class="label">03 · One profile</p><h3>One candidate profile for every role.</h3>
+      <p class="why">Each role opened its own copy of the page, and what a recruiter needed before a call was spread over twelve tabs.</p>
+      <p><b>Decision:</b> one shared profile with assignment, pay and bill rate in the header and an Overview that links to every section. Nothing was removed.</p>
+      <p class="last"><b>Why it matters:</b> every role sees the same profile, so a change is designed once and reaches everyone.</p></div></article>
+  </div>
+</section>
+
+<!-- 07 Kairo -->
+<section class="page" style="--a:#0B5E73">
+  <div class="intro">
+    <div class="intro-copy">
+      <p class="eyebrow">03 · Product redesign · Time &amp; attendance</p>
+      <div class="brand"><span class="mark">K</span><b>Kairo</b></div>
+      <h1 class="tag">Clock-ins become hours payroll can pay.</h1>
+      <p class="lead">Kairo is a time and attendance platform for staffing and hospitality operators. I rebuilt today’s product as a working prototype, then started the redesign on Foundry, the shared design system.</p>
+      <div class="bottom">
+        <div class="chips"><span class="chip live">In progress</span><span class="chip">Enterprise workflows</span><span class="chip">Design engineering</span></div>
+        <a class="link" href="https://www.ireneporro.com/case-kairo.html">Full case: ireneporro.com/case-kairo ↗</a>
+      </div>
+    </div>
+    <div class="shot"><img src="../../assets/kairo/dashboard.png" alt="Kairo dashboard" /></div>
+    <div class="band">
+      <div class="card"><p class="label">Problem</p><p>A product that works but competes with itself: several blues fighting for attention, dense screens, and rules that only lived in people’s heads.</p></div>
+      <div class="card"><p class="label">My role</p><p>Only designer and design lead. I rebuilt the current product as a clickable prototype (79 routes, five roles, 44 production bugs logged), and I design and code the new one.</p></div>
+      <div class="card"><p class="label">Status</p><p>The rebuild of today’s product is done, the redesign is in review rounds, and the first stage of the next version is being built, reviewed against the design system before each release.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" style="--a:#0B5E73">
+  <div class="dhead"><div><p class="eyebrow">Kairo · Key decisions</p><h2>Making the rules visible without making them loud.</h2></div></div>
+  <div class="decs">
+    <article class="dec"><div class="shot"><img src="../../assets/kairo/week.png" alt="Work week grid" /></div><div class="txt">
+      <p class="label">01 · The work week</p><h3>Every punch of every person, in one grid.</h3>
+      <p class="why">Managers close a week by scanning people against days, but the old screens made them open each timecard.</p>
+      <p><b>Decision:</b> people by day, punch times in a monospaced font, exceptions as short labels in the cell. Status is a tone, a label and a dot, never color alone.</p>
+      <p class="last"><b>Why it matters:</b> the work is finding the six cells that need attention among hundreds.</p></div></article>
+    <article class="dec"><div class="shot"><img src="../../assets/kairo/timecard.png" alt="Timecard drawer" /></div><div class="txt">
+      <p class="label">02 · Fixing a punch</p><h3>Edit in place, with the week still in view.</h3>
+      <p class="why">A missing clock-out is the most common reason a week can’t close, and fixing it meant leaving the week.</p>
+      <p><b>Decision:</b> the timecard opens in a drawer over the week. A fix needs a reason and an audit note, and clears that week’s approvals for the person.</p>
+      <p class="last"><b>Why it matters:</b> every change to someone’s pay traces back to a person, a time and a reason.</p></div></article>
+    <article class="dec"><div class="shot"><img src="../../assets/kairo/export.png" alt="Payroll export" /></div><div class="txt">
+      <p class="label">03 · Payroll export</p><h3>Check the numbers before they leave.</h3>
+      <p class="why">Payroll is where a small mistake becomes a wrong paycheck, and the old export trusted everything upstream.</p>
+      <p><b>Decision:</b> an integrity check compares every timecard with what was approved, by client and pay code. A locked week is read-only.</p>
+      <p class="last"><b>Why it matters:</b> payroll gets exactly the hours someone approved; a later change stops the export.</p></div></article>
+  </div>
+</section>
+
+<!-- 09 Foundry -->
+<section class="page" style="--a:#15171c">
+  <div class="intro">
+    <div class="intro-copy">
+      <p class="eyebrow">04 · Design system · Four B2B products</p>
+      <div class="brand"><span class="mark">F</span><b>Foundry</b></div>
+      <h1 class="tag">One system. Four products on top.</h1>
+      <p class="lead">Foundry started as the shared base for Meralis and Relay, two products in production. It grew into one central system that also carries Kairo and TalentHub. I design it and write its code; engineering integrates it into each product.</p>
+      <div class="bottom">
+        <div class="chips"><span class="chip live">Version 1.15</span><span class="chip">Design engineering</span><span class="chip">Accessibility</span><span class="chip">AI-assisted</span></div>
+        <a class="link" href="https://www.ireneporro.com/case-foundry.html">Full case: ireneporro.com/case-foundry ↗</a>
+      </div>
+    </div>
+    <div class="shot board"><img src="../../assets/foundry/themes4.png" alt="Four products on the same components" /></div>
+    <div class="band">
+      <div class="card"><p class="label">Problem</p><p>Related products were drifting apart: different components, hardcoded colors and a brand color that failed contrast. Every new product started with its own copy.</p></div>
+      <div class="card"><p class="label">My role</p><p>Creator and owner. I set the token values, rules and component decisions, and I code the components that around eight developers integrate and use day to day.</p></div>
+      <div class="card"><p class="label">Result</p><p>First 177 shared tokens adopted across 500+ files in two live products. Today 54 components, 194 core tokens and a 71-role theme contract, every theme checked against WCAG 2.2 AA.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" style="--a:#15171c">
+  <div class="dhead"><div><p class="eyebrow">Foundry · Key decisions</p><h2>Four brands on one base, with no product in charge.</h2></div></div>
+  <div class="decs">
+    <article class="dec"><div class="shot board"><img src="../../assets/foundry/evolution.png" alt="How the system grew" /></div><div class="txt">
+      <p class="label">01 · One source of truth</p><h3>No product is the main one.</h3>
+      <p class="why">Each new product began with its own copy of the system, and four copies started to drift apart.</p>
+      <p><b>Decision:</b> one central system and Rule 0: the best version of each piece wins, wherever it came from. Products sync by version instead of forking.</p>
+      <p class="last"><b>Where pieces came from:</b> Relay’s token structure, Meralis’s component APIs, Kairo’s density modes.</p></div></article>
+    <article class="dec"><div class="shot board"><img src="../../assets/foundry/contract.png" alt="The theme contract" /></div><div class="txt">
+      <p class="label">02 · The theme contract</p><h3>71 color roles every theme must fill.</h3>
+      <p class="why">With four brands, “themeable” needed a definition that a script could check.</p>
+      <p><b>Decision:</b> a theme is one file that fills 71 roles in twelve groups. Components read roles only, and the build fails when a role is missing.</p>
+      <p class="last"><b>Decided once:</b> pending is violet in every product, and red is for status, never for a button.</p></div></article>
+    <article class="dec"><div class="shot board"><img src="../../assets/foundry/contrast.webp" alt="Contrast before and after" /></div><div class="txt">
+      <p class="label">03 · Accessibility</p><h3>Contrast fixed in the tokens.</h3>
+      <p class="why">A bright brand color carried white text at only 2.6:1, and borders and focus rings were almost invisible.</p>
+      <p><b>Decision:</b> split the brand into an identity shade and a darker interaction shade. Every text pair is tested per theme; a theme that fails doesn’t ship.</p>
+      <p class="last"><b>Also built in:</b> 44px touch targets, 16px inputs on phones, and color never the only signal.</p></div></article>
+  </div>
+</section>
+
+<!-- 11 Certa -->
+<section class="page" style="--a:#3f6e2e">
+  <div class="intro">
+    <div class="intro-copy">
+      <p class="eyebrow">05 · B2B SaaS · Food &amp; ingredient certification</p>
+      <div class="brand"><span class="mark">C</span><b>Certa Admin</b></div>
+      <h1 class="tag">A certification platform for agencies and the companies they certify.</h1>
+      <p class="lead">Agencies ran applications, inspections and renewals across email, PDFs and spreadsheets. I designed Certa Admin end to end: the product model, every role’s workflow, the interface and the brand.</p>
+      <div class="bottom">
+        <div class="chips"><span class="chip live">Client work</span><span class="chip">Workflow design</span><span class="chip">UI system</span><span class="chip">Brand identity</span></div>
+        <a class="link" href="https://www.ireneporro.com/case-certa.html">Full case: ireneporro.com/case-certa ↗</a>
+      </div>
+    </div>
+    <div class="shot"><img src="../../assets/certa/dashboard.webp" alt="Certa dashboard" /></div>
+    <div class="band">
+      <div class="card"><p class="label">Problem</p><p>Each step of a certification belonged to a different person, and none of them shared a system. Status lived in someone’s inbox.</p></div>
+      <div class="card"><p class="label">My role</p><p>Sole product designer: research with the client, product model, four role workflows, 58 screens, the UI system and the product’s logo and identity.</p></div>
+      <div class="card"><p class="label">Result</p><p>A complete, ready-to-build product design, plus a client portal and a supervisor mobile view added in this redesign, the two seats the original scope left out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" style="--a:#3f6e2e">
+  <div class="dhead"><div><p class="eyebrow">Certa · Key decisions</p><h2>From application to certificate.</h2></div></div>
+  <div class="decs">
+    <article class="dec"><div class="shot"><img src="../../assets/certa/applications.webp" alt="Applications pipeline" /></div><div class="txt">
+      <p class="label">01 · Applications</p><h3>Every application, read as a pipeline.</h3>
+      <p class="why">Applications, renewals, product additions and ingredient changes all looked the same in one list.</p>
+      <p><b>Decision:</b> status tabs mirror the real stages with live counts. Priority and supervisor sit on every row, and “Unassigned” replaces an empty cell.</p>
+      <p class="last"><b>Why it matters:</b> the admin sees in seconds which work waits on them and which on someone else.</p></div></article>
+    <article class="dec"><div class="shot"><img src="../../assets/certa/templates.webp" alt="Inspection template builder" /></div><div class="txt">
+      <p class="label">02 · Inspection templates</p><h3>Each agency builds its own checklist.</h3>
+      <p class="why">Every agency inspects differently, so a hard-coded checklist would have made the product a bottleneck.</p>
+      <p><b>Decision:</b> a builder with six question types, required and photo-evidence toggles, versioning, and a live preview of the supervisor’s phone.</p>
+      <p class="last"><b>Why it matters:</b> agencies adapt the product to their standard without asking for development work.</p></div></article>
+    <article class="dec"><div class="shot"><img src="../../assets/certa/client.webp" alt="Client portal" /></div><div class="txt">
+      <p class="label">03 · Client portal</p><h3>A portal for the company being certified.</h3>
+      <p class="why">The company had no view of its own, so every status question became work for the agency.</p>
+      <p><b>Decision:</b> one question drives the portal: what is the status, and what do I do next? “Info requested” never reads as a rejection.</p>
+      <p class="last"><b>Why it matters:</b> certificates, renewals and messages live with the application, so fewer questions reach the agency.</p></div></article>
+  </div>
+</section>
+
+<!-- 13 TalentHub -->
+<section class="page" style="--a:#2d6a4f">
+  <div class="solo">
+    <div class="solo-copy">
+      <p class="eyebrow">06 · New product · Job board</p>
+      <div class="brand"><span class="mark">T</span><b>TalentHub</b></div>
+      <h1 class="tag">A job board where every post is real, open and paid.</h1>
+      <p class="lead">A new job board for hourly work, designed from zero. Any company can post, and posts from a staffing network’s branches lead straight into its applicant tracking.</p>
+      <dl>
+        <div><dt>Problem</dt><dd>People looking for hourly work lose time on posts that are closed, fake or hide the pay.</dd></div>
+        <div><dt>My role</dt><dd>Product designer and design engineer: spec, flows, interface and the prototype in code, with the product owner and the business.</dd></div>
+        <div><dt>Result</dt><dd>A clickable prototype for four roles that set the scope of the first release, built on Foundry.</dd></div>
+      </dl>
+      <div class="bottom">
+        <div class="chips"><span class="chip live">Prototype in code</span><span class="chip">New product</span><span class="chip">Four roles</span></div>
+        <a class="link" href="https://www.ireneporro.com/case-talenthub.html">Full case: ireneporro.com/case-talenthub ↗</a>
+      </div>
+    </div>
+    <div class="shot"><img src="../../assets/talenthub/search.webp" alt="TalentHub job search" /></div>
+    <div class="minis">
+      <div class="card"><h3>“Did you apply?”</h3><p>Jobs from other companies open their own application, and TalentHub asks when the person comes back, so it still shows in their list.</p></div>
+      <div class="card"><h3>Never the word “rejected”</h3><p>Every application shows its status and next step, and ends as Job filled, Offer closed or Closed after 21 days, always told.</p></div>
+      <div class="card"><h3>Posts that stay true</h3><p>Pay is required. Every 7 days the poster confirms the job is open, or the post pauses. A broken link pauses it too.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 HRLat -->
+<section class="page" style="--a:#6b2152">
+  <div class="solo">
+    <div class="solo-copy">
+      <p class="eyebrow">07 · My own product · People hub</p>
+      <div class="brand"><span class="mark">H</span><b>HRLat</b></div>
+      <h1 class="tag">An HR hub that feels like the people in it.</h1>
+      <p class="lead">A people hub for a remote team across Latin America and Spain, working for three related companies. Nobody asked for it: I noticed what the team was missing, came up with it, branded it, built it and run it.</p>
+      <dl>
+        <div><dt>Problem</dt><dd>A team in eight countries had no shared place: birthdays slipped by, and nobody knew who was off or what time it was for anyone else.</dd></div>
+        <div><dt>My role</dt><dd>Everything: the idea, product decisions, brand, voice, design, front end and the Firebase back end.</dd></div>
+        <div><dt>Result</dt><dd>Live and used by the whole team, invite-only, in English and Spanish.</dd></div>
+      </dl>
+      <div class="bottom">
+        <div class="chips"><span class="chip live">Built &amp; live</span><span class="chip">Brand</span><span class="chip">Front end</span></div>
+        <a class="link" href="https://www.ireneporro.com/case-hrlat.html">Full case: ireneporro.com/case-hrlat ↗</a>
+      </div>
+    </div>
+    <div class="shot"><img src="../../assets/hrlat/home.webp" alt="HRLat home" /></div>
+    <div class="minis">
+      <div class="card"><h3>Time before names</h3><p>Local time on Home, on every person’s card (“4 h behind you”) and on a team map, so nobody writes at 2 AM.</p></div>
+      <div class="card"><h3>A wall of people</h3><p>Each person gets a card in their own colour with a status in a speech bubble, where they are and their local time.</p></div>
+      <div class="card"><h3>Celebrations post themselves</h3><p>Birthdays and anniversaries post in #everyone, and never count in the red badge: they get their own tab.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 more work -->
+<section class="page">
+  <div class="dhead"><div><p class="eyebrow">08 · More work</p><h2>Websites, redesigns, brand and concepts.</h2></div><a class="link" href="https://www.ireneporro.com/more-work.html">Every project: ireneporro.com/more-work ↗</a></div>
+  <div class="tiles">
+    <article class="tile"><div class="shot"><img src="../../assets/meralis-website/hero.jpg" alt="" /></div><div class="txt"><h3>Meralis website</h3><p>The marketing site for the HR and payroll product, with scroll-driven motion and a responsive build.</p></div></article>
+    <article class="tile"><div class="shot"><img src="../../assets/relay-website/hero.jpg" alt="" /></div><div class="txt"><h3>Relay website</h3><p>One staffing order followed from the client’s request to people at work, for four kinds of readers.</p></div></article>
+    <article class="tile"><div class="shot"><img src="../../assets/spark/explore.webp" alt="" /></div><div class="txt"><h3>Spark</h3><p>A career-discovery platform connecting high school students with mentors and real internships.</p></div></article>
+    <article class="tile"><div class="shot"><img src="../../assets/haven/agent.webp" alt="" /></div><div class="txt"><h3>Haven</h3><p>A visual redesign of a real estate platform for renters, agents and admins.</p></div></article>
+    <article class="tile"><div class="shot phone"><img src="../../assets/wallet/screens/home.webp" alt="" /></div><div class="txt"><h3>WattlePay</h3><p>A mobile wallet concept with seven connected flows and a working React prototype.</p></div></article>
+    <article class="tile"><div class="shot"><img src="../../assets/honeybee/redesign/home.webp" alt="" /></div><div class="txt"><h3>Honeybee Health</h3><p>A wellness subscription redesign: landing, plans, checkout, account and cancellation.</p></div></article>
+    <article class="tile"><div class="shot"><img src="../../assets/legacy/screens/cover.webp" alt="" /></div><div class="txt"><h3>The Legacy of the Five Shadows</h3><p>A fantasy game launch site built for conversion, mobile and an immersive visual system.</p></div></article>
+    <article class="tile"><div class="shot"><img src="../../assets/brand/elburro-cover.webp" alt="" /></div><div class="txt"><h3>Brand &amp; visual work</h3><p>A style guide, menu and social posts for a taqueria, and a brand manual for a product studio.</p></div></article>
+  </div>
+</section>
+
+<!-- 16 contact -->
+<section class="page">
+  <div class="contact-page">
+    <div class="left">
+      <p class="eyebrow">Thanks for reading</p>
+      <h1>Let’s talk.</h1>
+      <p class="lead">Every case has a longer version on my site, with more decisions, the process and prototypes you can click through.</p>
+      <div class="rows">
+        <a href="mailto:ireneporro6@gmail.com"><span>Email</span><b>ireneporro6@gmail.com</b></a>
+        <a href="https://www.ireneporro.com"><span>Website</span><b>ireneporro.com</b></a>
+        <a href="https://www.ireneporro.com/cv.html"><span>Resume</span><b>ireneporro.com/cv</b></a>
+        <a href="https://www.linkedin.com/in/ireneporro16/"><span>LinkedIn</span><b>linkedin.com/in/ireneporro16</b></a>
+        <a href="https://www.behance.net/ireneporro16"><span>Behance</span><b>behance.net/ireneporro16</b></a>
+      </div>
+    </div>
+    <div class="phones">
+      <figure><img src="../../assets/talenthub/m-search.webp" alt="" /><figcaption>TalentHub · Find jobs</figcaption></figure>
+      <figure><img src="../../assets/hrlat/m-home.webp" alt="" /><figcaption>HRLat · Home</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Page footers: name on the left, page count on the right (not on the cover).
+  const pages = [...document.querySelectorAll('.page')];
+  pages.forEach((p, i) => {
+    if (i === 0) return;
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = `<span><b>Irene Porro</b> · Portfolio 2026</span><span class="num">${String(i + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}</span>`;
+    p.appendChild(f);
+  });
+</script>
+</body>
+</html>
